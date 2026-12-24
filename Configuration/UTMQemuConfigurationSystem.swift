@@ -63,7 +63,15 @@ struct UTMQemuConfigurationSystem: Codable {
     init(from decoder: Decoder) throws {
         let values = try decoder.container(keyedBy: CodingKeys.self)
         architecture = try values.decode(QEMUArchitecture.self, forKey: .architecture)
-        target = try values.decode(architecture.targetType, forKey: .target)
+        do {
+            target = try values.decode(architecture.targetType, forKey: .target)
+        } catch UTMConfigurationError.invalidConfigurationValue(let value) {
+            guard let successor = Self.oldestSupportedVersion(ofTarget: value, in: architecture.targetType) else {
+                throw UTMConfigurationError.invalidConfigurationValue(value)
+            }
+            logger.warning("Machine '\(value)' was removed from QEMU, using '\(successor.rawValue)' instead")
+            target = successor
+        }
         do {
             cpu = try values.decode(architecture.cpuType, forKey: .cpu)
         } catch UTMConfigurationError.invalidConfigurationValue(let value) {
@@ -89,6 +97,36 @@ struct UTMQemuConfigurationSystem: Codable {
         try container.encode(isForceMulticore, forKey: .isForceMulticore)
         try container.encode(memorySize, forKey: .memorySize)
         try container.encode(jitCacheSize, forKey: .jitCacheSize)
+    }
+}
+
+// MARK: - Machine types removed from QEMU
+
+extension UTMQemuConfigurationSystem {
+    /// Splits a versioned machine type such as `pc-q35-4.0.1` into its board and version.
+    private static func versionedTarget(_ rawValue: String) -> (board: Substring, version: [Int])? {
+        guard let separator = rawValue.lastIndex(of: "-") else {
+            return nil
+        }
+        let components = rawValue[rawValue.index(after: separator)...].split(separator: ".", omittingEmptySubsequences: false)
+        let version = components.compactMap { Int($0) }
+        guard components.count >= 2 && version.count == components.count else {
+            return nil
+        }
+        return (rawValue[..<separator], version)
+    }
+
+    /// QEMU removes a versioned machine type six years after its release. The oldest remaining
+    /// version of the same board is the closest to the hardware the guest was installed on.
+    private static func oldestSupportedVersion(ofTarget rawValue: String, in type: any QEMUTarget.Type) -> (any QEMUTarget)? {
+        guard let removed = versionedTarget(rawValue) else {
+            return nil
+        }
+        let successor = type.allRawValues
+            .compactMap { candidate in versionedTarget(candidate).map { (rawValue: candidate, board: $0.board, version: $0.version) } }
+            .filter { $0.board == removed.board && removed.version.lexicographicallyPrecedes($0.version) }
+            .min { $0.version.lexicographicallyPrecedes($1.version) }
+        return successor.flatMap { type.init(rawValue: $0.rawValue) }
     }
 }
 

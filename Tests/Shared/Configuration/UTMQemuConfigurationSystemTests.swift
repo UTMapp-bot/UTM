@@ -98,4 +98,39 @@ final class UTMQemuConfigurationSystemTests: XCTestCase {
         system.clampCpuCount()
         XCTAssertEqual(system.cpuCount, 4)
     }
+
+    // MARK: Machine types removed from QEMU
+
+    private func decodedTarget(_ target: String, architecture: String) throws -> String {
+        let plist: [String: Any] = [
+            "Architecture": architecture, "Target": target, "CPU": "default",
+            "CPUFlagsAdd": [String](), "CPUFlagsRemove": [String](), "CPUCount": 0,
+            "ForceMulticore": false, "MemorySize": 1024, "JITCacheSize": 0,
+        ]
+        let data = try PropertyListSerialization.data(fromPropertyList: plist, format: .xml, options: 0)
+        return try PropertyListDecoder().decode(UTMQemuConfigurationSystem.self, from: data).target.rawValue
+    }
+
+    private func oldestVersion(of board: String, in type: any QEMUTarget.Type) throws -> String {
+        let versions = type.allRawValues.filter { $0.hasPrefix(board + "-") && $0.dropFirst(board.count + 1).first?.isNumber == true }
+        return try XCTUnwrap(versions.min { $0.compare($1, options: .numeric) == .orderedAscending })
+    }
+
+    func testARemovedMachineVersionBecomesTheOldestOneLeft() throws {
+        let q35 = try oldestVersion(of: "pc-q35", in: QEMUTarget_x86_64.self)
+        XCTAssertEqual(try decodedTarget("pc-q35-2.4", architecture: "x86_64"), q35)
+        XCTAssertEqual(try decodedTarget("pc-q35-4.0.1", architecture: "x86_64"), q35, "a version with three parts")
+        XCTAssertEqual(try decodedTarget("virt-2.10", architecture: "aarch64"), try oldestVersion(of: "virt", in: QEMUTarget_aarch64.self))
+    }
+
+    func testAMachineVersionQemuStillHasIsKept() throws {
+        let newest = try XCTUnwrap(QEMUTarget_x86_64.allRawValues.filter { $0.hasPrefix("pc-q35-") }.max { $0.compare($1, options: .numeric) == .orderedAscending })
+        XCTAssertEqual(try decodedTarget(newest, architecture: "x86_64"), newest)
+        XCTAssertEqual(try decodedTarget("q35", architecture: "x86_64"), "q35")
+    }
+
+    func testAMachineWithoutASuccessorIsRefused() {
+        XCTAssertThrowsError(try decodedTarget("pc-q35-99.0", architecture: "x86_64"), "newer than this QEMU")
+        XCTAssertThrowsError(try decodedTarget("not-a-machine", architecture: "x86_64"))
+    }
 }
