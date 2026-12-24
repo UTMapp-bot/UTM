@@ -1073,7 +1073,7 @@ macos )
     # libtool drops -target when linking C++ libraries so set the default as well
     export MACOSX_DEPLOYMENT_TARGET="$SDKMINVER"
     PLATFORM_FAMILY_NAME="macOS"
-    QEMU_PLATFORM_BUILD_FLAGS="--enable-shared-lib --disable-cocoa --disable-sdl --cpu=$CPU"
+    QEMU_PLATFORM_BUILD_FLAGS="--enable-shared-lib --disable-cocoa --disable-sdl --enable-spice --enable-pvg --cpu=$CPU"
     ;;
 * )
     usage
