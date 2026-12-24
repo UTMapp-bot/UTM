@@ -410,7 +410,7 @@ extension QEMUArchitecture {
         switch self {
         case .avr: return false
         case .m68k: return false
-        case .microblaze, .microblazeel: return false
+        case .microblaze: return false
         case .ppc, .ppc64: return false
         case .rx: return false
         case .sparc, .sparc64: return false

@@ -22,7 +22,6 @@ TARGETS = [
     Name("loongarch64", "LoongArch64"),
     Name("m68k", "m68k"),
     Name("microblaze", "Microblaze"),
-    Name("microblazeel", "Microblaze (Little Endian)"),
     Name("mips", "MIPS"),
     Name("mipsel", "MIPS (Little Endian)"),
     Name("mips64", "MIPS64"),
@@ -134,7 +133,8 @@ def parseListing(listing):
         if idx < 0:
             break
         name = line[0:idx]
-        description = line[idx:].strip()
+        # QEMU marks machines it considers safe for untrusted guests
+        description = line[idx:].strip().removesuffix(' (secure)')
         if name in names:
             continue # duplicate
         names.add(name)
@@ -151,7 +151,7 @@ def parseDeviceListing(defaults, listing):
         if not line.startswith('name '):
             group = line.rstrip(':')
             continue
-        search = re.search('^name "(?P<name>[^"]*)"(?:, bus (?P<bus>[^\\s]+))?(?:, alias "(?P<alias>[^"]+)")?(?:, desc "(?P<desc>[^"]+)")?$', line)
+        search = re.search('^name "(?P<name>[^"]*)"(?:, bus (?P<bus>[^\\s]+))?(?:, alias "(?P<alias>[^"]+)")?(?:, desc "(?P<desc>[^"]+)")?(?:, secure)?$', line)
         name = search.group('name')
         desc = search.group('desc')
         if not desc:

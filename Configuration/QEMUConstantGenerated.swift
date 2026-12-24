@@ -28,7 +28,6 @@ enum QEMUArchitecture: String, CaseIterable, QEMUConstant {
     case loongarch64
     case m68k
     case microblaze
-    case microblazeel
     case mips
     case mipsel
     case mips64
@@ -60,7 +59,6 @@ enum QEMUArchitecture: String, CaseIterable, QEMUConstant {
         case .loongarch64: return "LoongArch64"
         case .m68k: return "m68k"
         case .microblaze: return "Microblaze"
-        case .microblazeel: return "Microblaze (Little Endian)"
         case .mips: return "MIPS"
         case .mipsel: return "MIPS (Little Endian)"
         case .mips64: return "MIPS64"
@@ -109,18 +107,6 @@ enum QEMUCPU_alpha: String, CaseIterable, QEMUCPU {
 }
 
 enum QEMUCPU_arm: String, CaseIterable, QEMUCPU {
-    case pxa250
-    case pxa255
-    case pxa260
-    case pxa261
-    case pxa262
-    case pxa270
-    case pxa270_a0 = "pxa270-a0"
-    case pxa270_a1 = "pxa270-a1"
-    case pxa270_b0 = "pxa270-b0"
-    case pxa270_b1 = "pxa270-b1"
-    case pxa270_c0 = "pxa270-c0"
-    case pxa270_c5 = "pxa270-c5"
     case `default` = "default"
     case arm1026
     case arm1136
@@ -139,28 +125,18 @@ enum QEMUCPU_arm: String, CaseIterable, QEMUCPU {
     case cortex_m4 = "cortex-m4"
     case cortex_m55 = "cortex-m55"
     case cortex_m7 = "cortex-m7"
+    case cortex_m85 = "cortex-m85"
     case cortex_r5 = "cortex-r5"
     case cortex_r52 = "cortex-r52"
     case cortex_r5f = "cortex-r5f"
     case max
+    case max_v8 = "max-v8"
     case sa1100
     case sa1110
     case ti925t
 
     var prettyValue: String {
         switch self {
-        case .pxa250: return "(deprecated) (pxa250)"
-        case .pxa255: return "(deprecated) (pxa255)"
-        case .pxa260: return "(deprecated) (pxa260)"
-        case .pxa261: return "(deprecated) (pxa261)"
-        case .pxa262: return "(deprecated) (pxa262)"
-        case .pxa270: return "(deprecated) (pxa270)"
-        case .pxa270_a0: return "(deprecated) (pxa270-a0)"
-        case .pxa270_a1: return "(deprecated) (pxa270-a1)"
-        case .pxa270_b0: return "(deprecated) (pxa270-b0)"
-        case .pxa270_b1: return "(deprecated) (pxa270-b1)"
-        case .pxa270_c0: return "(deprecated) (pxa270-c0)"
-        case .pxa270_c5: return "(deprecated) (pxa270-c5)"
         case .`default`: return NSLocalizedString("Default", comment: "QEMUConstantGenerated")
         case .arm1026: return "arm1026"
         case .arm1136: return "arm1136"
@@ -179,10 +155,12 @@ enum QEMUCPU_arm: String, CaseIterable, QEMUCPU {
         case .cortex_m4: return "cortex-m4"
         case .cortex_m55: return "cortex-m55"
         case .cortex_m7: return "cortex-m7"
+        case .cortex_m85: return "cortex-m85"
         case .cortex_r5: return "cortex-r5"
         case .cortex_r52: return "cortex-r52"
         case .cortex_r5f: return "cortex-r5f"
         case .max: return "max"
+        case .max_v8: return "max-v8"
         case .sa1100: return "sa1100"
         case .sa1110: return "sa1110"
         case .ti925t: return "ti925t"
@@ -191,18 +169,6 @@ enum QEMUCPU_arm: String, CaseIterable, QEMUCPU {
 }
 
 enum QEMUCPU_aarch64: String, CaseIterable, QEMUCPU {
-    case pxa250
-    case pxa255
-    case pxa260
-    case pxa261
-    case pxa262
-    case pxa270
-    case pxa270_a0 = "pxa270-a0"
-    case pxa270_a1 = "pxa270-a1"
-    case pxa270_b0 = "pxa270-b0"
-    case pxa270_b1 = "pxa270-b1"
-    case pxa270_c0 = "pxa270-c0"
-    case pxa270_c5 = "pxa270-c5"
     case `default` = "default"
     case a64fx
     case arm1026
@@ -221,6 +187,7 @@ enum QEMUCPU_aarch64: String, CaseIterable, QEMUCPU {
     case cortex_a710 = "cortex-a710"
     case cortex_a72 = "cortex-a72"
     case cortex_a76 = "cortex-a76"
+    case cortex_a78ae = "cortex-a78ae"
     case cortex_a8 = "cortex-a8"
     case cortex_a9 = "cortex-a9"
     case cortex_m0 = "cortex-m0"
@@ -229,11 +196,14 @@ enum QEMUCPU_aarch64: String, CaseIterable, QEMUCPU {
     case cortex_m4 = "cortex-m4"
     case cortex_m55 = "cortex-m55"
     case cortex_m7 = "cortex-m7"
+    case cortex_m85 = "cortex-m85"
     case cortex_r5 = "cortex-r5"
     case cortex_r52 = "cortex-r52"
     case cortex_r5f = "cortex-r5f"
     case host
     case max
+    case max_v8 = "max-v8"
+    case max_v9 = "max-v9"
     case neoverse_n1 = "neoverse-n1"
     case neoverse_n2 = "neoverse-n2"
     case neoverse_v1 = "neoverse-v1"
@@ -243,18 +213,6 @@ enum QEMUCPU_aarch64: String, CaseIterable, QEMUCPU {
 
     var prettyValue: String {
         switch self {
-        case .pxa250: return "(deprecated) (pxa250)"
-        case .pxa255: return "(deprecated) (pxa255)"
-        case .pxa260: return "(deprecated) (pxa260)"
-        case .pxa261: return "(deprecated) (pxa261)"
-        case .pxa262: return "(deprecated) (pxa262)"
-        case .pxa270: return "(deprecated) (pxa270)"
-        case .pxa270_a0: return "(deprecated) (pxa270-a0)"
-        case .pxa270_a1: return "(deprecated) (pxa270-a1)"
-        case .pxa270_b0: return "(deprecated) (pxa270-b0)"
-        case .pxa270_b1: return "(deprecated) (pxa270-b1)"
-        case .pxa270_c0: return "(deprecated) (pxa270-c0)"
-        case .pxa270_c5: return "(deprecated) (pxa270-c5)"
         case .`default`: return NSLocalizedString("Default", comment: "QEMUConstantGenerated")
         case .a64fx: return "a64fx"
         case .arm1026: return "arm1026"
@@ -273,6 +231,7 @@ enum QEMUCPU_aarch64: String, CaseIterable, QEMUCPU {
         case .cortex_a710: return "cortex-a710"
         case .cortex_a72: return "cortex-a72"
         case .cortex_a76: return "cortex-a76"
+        case .cortex_a78ae: return "cortex-a78ae"
         case .cortex_a8: return "cortex-a8"
         case .cortex_a9: return "cortex-a9"
         case .cortex_m0: return "cortex-m0"
@@ -281,11 +240,14 @@ enum QEMUCPU_aarch64: String, CaseIterable, QEMUCPU {
         case .cortex_m4: return "cortex-m4"
         case .cortex_m55: return "cortex-m55"
         case .cortex_m7: return "cortex-m7"
+        case .cortex_m85: return "cortex-m85"
         case .cortex_r5: return "cortex-r5"
         case .cortex_r52: return "cortex-r52"
         case .cortex_r5f: return "cortex-r5f"
         case .host: return "host"
         case .max: return "max"
+        case .max_v8: return "max-v8"
+        case .max_v9: return "max-v9"
         case .neoverse_n1: return "neoverse-n1"
         case .neoverse_n2: return "neoverse-n2"
         case .neoverse_v1: return "neoverse-v1"
@@ -314,14 +276,16 @@ enum QEMUCPU_avr: String, CaseIterable, QEMUCPU {
 
 enum QEMUCPU_hppa: String, CaseIterable, QEMUCPU {
     case `default` = "default"
-    case hppa_cpu = "hppa-cpu"
-    case hppa64_cpu = "hppa64-cpu"
+    case pa_7300lc = "pa-7300lc"
+    case pa_8500 = "pa-8500"
+    case pa_8700 = "pa-8700"
 
     var prettyValue: String {
         switch self {
         case .`default`: return NSLocalizedString("Default", comment: "QEMUConstantGenerated")
-        case .hppa_cpu: return "hppa-cpu"
-        case .hppa64_cpu: return "hppa64-cpu"
+        case .pa_7300lc: return "pa-7300lc"
+        case .pa_8500: return "pa-8500"
+        case .pa_8700: return "pa-8700"
         }
     }
 }
@@ -333,13 +297,21 @@ enum QEMUCPU_i386: String, CaseIterable, QEMUCPU {
     case EPYC_v3 = "EPYC-v3"
     case EPYC_v2 = "EPYC-v2"
     case EPYC_Genoa_v1 = "EPYC-Genoa-v1"
+    case EPYC_Genoa_v2 = "EPYC-Genoa-v2"
+    case EPYC_Genoa_v3 = "EPYC-Genoa-v3"
     case EPYC_Milan_v1 = "EPYC-Milan-v1"
     case EPYC_Milan_v2 = "EPYC-Milan-v2"
+    case EPYC_Milan_v3 = "EPYC-Milan-v3"
+    case EPYC_Milan_v4 = "EPYC-Milan-v4"
     case EPYC_Rome_v1 = "EPYC-Rome-v1"
     case EPYC_Rome_v2 = "EPYC-Rome-v2"
     case EPYC_Rome_v3 = "EPYC-Rome-v3"
     case EPYC_Rome_v4 = "EPYC-Rome-v4"
+    case EPYC_Rome_v5 = "EPYC-Rome-v5"
+    case EPYC_Turin_v1 = "EPYC-Turin-v1"
+    case EPYC_Turin_v2 = "EPYC-Turin-v2"
     case EPYC_v4 = "EPYC-v4"
+    case EPYC_v5 = "EPYC-v5"
     case Opteron_G2_v1 = "Opteron_G2-v1"
     case Opteron_G3_v1 = "Opteron_G3-v1"
     case Opteron_G1_v1 = "Opteron_G1-v1"
@@ -360,11 +332,13 @@ enum QEMUCPU_i386: String, CaseIterable, QEMUCPU {
     case `default` = "default"
     case Denverton
     case Dhyana
+    case DiamondRapids
     case EPYC
     case EPYC_Genoa = "EPYC-Genoa"
     case EPYC_IBPB = "EPYC-IBPB"
     case EPYC_Milan = "EPYC-Milan"
     case EPYC_Rome = "EPYC-Rome"
+    case EPYC_Turin = "EPYC-Turin"
     case max
     case coreduo_v1 = "coreduo-v1"
     case GraniteRapids
@@ -409,11 +383,23 @@ enum QEMUCPU_i386: String, CaseIterable, QEMUCPU {
     case Cascadelake_Server_v4 = "Cascadelake-Server-v4"
     case Cascadelake_Server_v3 = "Cascadelake-Server-v3"
     case Cascadelake_Server_v2 = "Cascadelake-Server-v2"
+    case Cascadelake_Server_v7 = "Cascadelake-Server-v7"
+    case Cascadelake_Server_v6 = "Cascadelake-Server-v6"
     case ClearwaterForest_v1 = "ClearwaterForest-v1"
+    case ClearwaterForest_v4 = "ClearwaterForest-v4"
+    case ClearwaterForest_v2 = "ClearwaterForest-v2"
+    case ClearwaterForest_v3 = "ClearwaterForest-v3"
     case Cooperlake_v1 = "Cooperlake-v1"
     case Cooperlake_v2 = "Cooperlake-v2"
+    case DiamondRapids_v1 = "DiamondRapids-v1"
+    case DiamondRapids_v2 = "DiamondRapids-v2"
     case GraniteRapids_v1 = "GraniteRapids-v1"
     case GraniteRapids_v2 = "GraniteRapids-v2"
+    case GraniteRapids_v6 = "GraniteRapids-v6"
+    case GraniteRapids_v7 = "GraniteRapids-v7"
+    case GraniteRapids_v4 = "GraniteRapids-v4"
+    case GraniteRapids_v3 = "GraniteRapids-v3"
+    case GraniteRapids_v5 = "GraniteRapids-v5"
     case Icelake_Server_v1 = "Icelake-Server-v1"
     case Icelake_Server_v3 = "Icelake-Server-v3"
     case Icelake_Server_v4 = "Icelake-Server-v4"
@@ -421,16 +407,28 @@ enum QEMUCPU_i386: String, CaseIterable, QEMUCPU {
     case Icelake_Server_v7 = "Icelake-Server-v7"
     case Icelake_Server_v5 = "Icelake-Server-v5"
     case Icelake_Server_v2 = "Icelake-Server-v2"
+    case Icelake_Server_v9 = "Icelake-Server-v9"
+    case Icelake_Server_v8 = "Icelake-Server-v8"
     case SapphireRapids_v1 = "SapphireRapids-v1"
     case SapphireRapids_v2 = "SapphireRapids-v2"
     case SapphireRapids_v3 = "SapphireRapids-v3"
+    case SapphireRapids_v7 = "SapphireRapids-v7"
+    case SapphireRapids_v8 = "SapphireRapids-v8"
+    case SapphireRapids_v5 = "SapphireRapids-v5"
+    case SapphireRapids_v6 = "SapphireRapids-v6"
+    case SapphireRapids_v4 = "SapphireRapids-v4"
     case SierraForest_v1 = "SierraForest-v1"
     case SierraForest_v2 = "SierraForest-v2"
+    case SierraForest_v6 = "SierraForest-v6"
+    case SierraForest_v4 = "SierraForest-v4"
+    case SierraForest_v5 = "SierraForest-v5"
+    case SierraForest_v3 = "SierraForest-v3"
     case Skylake_Server_v1 = "Skylake-Server-v1"
     case Skylake_Server_v2 = "Skylake-Server-v2"
     case Skylake_Server_v3 = "Skylake-Server-v3"
     case Skylake_Server_v4 = "Skylake-Server-v4"
     case Skylake_Server_v5 = "Skylake-Server-v5"
+    case Skylake_Server_v6 = "Skylake-Server-v6"
     case n270_v1 = "n270-v1"
     case core2duo_v1 = "core2duo-v1"
     case IvyBridge
@@ -464,6 +462,7 @@ enum QEMUCPU_i386: String, CaseIterable, QEMUCPU {
     case Westmere_IBRS = "Westmere-IBRS"
     case YongFeng
     case YongFeng_v1 = "YongFeng-v1"
+    case YongFeng_v3 = "YongFeng-v3"
     case YongFeng_v2 = "YongFeng-v2"
     case athlon
     case base
@@ -490,13 +489,21 @@ enum QEMUCPU_i386: String, CaseIterable, QEMUCPU {
         case .EPYC_v3: return "AMD EPYC Processor (EPYC-v3)"
         case .EPYC_v2: return "AMD EPYC Processor (with IBPB) (EPYC-v2)"
         case .EPYC_Genoa_v1: return "AMD EPYC-Genoa Processor (EPYC-Genoa-v1)"
+        case .EPYC_Genoa_v2: return "AMD EPYC-Genoa-v2 Processor (EPYC-Genoa-v2)"
+        case .EPYC_Genoa_v3: return "AMD EPYC-Genoa-v3 Processor (EPYC-Genoa-v3)"
         case .EPYC_Milan_v1: return "AMD EPYC-Milan Processor (EPYC-Milan-v1)"
         case .EPYC_Milan_v2: return "AMD EPYC-Milan-v2 Processor (EPYC-Milan-v2)"
+        case .EPYC_Milan_v3: return "AMD EPYC-Milan-v3 Processor (EPYC-Milan-v3)"
+        case .EPYC_Milan_v4: return "AMD EPYC-Milan-v4 Processor (EPYC-Milan-v4)"
         case .EPYC_Rome_v1: return "AMD EPYC-Rome Processor (EPYC-Rome-v1)"
         case .EPYC_Rome_v2: return "AMD EPYC-Rome Processor (EPYC-Rome-v2)"
         case .EPYC_Rome_v3: return "AMD EPYC-Rome-v3 Processor (EPYC-Rome-v3)"
         case .EPYC_Rome_v4: return "AMD EPYC-Rome-v4 Processor (no XSAVES) (EPYC-Rome-v4)"
+        case .EPYC_Rome_v5: return "AMD EPYC-Rome-v5 Processor (EPYC-Rome-v5)"
+        case .EPYC_Turin_v1: return "AMD EPYC-Turin Processor (EPYC-Turin-v1)"
+        case .EPYC_Turin_v2: return "AMD EPYC-Turin-v2 Processor (EPYC-Turin-v2)"
         case .EPYC_v4: return "AMD EPYC-v4 Processor (EPYC-v4)"
+        case .EPYC_v5: return "AMD EPYC-v5 Processor (EPYC-v5)"
         case .Opteron_G2_v1: return "AMD Opteron 22xx (Gen 2 Class Opteron) (Opteron_G2-v1)"
         case .Opteron_G3_v1: return "AMD Opteron 23xx (Gen 3 Class Opteron) (Opteron_G3-v1)"
         case .Opteron_G1_v1: return "AMD Opteron 240 (Gen 1 Class Opteron) (Opteron_G1-v1)"
@@ -517,11 +524,13 @@ enum QEMUCPU_i386: String, CaseIterable, QEMUCPU {
         case .`default`: return NSLocalizedString("Default", comment: "QEMUConstantGenerated")
         case .Denverton: return "Denverton"
         case .Dhyana: return "Dhyana"
+        case .DiamondRapids: return "DiamondRapids"
         case .EPYC: return "EPYC"
         case .EPYC_Genoa: return "EPYC-Genoa"
         case .EPYC_IBPB: return "EPYC-IBPB"
         case .EPYC_Milan: return "EPYC-Milan"
         case .EPYC_Rome: return "EPYC-Rome"
+        case .EPYC_Turin: return "EPYC-Turin"
         case .max: return "Enables all features supported by the accelerator in the current host (max)"
         case .coreduo_v1: return "Genuine Intel(R) CPU T2600 @ 2.16GHz (coreduo-v1)"
         case .GraniteRapids: return "GraniteRapids"
@@ -566,11 +575,23 @@ enum QEMUCPU_i386: String, CaseIterable, QEMUCPU {
         case .Cascadelake_Server_v4: return "Intel Xeon Processor (Cascadelake) [ARCH_CAPABILITIES, EPT switching, no TSX] (Cascadelake-Server-v4)"
         case .Cascadelake_Server_v3: return "Intel Xeon Processor (Cascadelake) [ARCH_CAPABILITIES, no TSX] (Cascadelake-Server-v3)"
         case .Cascadelake_Server_v2: return "Intel Xeon Processor (Cascadelake) [ARCH_CAPABILITIES] (Cascadelake-Server-v2)"
+        case .Cascadelake_Server_v7: return "Intel Xeon Processor (Cascadelake) [with MBEC enabled] (Cascadelake-Server-v7)"
+        case .Cascadelake_Server_v6: return "Intel Xeon Processor (Cascadelake) [with MMIO/GDS/RFDS mitigation status] (Cascadelake-Server-v6)"
         case .ClearwaterForest_v1: return "Intel Xeon Processor (ClearwaterForest) (ClearwaterForest-v1)"
+        case .ClearwaterForest_v4: return "Intel Xeon Processor (ClearwaterForest) [with MBEC enabled] (ClearwaterForest-v4)"
+        case .ClearwaterForest_v2: return "Intel Xeon Processor (ClearwaterForest) [with cet-ss and cet-ibt] (ClearwaterForest-v2)"
+        case .ClearwaterForest_v3: return "Intel Xeon Processor (ClearwaterForest) [with its-no, cwf-ap cache model and 0x1f leaf] (ClearwaterForest-v3)"
         case .Cooperlake_v1: return "Intel Xeon Processor (Cooperlake) (Cooperlake-v1)"
         case .Cooperlake_v2: return "Intel Xeon Processor (Cooperlake) [XSAVES] (Cooperlake-v2)"
+        case .DiamondRapids_v1: return "Intel Xeon Processor (DiamondRapids) (DiamondRapids-v1)"
+        case .DiamondRapids_v2: return "Intel Xeon Processor (DiamondRapids) [with MBEC enabled] (DiamondRapids-v2)"
         case .GraniteRapids_v1: return "Intel Xeon Processor (GraniteRapids) (GraniteRapids-v1)"
         case .GraniteRapids_v2: return "Intel Xeon Processor (GraniteRapids) (GraniteRapids-v2)"
+        case .GraniteRapids_v6: return "Intel Xeon Processor (GraniteRapids) [with GDS and RFDS mitigation status] (GraniteRapids-v6)"
+        case .GraniteRapids_v7: return "Intel Xeon Processor (GraniteRapids) [with MBEC enabled] (GraniteRapids-v7)"
+        case .GraniteRapids_v4: return "Intel Xeon Processor (GraniteRapids) [with cet-ss and cet-ibt] (GraniteRapids-v4)"
+        case .GraniteRapids_v3: return "Intel Xeon Processor (GraniteRapids) [with gnr-sp cache model and 0x1f leaf] (GraniteRapids-v3)"
+        case .GraniteRapids_v5: return "Intel Xeon Processor (GraniteRapids) [with its-no] (GraniteRapids-v5)"
         case .Icelake_Server_v1: return "Intel Xeon Processor (Icelake) (Icelake-Server-v1)"
         case .Icelake_Server_v3: return "Intel Xeon Processor (Icelake) (Icelake-Server-v3)"
         case .Icelake_Server_v4: return "Intel Xeon Processor (Icelake) (Icelake-Server-v4)"
@@ -578,16 +599,28 @@ enum QEMUCPU_i386: String, CaseIterable, QEMUCPU {
         case .Icelake_Server_v7: return "Intel Xeon Processor (Icelake) [TSX, taa-no] (Icelake-Server-v7)"
         case .Icelake_Server_v5: return "Intel Xeon Processor (Icelake) [XSAVES] (Icelake-Server-v5)"
         case .Icelake_Server_v2: return "Intel Xeon Processor (Icelake) [no TSX] (Icelake-Server-v2)"
+        case .Icelake_Server_v9: return "Intel Xeon Processor (Icelake) [with MBEC enabled] (Icelake-Server-v9)"
+        case .Icelake_Server_v8: return "Intel Xeon Processor (Icelake) [with MMIO/GDS/RFDS mitigation status] (Icelake-Server-v8)"
         case .SapphireRapids_v1: return "Intel Xeon Processor (SapphireRapids) (SapphireRapids-v1)"
         case .SapphireRapids_v2: return "Intel Xeon Processor (SapphireRapids) (SapphireRapids-v2)"
         case .SapphireRapids_v3: return "Intel Xeon Processor (SapphireRapids) (SapphireRapids-v3)"
+        case .SapphireRapids_v7: return "Intel Xeon Processor (SapphireRapids) [with GDS and RFDS mitigation status] (SapphireRapids-v7)"
+        case .SapphireRapids_v8: return "Intel Xeon Processor (SapphireRapids) [with MBEC enabled] (SapphireRapids-v8)"
+        case .SapphireRapids_v5: return "Intel Xeon Processor (SapphireRapids) [with cet-ss and cet-ibt] (SapphireRapids-v5)"
+        case .SapphireRapids_v6: return "Intel Xeon Processor (SapphireRapids) [with its-no] (SapphireRapids-v6)"
+        case .SapphireRapids_v4: return "Intel Xeon Processor (SapphireRapids) [with spr-sp cache model and 0x1f leaf] (SapphireRapids-v4)"
         case .SierraForest_v1: return "Intel Xeon Processor (SierraForest) (SierraForest-v1)"
         case .SierraForest_v2: return "Intel Xeon Processor (SierraForest) (SierraForest-v2)"
+        case .SierraForest_v6: return "Intel Xeon Processor (SierraForest) [with MBEC enabled] (SierraForest-v6)"
+        case .SierraForest_v4: return "Intel Xeon Processor (SierraForest) [with cet-ss and cet-ibt] (SierraForest-v4)"
+        case .SierraForest_v5: return "Intel Xeon Processor (SierraForest) [with its-no] (SierraForest-v5)"
+        case .SierraForest_v3: return "Intel Xeon Processor (SierraForest) [with srf-sp cache model and 0x1f leaf] (SierraForest-v3)"
         case .Skylake_Server_v1: return "Intel Xeon Processor (Skylake) (Skylake-Server-v1)"
         case .Skylake_Server_v2: return "Intel Xeon Processor (Skylake, IBRS) (Skylake-Server-v2)"
         case .Skylake_Server_v3: return "Intel Xeon Processor (Skylake, IBRS, no TSX) (Skylake-Server-v3)"
         case .Skylake_Server_v4: return "Intel Xeon Processor (Skylake, IBRS, no TSX) [IBRS, EPT switching, no TSX] (Skylake-Server-v4)"
         case .Skylake_Server_v5: return "Intel Xeon Processor (Skylake, IBRS, no TSX) [IBRS, XSAVES, EPT switching, no TSX] (Skylake-Server-v5)"
+        case .Skylake_Server_v6: return "Intel Xeon Processor (Skylake, IBRS, no TSX) [with MBEC enabled] (Skylake-Server-v6)"
         case .n270_v1: return "Intel(R) Atom(TM) CPU N270 @ 1.60GHz (n270-v1)"
         case .core2duo_v1: return "Intel(R) Core(TM)2 Duo CPU T7700 @ 2.40GHz (core2duo-v1)"
         case .IvyBridge: return "IvyBridge"
@@ -621,6 +654,7 @@ enum QEMUCPU_i386: String, CaseIterable, QEMUCPU {
         case .Westmere_IBRS: return "Westmere-IBRS"
         case .YongFeng: return "YongFeng"
         case .YongFeng_v1: return "Zhaoxin YongFeng Processor (YongFeng-v1)"
+        case .YongFeng_v3: return "Zhaoxin YongFeng Processor [with the cache model and 0x1f leaf] (YongFeng-v3)"
         case .YongFeng_v2: return "Zhaoxin YongFeng Processor [with the correct model number] (YongFeng-v2)"
         case .athlon: return "athlon"
         case .base: return "base CPU model type with no features enabled (base)"
@@ -646,6 +680,7 @@ enum QEMUCPU_loongarch64: String, CaseIterable, QEMUCPU {
     case `default` = "default"
     case la132
     case la464
+    case la664
     case max
 
     var prettyValue: String {
@@ -653,6 +688,7 @@ enum QEMUCPU_loongarch64: String, CaseIterable, QEMUCPU {
         case .`default`: return NSLocalizedString("Default", comment: "QEMUConstantGenerated")
         case .la132: return "la132"
         case .la464: return "la464"
+        case .la664: return "la664"
         case .max: return "max"
         }
     }
@@ -689,18 +725,6 @@ enum QEMUCPU_m68k: String, CaseIterable, QEMUCPU {
 }
 
 enum QEMUCPU_microblaze: String, CaseIterable, QEMUCPU {
-    case `default` = "default"
-    case microblaze_cpu = "microblaze-cpu"
-
-    var prettyValue: String {
-        switch self {
-        case .`default`: return NSLocalizedString("Default", comment: "QEMUConstantGenerated")
-        case .microblaze_cpu: return "microblaze-cpu"
-        }
-    }
-}
-
-enum QEMUCPU_microblazeel: String, CaseIterable, QEMUCPU {
     case `default` = "default"
     case microblaze_cpu = "microblaze-cpu"
 
@@ -835,6 +859,7 @@ enum QEMUCPU_mips64: String, CaseIterable, QEMUCPU {
     case Octeon68XX
     case P5600
     case R4000
+    case R5900
     case VR5432
     case XBurstR1
     case XBurstR2
@@ -873,6 +898,7 @@ enum QEMUCPU_mips64: String, CaseIterable, QEMUCPU {
         case .Octeon68XX: return "Octeon68XX"
         case .P5600: return "P5600"
         case .R4000: return "R4000"
+        case .R5900: return "R5900"
         case .VR5432: return "VR5432"
         case .XBurstR1: return "XBurstR1"
         case .XBurstR2: return "XBurstR2"
@@ -913,6 +939,7 @@ enum QEMUCPU_mips64el: String, CaseIterable, QEMUCPU {
     case Octeon68XX
     case P5600
     case R4000
+    case R5900
     case VR5432
     case XBurstR1
     case XBurstR2
@@ -951,6 +978,7 @@ enum QEMUCPU_mips64el: String, CaseIterable, QEMUCPU {
         case .Octeon68XX: return "Octeon68XX"
         case .P5600: return "P5600"
         case .R4000: return "R4000"
+        case .R5900: return "R5900"
         case .VR5432: return "VR5432"
         case .XBurstR1: return "XBurstR1"
         case .XBurstR2: return "XBurstR2"
@@ -1144,6 +1172,9 @@ enum QEMUCPU_ppc: String, CaseIterable, QEMUCPU {
     case _405d4 = "405d4"
     case stb04
     case _405lp = "405lp"
+    case PPE42
+    case PPE42X
+    case PPE42XM
     case _440epa = "440epa"
     case _440epb = "440epb"
     case _405gpr = "405gpr"
@@ -1275,8 +1306,6 @@ enum QEMUCPU_ppc: String, CaseIterable, QEMUCPU {
     case mpc5200b_v20
     case mpc5200b_v21
     case g2legp3
-    case e200z5
-    case e200z6
     case g2ls
     case g2lels
     case apollo6
@@ -1284,7 +1313,6 @@ enum QEMUCPU_ppc: String, CaseIterable, QEMUCPU {
     case apollo7pm
     case arthur
     case conan_doyle = "conan/doyle"
-    case e200
     case e300
     case e500
     case e500v1
@@ -1532,6 +1560,9 @@ enum QEMUCPU_ppc: String, CaseIterable, QEMUCPU {
         case ._405d4: return "PVR 41810000 (405d4)"
         case .stb04: return "PVR 41810000 (stb04)"
         case ._405lp: return "PVR 41f10000 (405lp)"
+        case .PPE42: return "PVR 42000000 (PPE42)"
+        case .PPE42X: return "PVR 42100000 (PPE42X)"
+        case .PPE42XM: return "PVR 42200000 (PPE42XM)"
         case ._440epa: return "PVR 42221850 (440epa)"
         case ._440epb: return "PVR 422218d3 (440epb)"
         case ._405gpr: return "PVR 50910951 (405gpr)"
@@ -1663,8 +1694,6 @@ enum QEMUCPU_ppc: String, CaseIterable, QEMUCPU {
         case .mpc5200b_v20: return "PVR 80822011 (mpc5200b_v20)"
         case .mpc5200b_v21: return "PVR 80822011 (mpc5200b_v21)"
         case .g2legp3: return "PVR 80822013 (g2legp3)"
-        case .e200z5: return "PVR 81000000 (e200z5)"
-        case .e200z6: return "PVR 81120000 (e200z6)"
         case .g2ls: return "PVR 90810010 (g2ls)"
         case .g2lels: return "PVR a0822010 (g2lels)"
         case .apollo6: return "apollo6"
@@ -1672,7 +1701,6 @@ enum QEMUCPU_ppc: String, CaseIterable, QEMUCPU {
         case .apollo7pm: return "apollo7pm"
         case .arthur: return "arthur"
         case .conan_doyle: return "conan/doyle"
-        case .e200: return "e200"
         case .e300: return "e300"
         case .e500: return "e500"
         case .e500v1: return "e500v1"
@@ -1884,8 +1912,6 @@ enum QEMUCPU_ppc64: String, CaseIterable, QEMUCPU {
     case _970mp_v1_0 = "970mp_v1.0"
     case _970mp_v1_1 = "970mp_v1.1"
     case power7p_v2_1 = "power7p_v2.1"
-    case power8e_v2_1 = "power8e_v2.1"
-    case power8nvl_v1_0 = "power8nvl_v1.0"
     case power8_v2_0 = "power8_v2.0"
     case power9_v2_0 = "power9_v2.0"
     case power9_v2_2 = "power9_v2.2"
@@ -1943,6 +1969,9 @@ enum QEMUCPU_ppc64: String, CaseIterable, QEMUCPU {
     case _405d4 = "405d4"
     case stb04
     case _405lp = "405lp"
+    case PPE42
+    case PPE42X
+    case PPE42XM
     case _440epa = "440epa"
     case _440epb = "440epb"
     case _405gpr = "405gpr"
@@ -2076,8 +2105,6 @@ enum QEMUCPU_ppc64: String, CaseIterable, QEMUCPU {
     case mpc5200b_v20
     case mpc5200b_v21
     case g2legp3
-    case e200z5
-    case e200z6
     case g2ls
     case g2lels
     case apollo6
@@ -2085,7 +2112,6 @@ enum QEMUCPU_ppc64: String, CaseIterable, QEMUCPU {
     case apollo7pm
     case arthur
     case conan_doyle = "conan/doyle"
-    case e200
     case e300
     case e500
     case e500v1
@@ -2159,8 +2185,6 @@ enum QEMUCPU_ppc64: String, CaseIterable, QEMUCPU {
     case power7_ = "power7+"
     case power7_v2_1 = "power7+_v2.1"
     case power8
-    case power8e
-    case power8nvl
     case power9
     case powerquicc_ii = "powerquicc-ii"
     case ppc
@@ -2308,8 +2332,6 @@ enum QEMUCPU_ppc64: String, CaseIterable, QEMUCPU {
         case ._970mp_v1_0: return "PVR 00440100 (970mp_v1.0)"
         case ._970mp_v1_1: return "PVR 00440101 (970mp_v1.1)"
         case .power7p_v2_1: return "PVR 004a0201 (power7p_v2.1)"
-        case .power8e_v2_1: return "PVR 004b0201 (power8e_v2.1)"
-        case .power8nvl_v1_0: return "PVR 004c0100 (power8nvl_v1.0)"
         case .power8_v2_0: return "PVR 004d0200 (power8_v2.0)"
         case .power9_v2_0: return "PVR 004e1200 (power9_v2.0)"
         case .power9_v2_2: return "PVR 004e1202 (power9_v2.2)"
@@ -2367,6 +2389,9 @@ enum QEMUCPU_ppc64: String, CaseIterable, QEMUCPU {
         case ._405d4: return "PVR 41810000 (405d4)"
         case .stb04: return "PVR 41810000 (stb04)"
         case ._405lp: return "PVR 41f10000 (405lp)"
+        case .PPE42: return "PVR 42000000 (PPE42)"
+        case .PPE42X: return "PVR 42100000 (PPE42X)"
+        case .PPE42XM: return "PVR 42200000 (PPE42XM)"
         case ._440epa: return "PVR 42221850 (440epa)"
         case ._440epb: return "PVR 422218d3 (440epb)"
         case ._405gpr: return "PVR 50910951 (405gpr)"
@@ -2500,8 +2525,6 @@ enum QEMUCPU_ppc64: String, CaseIterable, QEMUCPU {
         case .mpc5200b_v20: return "PVR 80822011 (mpc5200b_v20)"
         case .mpc5200b_v21: return "PVR 80822011 (mpc5200b_v21)"
         case .g2legp3: return "PVR 80822013 (g2legp3)"
-        case .e200z5: return "PVR 81000000 (e200z5)"
-        case .e200z6: return "PVR 81120000 (e200z6)"
         case .g2ls: return "PVR 90810010 (g2ls)"
         case .g2lels: return "PVR a0822010 (g2lels)"
         case .apollo6: return "apollo6"
@@ -2509,7 +2532,6 @@ enum QEMUCPU_ppc64: String, CaseIterable, QEMUCPU {
         case .apollo7pm: return "apollo7pm"
         case .arthur: return "arthur"
         case .conan_doyle: return "conan/doyle"
-        case .e200: return "e200"
         case .e300: return "e300"
         case .e500: return "e500"
         case .e500v1: return "e500v1"
@@ -2583,8 +2605,6 @@ enum QEMUCPU_ppc64: String, CaseIterable, QEMUCPU {
         case .power7_: return "power7+"
         case .power7_v2_1: return "power7+_v2.1"
         case .power8: return "power8"
-        case .power8e: return "power8e"
-        case .power8nvl: return "power8nvl"
         case .power9: return "power9"
         case .powerquicc_ii: return "powerquicc-ii"
         case .ppc: return "ppc"
@@ -2633,6 +2653,8 @@ enum QEMUCPU_riscv64: String, CaseIterable, QEMUCPU {
     case lowrisc_ibex = "lowrisc-ibex"
     case max
     case max32
+    case mips_p8700 = "mips-p8700"
+    case riscv_server_ref = "riscv-server-ref"
     case rv32
     case rv32e
     case rv32i
@@ -2650,9 +2672,12 @@ enum QEMUCPU_riscv64: String, CaseIterable, QEMUCPU {
     case sifive_u34 = "sifive-u34"
     case sifive_u54 = "sifive-u54"
     case thead_c906 = "thead-c906"
+    case thead_c908 = "thead-c908"
+    case thead_c908v = "thead-c908v"
     case tt_ascalon = "tt-ascalon"
     case veyron_v1 = "veyron-v1"
     case x_rv128 = "x-rv128"
+    case xiangshan_kunminghu = "xiangshan-kunminghu"
     case xiangshan_nanhu = "xiangshan-nanhu"
 
     var prettyValue: String {
@@ -2661,6 +2686,8 @@ enum QEMUCPU_riscv64: String, CaseIterable, QEMUCPU {
         case .lowrisc_ibex: return "lowrisc-ibex"
         case .max: return "max"
         case .max32: return "max32"
+        case .mips_p8700: return "mips-p8700"
+        case .riscv_server_ref: return "riscv-server-ref"
         case .rv32: return "rv32"
         case .rv32e: return "rv32e"
         case .rv32i: return "rv32i"
@@ -2678,9 +2705,12 @@ enum QEMUCPU_riscv64: String, CaseIterable, QEMUCPU {
         case .sifive_u34: return "sifive-u34"
         case .sifive_u54: return "sifive-u54"
         case .thead_c906: return "thead-c906"
+        case .thead_c908: return "thead-c908"
+        case .thead_c908v: return "thead-c908v"
         case .tt_ascalon: return "tt-ascalon"
         case .veyron_v1: return "veyron-v1"
         case .x_rv128: return "x-rv128"
+        case .xiangshan_kunminghu: return "xiangshan-kunminghu"
         case .xiangshan_nanhu: return "xiangshan-nanhu"
         }
     }
@@ -3009,13 +3039,21 @@ enum QEMUCPU_x86_64: String, CaseIterable, QEMUCPU {
     case EPYC_v3 = "EPYC-v3"
     case EPYC_v2 = "EPYC-v2"
     case EPYC_Genoa_v1 = "EPYC-Genoa-v1"
+    case EPYC_Genoa_v2 = "EPYC-Genoa-v2"
+    case EPYC_Genoa_v3 = "EPYC-Genoa-v3"
     case EPYC_Milan_v1 = "EPYC-Milan-v1"
     case EPYC_Milan_v2 = "EPYC-Milan-v2"
+    case EPYC_Milan_v3 = "EPYC-Milan-v3"
+    case EPYC_Milan_v4 = "EPYC-Milan-v4"
     case EPYC_Rome_v1 = "EPYC-Rome-v1"
     case EPYC_Rome_v2 = "EPYC-Rome-v2"
     case EPYC_Rome_v3 = "EPYC-Rome-v3"
     case EPYC_Rome_v4 = "EPYC-Rome-v4"
+    case EPYC_Rome_v5 = "EPYC-Rome-v5"
+    case EPYC_Turin_v1 = "EPYC-Turin-v1"
+    case EPYC_Turin_v2 = "EPYC-Turin-v2"
     case EPYC_v4 = "EPYC-v4"
+    case EPYC_v5 = "EPYC-v5"
     case Opteron_G2_v1 = "Opteron_G2-v1"
     case Opteron_G3_v1 = "Opteron_G3-v1"
     case Opteron_G1_v1 = "Opteron_G1-v1"
@@ -3036,11 +3074,13 @@ enum QEMUCPU_x86_64: String, CaseIterable, QEMUCPU {
     case `default` = "default"
     case Denverton
     case Dhyana
+    case DiamondRapids
     case EPYC
     case EPYC_Genoa = "EPYC-Genoa"
     case EPYC_IBPB = "EPYC-IBPB"
     case EPYC_Milan = "EPYC-Milan"
     case EPYC_Rome = "EPYC-Rome"
+    case EPYC_Turin = "EPYC-Turin"
     case max
     case coreduo_v1 = "coreduo-v1"
     case GraniteRapids
@@ -3085,11 +3125,23 @@ enum QEMUCPU_x86_64: String, CaseIterable, QEMUCPU {
     case Cascadelake_Server_v4 = "Cascadelake-Server-v4"
     case Cascadelake_Server_v3 = "Cascadelake-Server-v3"
     case Cascadelake_Server_v2 = "Cascadelake-Server-v2"
+    case Cascadelake_Server_v7 = "Cascadelake-Server-v7"
+    case Cascadelake_Server_v6 = "Cascadelake-Server-v6"
     case ClearwaterForest_v1 = "ClearwaterForest-v1"
+    case ClearwaterForest_v4 = "ClearwaterForest-v4"
+    case ClearwaterForest_v2 = "ClearwaterForest-v2"
+    case ClearwaterForest_v3 = "ClearwaterForest-v3"
     case Cooperlake_v1 = "Cooperlake-v1"
     case Cooperlake_v2 = "Cooperlake-v2"
+    case DiamondRapids_v1 = "DiamondRapids-v1"
+    case DiamondRapids_v2 = "DiamondRapids-v2"
     case GraniteRapids_v1 = "GraniteRapids-v1"
     case GraniteRapids_v2 = "GraniteRapids-v2"
+    case GraniteRapids_v6 = "GraniteRapids-v6"
+    case GraniteRapids_v7 = "GraniteRapids-v7"
+    case GraniteRapids_v4 = "GraniteRapids-v4"
+    case GraniteRapids_v3 = "GraniteRapids-v3"
+    case GraniteRapids_v5 = "GraniteRapids-v5"
     case Icelake_Server_v1 = "Icelake-Server-v1"
     case Icelake_Server_v3 = "Icelake-Server-v3"
     case Icelake_Server_v4 = "Icelake-Server-v4"
@@ -3097,16 +3149,28 @@ enum QEMUCPU_x86_64: String, CaseIterable, QEMUCPU {
     case Icelake_Server_v7 = "Icelake-Server-v7"
     case Icelake_Server_v5 = "Icelake-Server-v5"
     case Icelake_Server_v2 = "Icelake-Server-v2"
+    case Icelake_Server_v9 = "Icelake-Server-v9"
+    case Icelake_Server_v8 = "Icelake-Server-v8"
     case SapphireRapids_v1 = "SapphireRapids-v1"
     case SapphireRapids_v2 = "SapphireRapids-v2"
     case SapphireRapids_v3 = "SapphireRapids-v3"
+    case SapphireRapids_v7 = "SapphireRapids-v7"
+    case SapphireRapids_v8 = "SapphireRapids-v8"
+    case SapphireRapids_v5 = "SapphireRapids-v5"
+    case SapphireRapids_v6 = "SapphireRapids-v6"
+    case SapphireRapids_v4 = "SapphireRapids-v4"
     case SierraForest_v1 = "SierraForest-v1"
     case SierraForest_v2 = "SierraForest-v2"
+    case SierraForest_v6 = "SierraForest-v6"
+    case SierraForest_v4 = "SierraForest-v4"
+    case SierraForest_v5 = "SierraForest-v5"
+    case SierraForest_v3 = "SierraForest-v3"
     case Skylake_Server_v1 = "Skylake-Server-v1"
     case Skylake_Server_v2 = "Skylake-Server-v2"
     case Skylake_Server_v3 = "Skylake-Server-v3"
     case Skylake_Server_v4 = "Skylake-Server-v4"
     case Skylake_Server_v5 = "Skylake-Server-v5"
+    case Skylake_Server_v6 = "Skylake-Server-v6"
     case n270_v1 = "n270-v1"
     case core2duo_v1 = "core2duo-v1"
     case IvyBridge
@@ -3140,6 +3204,7 @@ enum QEMUCPU_x86_64: String, CaseIterable, QEMUCPU {
     case Westmere_IBRS = "Westmere-IBRS"
     case YongFeng
     case YongFeng_v1 = "YongFeng-v1"
+    case YongFeng_v3 = "YongFeng-v3"
     case YongFeng_v2 = "YongFeng-v2"
     case athlon
     case base
@@ -3166,13 +3231,21 @@ enum QEMUCPU_x86_64: String, CaseIterable, QEMUCPU {
         case .EPYC_v3: return "AMD EPYC Processor (EPYC-v3)"
         case .EPYC_v2: return "AMD EPYC Processor (with IBPB) (EPYC-v2)"
         case .EPYC_Genoa_v1: return "AMD EPYC-Genoa Processor (EPYC-Genoa-v1)"
+        case .EPYC_Genoa_v2: return "AMD EPYC-Genoa-v2 Processor (EPYC-Genoa-v2)"
+        case .EPYC_Genoa_v3: return "AMD EPYC-Genoa-v3 Processor (EPYC-Genoa-v3)"
         case .EPYC_Milan_v1: return "AMD EPYC-Milan Processor (EPYC-Milan-v1)"
         case .EPYC_Milan_v2: return "AMD EPYC-Milan-v2 Processor (EPYC-Milan-v2)"
+        case .EPYC_Milan_v3: return "AMD EPYC-Milan-v3 Processor (EPYC-Milan-v3)"
+        case .EPYC_Milan_v4: return "AMD EPYC-Milan-v4 Processor (EPYC-Milan-v4)"
         case .EPYC_Rome_v1: return "AMD EPYC-Rome Processor (EPYC-Rome-v1)"
         case .EPYC_Rome_v2: return "AMD EPYC-Rome Processor (EPYC-Rome-v2)"
         case .EPYC_Rome_v3: return "AMD EPYC-Rome-v3 Processor (EPYC-Rome-v3)"
         case .EPYC_Rome_v4: return "AMD EPYC-Rome-v4 Processor (no XSAVES) (EPYC-Rome-v4)"
+        case .EPYC_Rome_v5: return "AMD EPYC-Rome-v5 Processor (EPYC-Rome-v5)"
+        case .EPYC_Turin_v1: return "AMD EPYC-Turin Processor (EPYC-Turin-v1)"
+        case .EPYC_Turin_v2: return "AMD EPYC-Turin-v2 Processor (EPYC-Turin-v2)"
         case .EPYC_v4: return "AMD EPYC-v4 Processor (EPYC-v4)"
+        case .EPYC_v5: return "AMD EPYC-v5 Processor (EPYC-v5)"
         case .Opteron_G2_v1: return "AMD Opteron 22xx (Gen 2 Class Opteron) (Opteron_G2-v1)"
         case .Opteron_G3_v1: return "AMD Opteron 23xx (Gen 3 Class Opteron) (Opteron_G3-v1)"
         case .Opteron_G1_v1: return "AMD Opteron 240 (Gen 1 Class Opteron) (Opteron_G1-v1)"
@@ -3193,11 +3266,13 @@ enum QEMUCPU_x86_64: String, CaseIterable, QEMUCPU {
         case .`default`: return NSLocalizedString("Default", comment: "QEMUConstantGenerated")
         case .Denverton: return "Denverton"
         case .Dhyana: return "Dhyana"
+        case .DiamondRapids: return "DiamondRapids"
         case .EPYC: return "EPYC"
         case .EPYC_Genoa: return "EPYC-Genoa"
         case .EPYC_IBPB: return "EPYC-IBPB"
         case .EPYC_Milan: return "EPYC-Milan"
         case .EPYC_Rome: return "EPYC-Rome"
+        case .EPYC_Turin: return "EPYC-Turin"
         case .max: return "Enables all features supported by the accelerator in the current host (max)"
         case .coreduo_v1: return "Genuine Intel(R) CPU T2600 @ 2.16GHz (coreduo-v1)"
         case .GraniteRapids: return "GraniteRapids"
@@ -3242,11 +3317,23 @@ enum QEMUCPU_x86_64: String, CaseIterable, QEMUCPU {
         case .Cascadelake_Server_v4: return "Intel Xeon Processor (Cascadelake) [ARCH_CAPABILITIES, EPT switching, no TSX] (Cascadelake-Server-v4)"
         case .Cascadelake_Server_v3: return "Intel Xeon Processor (Cascadelake) [ARCH_CAPABILITIES, no TSX] (Cascadelake-Server-v3)"
         case .Cascadelake_Server_v2: return "Intel Xeon Processor (Cascadelake) [ARCH_CAPABILITIES] (Cascadelake-Server-v2)"
+        case .Cascadelake_Server_v7: return "Intel Xeon Processor (Cascadelake) [with MBEC enabled] (Cascadelake-Server-v7)"
+        case .Cascadelake_Server_v6: return "Intel Xeon Processor (Cascadelake) [with MMIO/GDS/RFDS mitigation status] (Cascadelake-Server-v6)"
         case .ClearwaterForest_v1: return "Intel Xeon Processor (ClearwaterForest) (ClearwaterForest-v1)"
+        case .ClearwaterForest_v4: return "Intel Xeon Processor (ClearwaterForest) [with MBEC enabled] (ClearwaterForest-v4)"
+        case .ClearwaterForest_v2: return "Intel Xeon Processor (ClearwaterForest) [with cet-ss and cet-ibt] (ClearwaterForest-v2)"
+        case .ClearwaterForest_v3: return "Intel Xeon Processor (ClearwaterForest) [with its-no, cwf-ap cache model and 0x1f leaf] (ClearwaterForest-v3)"
         case .Cooperlake_v1: return "Intel Xeon Processor (Cooperlake) (Cooperlake-v1)"
         case .Cooperlake_v2: return "Intel Xeon Processor (Cooperlake) [XSAVES] (Cooperlake-v2)"
+        case .DiamondRapids_v1: return "Intel Xeon Processor (DiamondRapids) (DiamondRapids-v1)"
+        case .DiamondRapids_v2: return "Intel Xeon Processor (DiamondRapids) [with MBEC enabled] (DiamondRapids-v2)"
         case .GraniteRapids_v1: return "Intel Xeon Processor (GraniteRapids) (GraniteRapids-v1)"
         case .GraniteRapids_v2: return "Intel Xeon Processor (GraniteRapids) (GraniteRapids-v2)"
+        case .GraniteRapids_v6: return "Intel Xeon Processor (GraniteRapids) [with GDS and RFDS mitigation status] (GraniteRapids-v6)"
+        case .GraniteRapids_v7: return "Intel Xeon Processor (GraniteRapids) [with MBEC enabled] (GraniteRapids-v7)"
+        case .GraniteRapids_v4: return "Intel Xeon Processor (GraniteRapids) [with cet-ss and cet-ibt] (GraniteRapids-v4)"
+        case .GraniteRapids_v3: return "Intel Xeon Processor (GraniteRapids) [with gnr-sp cache model and 0x1f leaf] (GraniteRapids-v3)"
+        case .GraniteRapids_v5: return "Intel Xeon Processor (GraniteRapids) [with its-no] (GraniteRapids-v5)"
         case .Icelake_Server_v1: return "Intel Xeon Processor (Icelake) (Icelake-Server-v1)"
         case .Icelake_Server_v3: return "Intel Xeon Processor (Icelake) (Icelake-Server-v3)"
         case .Icelake_Server_v4: return "Intel Xeon Processor (Icelake) (Icelake-Server-v4)"
@@ -3254,16 +3341,28 @@ enum QEMUCPU_x86_64: String, CaseIterable, QEMUCPU {
         case .Icelake_Server_v7: return "Intel Xeon Processor (Icelake) [TSX, taa-no] (Icelake-Server-v7)"
         case .Icelake_Server_v5: return "Intel Xeon Processor (Icelake) [XSAVES] (Icelake-Server-v5)"
         case .Icelake_Server_v2: return "Intel Xeon Processor (Icelake) [no TSX] (Icelake-Server-v2)"
+        case .Icelake_Server_v9: return "Intel Xeon Processor (Icelake) [with MBEC enabled] (Icelake-Server-v9)"
+        case .Icelake_Server_v8: return "Intel Xeon Processor (Icelake) [with MMIO/GDS/RFDS mitigation status] (Icelake-Server-v8)"
         case .SapphireRapids_v1: return "Intel Xeon Processor (SapphireRapids) (SapphireRapids-v1)"
         case .SapphireRapids_v2: return "Intel Xeon Processor (SapphireRapids) (SapphireRapids-v2)"
         case .SapphireRapids_v3: return "Intel Xeon Processor (SapphireRapids) (SapphireRapids-v3)"
+        case .SapphireRapids_v7: return "Intel Xeon Processor (SapphireRapids) [with GDS and RFDS mitigation status] (SapphireRapids-v7)"
+        case .SapphireRapids_v8: return "Intel Xeon Processor (SapphireRapids) [with MBEC enabled] (SapphireRapids-v8)"
+        case .SapphireRapids_v5: return "Intel Xeon Processor (SapphireRapids) [with cet-ss and cet-ibt] (SapphireRapids-v5)"
+        case .SapphireRapids_v6: return "Intel Xeon Processor (SapphireRapids) [with its-no] (SapphireRapids-v6)"
+        case .SapphireRapids_v4: return "Intel Xeon Processor (SapphireRapids) [with spr-sp cache model and 0x1f leaf] (SapphireRapids-v4)"
         case .SierraForest_v1: return "Intel Xeon Processor (SierraForest) (SierraForest-v1)"
         case .SierraForest_v2: return "Intel Xeon Processor (SierraForest) (SierraForest-v2)"
+        case .SierraForest_v6: return "Intel Xeon Processor (SierraForest) [with MBEC enabled] (SierraForest-v6)"
+        case .SierraForest_v4: return "Intel Xeon Processor (SierraForest) [with cet-ss and cet-ibt] (SierraForest-v4)"
+        case .SierraForest_v5: return "Intel Xeon Processor (SierraForest) [with its-no] (SierraForest-v5)"
+        case .SierraForest_v3: return "Intel Xeon Processor (SierraForest) [with srf-sp cache model and 0x1f leaf] (SierraForest-v3)"
         case .Skylake_Server_v1: return "Intel Xeon Processor (Skylake) (Skylake-Server-v1)"
         case .Skylake_Server_v2: return "Intel Xeon Processor (Skylake, IBRS) (Skylake-Server-v2)"
         case .Skylake_Server_v3: return "Intel Xeon Processor (Skylake, IBRS, no TSX) (Skylake-Server-v3)"
         case .Skylake_Server_v4: return "Intel Xeon Processor (Skylake, IBRS, no TSX) [IBRS, EPT switching, no TSX] (Skylake-Server-v4)"
         case .Skylake_Server_v5: return "Intel Xeon Processor (Skylake, IBRS, no TSX) [IBRS, XSAVES, EPT switching, no TSX] (Skylake-Server-v5)"
+        case .Skylake_Server_v6: return "Intel Xeon Processor (Skylake, IBRS, no TSX) [with MBEC enabled] (Skylake-Server-v6)"
         case .n270_v1: return "Intel(R) Atom(TM) CPU N270 @ 1.60GHz (n270-v1)"
         case .core2duo_v1: return "Intel(R) Core(TM)2 Duo CPU T7700 @ 2.40GHz (core2duo-v1)"
         case .IvyBridge: return "IvyBridge"
@@ -3297,6 +3396,7 @@ enum QEMUCPU_x86_64: String, CaseIterable, QEMUCPU {
         case .Westmere_IBRS: return "Westmere-IBRS"
         case .YongFeng: return "YongFeng"
         case .YongFeng_v1: return "Zhaoxin YongFeng Processor (YongFeng-v1)"
+        case .YongFeng_v3: return "Zhaoxin YongFeng Processor [with the cache model and 0x1f leaf] (YongFeng-v3)"
         case .YongFeng_v2: return "Zhaoxin YongFeng Processor [with the correct model number] (YongFeng-v2)"
         case .athlon: return "athlon"
         case .base: return "base CPU model type with no features enabled (base)"
@@ -3382,12 +3482,22 @@ enum QEMUCPUFlag_i386: String, CaseIterable, QEMUCPUFlag {
     case amd_psfd = "amd-psfd"
     case amd_ssbd = "amd-ssbd"
     case amd_stibp = "amd-stibp"
+    case amx_avx512 = "amx-avx512"
     case amx_bf16 = "amx-bf16"
+    case amx_bf16_alias = "amx-bf16-alias"
     case amx_complex = "amx-complex"
+    case amx_complex_alias = "amx-complex-alias"
     case amx_fp16 = "amx-fp16"
+    case amx_fp16_alias = "amx-fp16-alias"
+    case amx_fp8 = "amx-fp8"
     case amx_int8 = "amx-int8"
+    case amx_int8_alias = "amx-int8-alias"
+    case amx_movrs = "amx-movrs"
+    case amx_tf32 = "amx-tf32"
     case amx_tile = "amx-tile"
     case apic
+    case apx_nci_ndd_nf = "apx-nci-ndd-nf"
+    case apxf
     case arat
     case arch_capabilities = "arch-capabilities"
     case arch_lbr = "arch-lbr"
@@ -3403,6 +3513,7 @@ enum QEMUCPUFlag_i386: String, CaseIterable, QEMUCPUFlag {
     case avx10_128 = "avx10-128"
     case avx10_256 = "avx10-256"
     case avx10_512 = "avx10-512"
+    case avx10_vnni_int = "avx10-vnni-int"
     case avx2
     case avx512_4fmaps = "avx512-4fmaps"
     case avx512_4vnniw = "avx512-4vnniw"
@@ -3427,6 +3538,8 @@ enum QEMUCPUFlag_i386: String, CaseIterable, QEMUCPUFlag {
     case bmi1
     case bmi2
     case bus_lock_detect = "bus-lock-detect"
+    case cet_ibt = "cet-ibt"
+    case cet_ss = "cet-ss"
     case cid
     case cldemote
     case clflush
@@ -3461,6 +3574,7 @@ enum QEMUCPUFlag_i386: String, CaseIterable, QEMUCPUFlag {
     case fma4
     case fpu
     case fred
+    case fs_gs_base_ns = "fs-gs-base-ns"
     case fsgsbase
     case fsrc
     case fsrm
@@ -3471,6 +3585,7 @@ enum QEMUCPUFlag_i386: String, CaseIterable, QEMUCPUFlag {
     case fzrm
     case gds_no = "gds-no"
     case gfni
+    case gmet
     case hle
     case ht
     case hypervisor
@@ -3486,6 +3601,7 @@ enum QEMUCPUFlag_i386: String, CaseIterable, QEMUCPUFlag {
     case invpcid
     case invtsc
     case ipred_ctrl = "ipred-ctrl"
+    case its_no = "its-no"
     case kvm_asyncpf = "kvm-asyncpf"
     case kvm_asyncpf_int = "kvm-asyncpf-int"
     case kvm_asyncpf_vmexit = "kvm-asyncpf-vmexit"
@@ -3522,8 +3638,10 @@ enum QEMUCPUFlag_i386: String, CaseIterable, QEMUCPUFlag {
     case movbe
     case movdir64b
     case movdiri
+    case movrs
     case mpx
     case msr
+    case msr_imm = "msr-imm"
     case mtrr
     case no_nested_data_bp = "no-nested-data-bp"
     case nodeid_msr = "nodeid-msr"
@@ -3557,6 +3675,7 @@ enum QEMUCPUFlag_i386: String, CaseIterable, QEMUCPUFlag {
     case pn
     case pni
     case popcnt
+    case prefetchi
     case prefetchiti
     case pschange_mc_no = "pschange-mc-no"
     case psdp_no = "psdp-no"
@@ -3623,6 +3742,8 @@ enum QEMUCPUFlag_i386: String, CaseIterable, QEMUCPUFlag {
     case tm
     case tm2
     case topoext
+    case tsa_l1_no = "tsa-l1-no"
+    case tsa_sq_no = "tsa-sq-no"
     case tsc
     case tsc_adjust = "tsc-adjust"
     case tsc_deadline = "tsc-deadline"
@@ -3632,6 +3753,7 @@ enum QEMUCPUFlag_i386: String, CaseIterable, QEMUCPUFlag {
     case umip
     case v_vmsave_vmload = "v-vmsave-vmload"
     case vaes
+    case verw_clear = "verw-clear"
     case vgif
     case virt_ssbd = "virt-ssbd"
     case vmcb_clean = "vmcb-clean"
@@ -3654,6 +3776,7 @@ enum QEMUCPUFlag_i386: String, CaseIterable, QEMUCPUFlag {
     case vmx_encls_exit = "vmx-encls-exit"
     case vmx_entry_ia32e_mode = "vmx-entry-ia32e-mode"
     case vmx_entry_load_bndcfgs = "vmx-entry-load-bndcfgs"
+    case vmx_entry_load_cet = "vmx-entry-load-cet"
     case vmx_entry_load_efer = "vmx-entry-load-efer"
     case vmx_entry_load_fred = "vmx-entry-load-fred"
     case vmx_entry_load_pat = "vmx-entry-load-pat"
@@ -3676,6 +3799,7 @@ enum QEMUCPUFlag_i386: String, CaseIterable, QEMUCPUFlag {
     case vmx_exit_load_perf_global_ctrl = "vmx-exit-load-perf-global-ctrl"
     case vmx_exit_load_pkrs = "vmx-exit-load-pkrs"
     case vmx_exit_nosave_debugctl = "vmx-exit-nosave-debugctl"
+    case vmx_exit_save_cet = "vmx-exit-save-cet"
     case vmx_exit_save_efer = "vmx-exit-save-efer"
     case vmx_exit_save_pat = "vmx-exit-save-pat"
     case vmx_exit_save_preemption_timer = "vmx-exit-save-preemption-timer"
@@ -3695,6 +3819,7 @@ enum QEMUCPUFlag_i386: String, CaseIterable, QEMUCPUFlag {
     case vmx_invvpid_single_addr = "vmx-invvpid-single-addr"
     case vmx_io_bitmap = "vmx-io-bitmap"
     case vmx_io_exit = "vmx-io-exit"
+    case vmx_mbec = "vmx-mbec"
     case vmx_monitor_exit = "vmx-monitor-exit"
     case vmx_movdr_exit = "vmx-movdr-exit"
     case vmx_msr_bitmap = "vmx-msr-bitmap"
@@ -3767,12 +3892,22 @@ enum QEMUCPUFlag_i386: String, CaseIterable, QEMUCPUFlag {
         case .amd_psfd: return "amd-psfd"
         case .amd_ssbd: return "amd-ssbd"
         case .amd_stibp: return "amd-stibp"
+        case .amx_avx512: return "amx-avx512"
         case .amx_bf16: return "amx-bf16"
+        case .amx_bf16_alias: return "amx-bf16-alias"
         case .amx_complex: return "amx-complex"
+        case .amx_complex_alias: return "amx-complex-alias"
         case .amx_fp16: return "amx-fp16"
+        case .amx_fp16_alias: return "amx-fp16-alias"
+        case .amx_fp8: return "amx-fp8"
         case .amx_int8: return "amx-int8"
+        case .amx_int8_alias: return "amx-int8-alias"
+        case .amx_movrs: return "amx-movrs"
+        case .amx_tf32: return "amx-tf32"
         case .amx_tile: return "amx-tile"
         case .apic: return "apic"
+        case .apx_nci_ndd_nf: return "apx-nci-ndd-nf"
+        case .apxf: return "apxf"
         case .arat: return "arat"
         case .arch_capabilities: return "arch-capabilities"
         case .arch_lbr: return "arch-lbr"
@@ -3788,6 +3923,7 @@ enum QEMUCPUFlag_i386: String, CaseIterable, QEMUCPUFlag {
         case .avx10_128: return "avx10-128"
         case .avx10_256: return "avx10-256"
         case .avx10_512: return "avx10-512"
+        case .avx10_vnni_int: return "avx10-vnni-int"
         case .avx2: return "avx2"
         case .avx512_4fmaps: return "avx512-4fmaps"
         case .avx512_4vnniw: return "avx512-4vnniw"
@@ -3812,6 +3948,8 @@ enum QEMUCPUFlag_i386: String, CaseIterable, QEMUCPUFlag {
         case .bmi1: return "bmi1"
         case .bmi2: return "bmi2"
         case .bus_lock_detect: return "bus-lock-detect"
+        case .cet_ibt: return "cet-ibt"
+        case .cet_ss: return "cet-ss"
         case .cid: return "cid"
         case .cldemote: return "cldemote"
         case .clflush: return "clflush"
@@ -3846,6 +3984,7 @@ enum QEMUCPUFlag_i386: String, CaseIterable, QEMUCPUFlag {
         case .fma4: return "fma4"
         case .fpu: return "fpu"
         case .fred: return "fred"
+        case .fs_gs_base_ns: return "fs-gs-base-ns"
         case .fsgsbase: return "fsgsbase"
         case .fsrc: return "fsrc"
         case .fsrm: return "fsrm"
@@ -3856,6 +3995,7 @@ enum QEMUCPUFlag_i386: String, CaseIterable, QEMUCPUFlag {
         case .fzrm: return "fzrm"
         case .gds_no: return "gds-no"
         case .gfni: return "gfni"
+        case .gmet: return "gmet"
         case .hle: return "hle"
         case .ht: return "ht"
         case .hypervisor: return "hypervisor"
@@ -3871,6 +4011,7 @@ enum QEMUCPUFlag_i386: String, CaseIterable, QEMUCPUFlag {
         case .invpcid: return "invpcid"
         case .invtsc: return "invtsc"
         case .ipred_ctrl: return "ipred-ctrl"
+        case .its_no: return "its-no"
         case .kvm_asyncpf: return "kvm-asyncpf"
         case .kvm_asyncpf_int: return "kvm-asyncpf-int"
         case .kvm_asyncpf_vmexit: return "kvm-asyncpf-vmexit"
@@ -3907,8 +4048,10 @@ enum QEMUCPUFlag_i386: String, CaseIterable, QEMUCPUFlag {
         case .movbe: return "movbe"
         case .movdir64b: return "movdir64b"
         case .movdiri: return "movdiri"
+        case .movrs: return "movrs"
         case .mpx: return "mpx"
         case .msr: return "msr"
+        case .msr_imm: return "msr-imm"
         case .mtrr: return "mtrr"
         case .no_nested_data_bp: return "no-nested-data-bp"
         case .nodeid_msr: return "nodeid-msr"
@@ -3942,6 +4085,7 @@ enum QEMUCPUFlag_i386: String, CaseIterable, QEMUCPUFlag {
         case .pn: return "pn"
         case .pni: return "pni"
         case .popcnt: return "popcnt"
+        case .prefetchi: return "prefetchi"
         case .prefetchiti: return "prefetchiti"
         case .pschange_mc_no: return "pschange-mc-no"
         case .psdp_no: return "psdp-no"
@@ -4008,6 +4152,8 @@ enum QEMUCPUFlag_i386: String, CaseIterable, QEMUCPUFlag {
         case .tm: return "tm"
         case .tm2: return "tm2"
         case .topoext: return "topoext"
+        case .tsa_l1_no: return "tsa-l1-no"
+        case .tsa_sq_no: return "tsa-sq-no"
         case .tsc: return "tsc"
         case .tsc_adjust: return "tsc-adjust"
         case .tsc_deadline: return "tsc-deadline"
@@ -4017,6 +4163,7 @@ enum QEMUCPUFlag_i386: String, CaseIterable, QEMUCPUFlag {
         case .umip: return "umip"
         case .v_vmsave_vmload: return "v-vmsave-vmload"
         case .vaes: return "vaes"
+        case .verw_clear: return "verw-clear"
         case .vgif: return "vgif"
         case .virt_ssbd: return "virt-ssbd"
         case .vmcb_clean: return "vmcb-clean"
@@ -4039,6 +4186,7 @@ enum QEMUCPUFlag_i386: String, CaseIterable, QEMUCPUFlag {
         case .vmx_encls_exit: return "vmx-encls-exit"
         case .vmx_entry_ia32e_mode: return "vmx-entry-ia32e-mode"
         case .vmx_entry_load_bndcfgs: return "vmx-entry-load-bndcfgs"
+        case .vmx_entry_load_cet: return "vmx-entry-load-cet"
         case .vmx_entry_load_efer: return "vmx-entry-load-efer"
         case .vmx_entry_load_fred: return "vmx-entry-load-fred"
         case .vmx_entry_load_pat: return "vmx-entry-load-pat"
@@ -4061,6 +4209,7 @@ enum QEMUCPUFlag_i386: String, CaseIterable, QEMUCPUFlag {
         case .vmx_exit_load_perf_global_ctrl: return "vmx-exit-load-perf-global-ctrl"
         case .vmx_exit_load_pkrs: return "vmx-exit-load-pkrs"
         case .vmx_exit_nosave_debugctl: return "vmx-exit-nosave-debugctl"
+        case .vmx_exit_save_cet: return "vmx-exit-save-cet"
         case .vmx_exit_save_efer: return "vmx-exit-save-efer"
         case .vmx_exit_save_pat: return "vmx-exit-save-pat"
         case .vmx_exit_save_preemption_timer: return "vmx-exit-save-preemption-timer"
@@ -4080,6 +4229,7 @@ enum QEMUCPUFlag_i386: String, CaseIterable, QEMUCPUFlag {
         case .vmx_invvpid_single_addr: return "vmx-invvpid-single-addr"
         case .vmx_io_bitmap: return "vmx-io-bitmap"
         case .vmx_io_exit: return "vmx-io-exit"
+        case .vmx_mbec: return "vmx-mbec"
         case .vmx_monitor_exit: return "vmx-monitor-exit"
         case .vmx_movdr_exit: return "vmx-movdr-exit"
         case .vmx_msr_bitmap: return "vmx-msr-bitmap"
@@ -4146,8 +4296,6 @@ typealias QEMUCPUFlag_m68k = AnyQEMUConstant
 
 typealias QEMUCPUFlag_microblaze = AnyQEMUConstant
 
-typealias QEMUCPUFlag_microblazeel = AnyQEMUConstant
-
 typealias QEMUCPUFlag_mips = AnyQEMUConstant
 
 typealias QEMUCPUFlag_mipsel = AnyQEMUConstant
@@ -4200,6 +4348,7 @@ enum QEMUCPUFlag_sparc: String, CaseIterable, QEMUCPUFlag {
 
 enum QEMUCPUFlag_sparc64: String, CaseIterable, QEMUCPUFlag {
     case cmt
+    case crypto
     case float128
     case fmaf
     case gl
@@ -4213,6 +4362,7 @@ enum QEMUCPUFlag_sparc64: String, CaseIterable, QEMUCPUFlag {
     var prettyValue: String {
         switch self {
         case .cmt: return "cmt"
+        case .crypto: return "crypto"
         case .float128: return "float128"
         case .fmaf: return "fmaf"
         case .gl: return "gl"
@@ -4242,12 +4392,22 @@ enum QEMUCPUFlag_x86_64: String, CaseIterable, QEMUCPUFlag {
     case amd_psfd = "amd-psfd"
     case amd_ssbd = "amd-ssbd"
     case amd_stibp = "amd-stibp"
+    case amx_avx512 = "amx-avx512"
     case amx_bf16 = "amx-bf16"
+    case amx_bf16_alias = "amx-bf16-alias"
     case amx_complex = "amx-complex"
+    case amx_complex_alias = "amx-complex-alias"
     case amx_fp16 = "amx-fp16"
+    case amx_fp16_alias = "amx-fp16-alias"
+    case amx_fp8 = "amx-fp8"
     case amx_int8 = "amx-int8"
+    case amx_int8_alias = "amx-int8-alias"
+    case amx_movrs = "amx-movrs"
+    case amx_tf32 = "amx-tf32"
     case amx_tile = "amx-tile"
     case apic
+    case apx_nci_ndd_nf = "apx-nci-ndd-nf"
+    case apxf
     case arat
     case arch_capabilities = "arch-capabilities"
     case arch_lbr = "arch-lbr"
@@ -4263,6 +4423,7 @@ enum QEMUCPUFlag_x86_64: String, CaseIterable, QEMUCPUFlag {
     case avx10_128 = "avx10-128"
     case avx10_256 = "avx10-256"
     case avx10_512 = "avx10-512"
+    case avx10_vnni_int = "avx10-vnni-int"
     case avx2
     case avx512_4fmaps = "avx512-4fmaps"
     case avx512_4vnniw = "avx512-4vnniw"
@@ -4287,6 +4448,8 @@ enum QEMUCPUFlag_x86_64: String, CaseIterable, QEMUCPUFlag {
     case bmi1
     case bmi2
     case bus_lock_detect = "bus-lock-detect"
+    case cet_ibt = "cet-ibt"
+    case cet_ss = "cet-ss"
     case cid
     case cldemote
     case clflush
@@ -4321,6 +4484,7 @@ enum QEMUCPUFlag_x86_64: String, CaseIterable, QEMUCPUFlag {
     case fma4
     case fpu
     case fred
+    case fs_gs_base_ns = "fs-gs-base-ns"
     case fsgsbase
     case fsrc
     case fsrm
@@ -4331,6 +4495,7 @@ enum QEMUCPUFlag_x86_64: String, CaseIterable, QEMUCPUFlag {
     case fzrm
     case gds_no = "gds-no"
     case gfni
+    case gmet
     case hle
     case ht
     case hypervisor
@@ -4346,6 +4511,7 @@ enum QEMUCPUFlag_x86_64: String, CaseIterable, QEMUCPUFlag {
     case invpcid
     case invtsc
     case ipred_ctrl = "ipred-ctrl"
+    case its_no = "its-no"
     case kvm_asyncpf = "kvm-asyncpf"
     case kvm_asyncpf_int = "kvm-asyncpf-int"
     case kvm_asyncpf_vmexit = "kvm-asyncpf-vmexit"
@@ -4382,8 +4548,10 @@ enum QEMUCPUFlag_x86_64: String, CaseIterable, QEMUCPUFlag {
     case movbe
     case movdir64b
     case movdiri
+    case movrs
     case mpx
     case msr
+    case msr_imm = "msr-imm"
     case mtrr
     case no_nested_data_bp = "no-nested-data-bp"
     case nodeid_msr = "nodeid-msr"
@@ -4417,6 +4585,7 @@ enum QEMUCPUFlag_x86_64: String, CaseIterable, QEMUCPUFlag {
     case pn
     case pni
     case popcnt
+    case prefetchi
     case prefetchiti
     case pschange_mc_no = "pschange-mc-no"
     case psdp_no = "psdp-no"
@@ -4483,6 +4652,8 @@ enum QEMUCPUFlag_x86_64: String, CaseIterable, QEMUCPUFlag {
     case tm
     case tm2
     case topoext
+    case tsa_l1_no = "tsa-l1-no"
+    case tsa_sq_no = "tsa-sq-no"
     case tsc
     case tsc_adjust = "tsc-adjust"
     case tsc_deadline = "tsc-deadline"
@@ -4492,6 +4663,7 @@ enum QEMUCPUFlag_x86_64: String, CaseIterable, QEMUCPUFlag {
     case umip
     case v_vmsave_vmload = "v-vmsave-vmload"
     case vaes
+    case verw_clear = "verw-clear"
     case vgif
     case virt_ssbd = "virt-ssbd"
     case vmcb_clean = "vmcb-clean"
@@ -4514,6 +4686,7 @@ enum QEMUCPUFlag_x86_64: String, CaseIterable, QEMUCPUFlag {
     case vmx_encls_exit = "vmx-encls-exit"
     case vmx_entry_ia32e_mode = "vmx-entry-ia32e-mode"
     case vmx_entry_load_bndcfgs = "vmx-entry-load-bndcfgs"
+    case vmx_entry_load_cet = "vmx-entry-load-cet"
     case vmx_entry_load_efer = "vmx-entry-load-efer"
     case vmx_entry_load_fred = "vmx-entry-load-fred"
     case vmx_entry_load_pat = "vmx-entry-load-pat"
@@ -4536,6 +4709,7 @@ enum QEMUCPUFlag_x86_64: String, CaseIterable, QEMUCPUFlag {
     case vmx_exit_load_perf_global_ctrl = "vmx-exit-load-perf-global-ctrl"
     case vmx_exit_load_pkrs = "vmx-exit-load-pkrs"
     case vmx_exit_nosave_debugctl = "vmx-exit-nosave-debugctl"
+    case vmx_exit_save_cet = "vmx-exit-save-cet"
     case vmx_exit_save_efer = "vmx-exit-save-efer"
     case vmx_exit_save_pat = "vmx-exit-save-pat"
     case vmx_exit_save_preemption_timer = "vmx-exit-save-preemption-timer"
@@ -4555,6 +4729,7 @@ enum QEMUCPUFlag_x86_64: String, CaseIterable, QEMUCPUFlag {
     case vmx_invvpid_single_addr = "vmx-invvpid-single-addr"
     case vmx_io_bitmap = "vmx-io-bitmap"
     case vmx_io_exit = "vmx-io-exit"
+    case vmx_mbec = "vmx-mbec"
     case vmx_monitor_exit = "vmx-monitor-exit"
     case vmx_movdr_exit = "vmx-movdr-exit"
     case vmx_msr_bitmap = "vmx-msr-bitmap"
@@ -4627,12 +4802,22 @@ enum QEMUCPUFlag_x86_64: String, CaseIterable, QEMUCPUFlag {
         case .amd_psfd: return "amd-psfd"
         case .amd_ssbd: return "amd-ssbd"
         case .amd_stibp: return "amd-stibp"
+        case .amx_avx512: return "amx-avx512"
         case .amx_bf16: return "amx-bf16"
+        case .amx_bf16_alias: return "amx-bf16-alias"
         case .amx_complex: return "amx-complex"
+        case .amx_complex_alias: return "amx-complex-alias"
         case .amx_fp16: return "amx-fp16"
+        case .amx_fp16_alias: return "amx-fp16-alias"
+        case .amx_fp8: return "amx-fp8"
         case .amx_int8: return "amx-int8"
+        case .amx_int8_alias: return "amx-int8-alias"
+        case .amx_movrs: return "amx-movrs"
+        case .amx_tf32: return "amx-tf32"
         case .amx_tile: return "amx-tile"
         case .apic: return "apic"
+        case .apx_nci_ndd_nf: return "apx-nci-ndd-nf"
+        case .apxf: return "apxf"
         case .arat: return "arat"
         case .arch_capabilities: return "arch-capabilities"
         case .arch_lbr: return "arch-lbr"
@@ -4648,6 +4833,7 @@ enum QEMUCPUFlag_x86_64: String, CaseIterable, QEMUCPUFlag {
         case .avx10_128: return "avx10-128"
         case .avx10_256: return "avx10-256"
         case .avx10_512: return "avx10-512"
+        case .avx10_vnni_int: return "avx10-vnni-int"
         case .avx2: return "avx2"
         case .avx512_4fmaps: return "avx512-4fmaps"
         case .avx512_4vnniw: return "avx512-4vnniw"
@@ -4672,6 +4858,8 @@ enum QEMUCPUFlag_x86_64: String, CaseIterable, QEMUCPUFlag {
         case .bmi1: return "bmi1"
         case .bmi2: return "bmi2"
         case .bus_lock_detect: return "bus-lock-detect"
+        case .cet_ibt: return "cet-ibt"
+        case .cet_ss: return "cet-ss"
         case .cid: return "cid"
         case .cldemote: return "cldemote"
         case .clflush: return "clflush"
@@ -4706,6 +4894,7 @@ enum QEMUCPUFlag_x86_64: String, CaseIterable, QEMUCPUFlag {
         case .fma4: return "fma4"
         case .fpu: return "fpu"
         case .fred: return "fred"
+        case .fs_gs_base_ns: return "fs-gs-base-ns"
         case .fsgsbase: return "fsgsbase"
         case .fsrc: return "fsrc"
         case .fsrm: return "fsrm"
@@ -4716,6 +4905,7 @@ enum QEMUCPUFlag_x86_64: String, CaseIterable, QEMUCPUFlag {
         case .fzrm: return "fzrm"
         case .gds_no: return "gds-no"
         case .gfni: return "gfni"
+        case .gmet: return "gmet"
         case .hle: return "hle"
         case .ht: return "ht"
         case .hypervisor: return "hypervisor"
@@ -4731,6 +4921,7 @@ enum QEMUCPUFlag_x86_64: String, CaseIterable, QEMUCPUFlag {
         case .invpcid: return "invpcid"
         case .invtsc: return "invtsc"
         case .ipred_ctrl: return "ipred-ctrl"
+        case .its_no: return "its-no"
         case .kvm_asyncpf: return "kvm-asyncpf"
         case .kvm_asyncpf_int: return "kvm-asyncpf-int"
         case .kvm_asyncpf_vmexit: return "kvm-asyncpf-vmexit"
@@ -4767,8 +4958,10 @@ enum QEMUCPUFlag_x86_64: String, CaseIterable, QEMUCPUFlag {
         case .movbe: return "movbe"
         case .movdir64b: return "movdir64b"
         case .movdiri: return "movdiri"
+        case .movrs: return "movrs"
         case .mpx: return "mpx"
         case .msr: return "msr"
+        case .msr_imm: return "msr-imm"
         case .mtrr: return "mtrr"
         case .no_nested_data_bp: return "no-nested-data-bp"
         case .nodeid_msr: return "nodeid-msr"
@@ -4802,6 +4995,7 @@ enum QEMUCPUFlag_x86_64: String, CaseIterable, QEMUCPUFlag {
         case .pn: return "pn"
         case .pni: return "pni"
         case .popcnt: return "popcnt"
+        case .prefetchi: return "prefetchi"
         case .prefetchiti: return "prefetchiti"
         case .pschange_mc_no: return "pschange-mc-no"
         case .psdp_no: return "psdp-no"
@@ -4868,6 +5062,8 @@ enum QEMUCPUFlag_x86_64: String, CaseIterable, QEMUCPUFlag {
         case .tm: return "tm"
         case .tm2: return "tm2"
         case .topoext: return "topoext"
+        case .tsa_l1_no: return "tsa-l1-no"
+        case .tsa_sq_no: return "tsa-sq-no"
         case .tsc: return "tsc"
         case .tsc_adjust: return "tsc-adjust"
         case .tsc_deadline: return "tsc-deadline"
@@ -4877,6 +5073,7 @@ enum QEMUCPUFlag_x86_64: String, CaseIterable, QEMUCPUFlag {
         case .umip: return "umip"
         case .v_vmsave_vmload: return "v-vmsave-vmload"
         case .vaes: return "vaes"
+        case .verw_clear: return "verw-clear"
         case .vgif: return "vgif"
         case .virt_ssbd: return "virt-ssbd"
         case .vmcb_clean: return "vmcb-clean"
@@ -4899,6 +5096,7 @@ enum QEMUCPUFlag_x86_64: String, CaseIterable, QEMUCPUFlag {
         case .vmx_encls_exit: return "vmx-encls-exit"
         case .vmx_entry_ia32e_mode: return "vmx-entry-ia32e-mode"
         case .vmx_entry_load_bndcfgs: return "vmx-entry-load-bndcfgs"
+        case .vmx_entry_load_cet: return "vmx-entry-load-cet"
         case .vmx_entry_load_efer: return "vmx-entry-load-efer"
         case .vmx_entry_load_fred: return "vmx-entry-load-fred"
         case .vmx_entry_load_pat: return "vmx-entry-load-pat"
@@ -4921,6 +5119,7 @@ enum QEMUCPUFlag_x86_64: String, CaseIterable, QEMUCPUFlag {
         case .vmx_exit_load_perf_global_ctrl: return "vmx-exit-load-perf-global-ctrl"
         case .vmx_exit_load_pkrs: return "vmx-exit-load-pkrs"
         case .vmx_exit_nosave_debugctl: return "vmx-exit-nosave-debugctl"
+        case .vmx_exit_save_cet: return "vmx-exit-save-cet"
         case .vmx_exit_save_efer: return "vmx-exit-save-efer"
         case .vmx_exit_save_pat: return "vmx-exit-save-pat"
         case .vmx_exit_save_preemption_timer: return "vmx-exit-save-preemption-timer"
@@ -4940,6 +5139,7 @@ enum QEMUCPUFlag_x86_64: String, CaseIterable, QEMUCPUFlag {
         case .vmx_invvpid_single_addr: return "vmx-invvpid-single-addr"
         case .vmx_io_bitmap: return "vmx-io-bitmap"
         case .vmx_io_exit: return "vmx-io-exit"
+        case .vmx_mbec: return "vmx-mbec"
         case .vmx_monitor_exit: return "vmx-monitor-exit"
         case .vmx_movdr_exit: return "vmx-movdr-exit"
         case .vmx_msr_bitmap: return "vmx-msr-bitmap"
@@ -5032,6 +5232,7 @@ enum QEMUTarget_arm: String, CaseIterable, QEMUTarget {
     case mps3_an524 = "mps3-an524"
     case mps3_an536 = "mps3-an536"
     case mps3_an547 = "mps3-an547"
+    case mps3_an555 = "mps3-an555"
     case musca_a = "musca-a"
     case musca_b1 = "musca-b1"
     case realview_eb_mpcore = "realview-eb-mpcore"
@@ -5044,17 +5245,21 @@ enum QEMUTarget_arm: String, CaseIterable, QEMUTarget {
     case versatilepb
     case imx25_pdk = "imx25-pdk"
     case ast1030_evb = "ast1030-evb"
+    case ast1040_evb = "ast1040-evb"
+    case ast1060_evb = "ast1060-evb"
+    case ast1080_evb = "ast1080-evb"
     case ast2500_evb = "ast2500-evb"
     case ast2600_evb = "ast2600-evb"
     case b_l475e_iot01a = "b-l475e-iot01a"
     case microbit
     case bpim2u
     case g220a_bmc = "g220a-bmc"
-    case highbank
-    case midway
     case canon_a1100 = "canon-a1100"
+    case anacapa_bmc = "anacapa-bmc"
     case bletchley_bmc = "bletchley-bmc"
+    case catalina_bmc = "catalina-bmc"
     case fuji_bmc = "fuji-bmc"
+    case sanmiguel_bmc = "sanmiguel-bmc"
     case tiogapass_bmc = "tiogapass-bmc"
     case yosemitev2_bmc = "yosemitev2-bmc"
     case fby35_bmc = "fby35-bmc"
@@ -5062,37 +5267,25 @@ enum QEMUTarget_arm: String, CaseIterable, QEMUTarget {
     case mcimx6ul_evk = "mcimx6ul-evk"
     case mcimx7d_sabre = "mcimx7d-sabre"
     case rainier_bmc = "rainier-bmc"
-    case fp5280g2_bmc = "fp5280g2-bmc"
     case kudo_bmc = "kudo-bmc"
-    case musicpal
-    case fby35
+    case max78000fthr
     case mori_bmc = "mori-bmc"
     case netduino2
     case netduinoplus2
     case npcm750_evb = "npcm750-evb"
-    case sonorapass_bmc = "sonorapass-bmc"
+    case gb200nvl_bmc = "gb200nvl-bmc"
     case olimex_stm32_h405 = "olimex-stm32-h405"
     case palmetto_bmc = "palmetto-bmc"
     case romulus_bmc = "romulus-bmc"
     case witherspoon_bmc = "witherspoon-bmc"
     case orangepi_pc = "orangepi-pc"
-    case virt
     case virt_10_0 = "virt-10.0"
-    case virt_2_10 = "virt-2.10"
-    case virt_2_11 = "virt-2.11"
-    case virt_2_12 = "virt-2.12"
-    case virt_2_6 = "virt-2.6"
-    case virt_2_7 = "virt-2.7"
-    case virt_2_8 = "virt-2.8"
-    case virt_2_9 = "virt-2.9"
-    case virt_3_0 = "virt-3.0"
-    case virt_3_1 = "virt-3.1"
-    case virt_4_0 = "virt-4.0"
-    case virt_4_1 = "virt-4.1"
-    case virt_4_2 = "virt-4.2"
-    case virt_5_0 = "virt-5.0"
-    case virt_5_1 = "virt-5.1"
-    case virt_5_2 = "virt-5.2"
+    case virt_10_1 = "virt-10.1"
+    case virt_10_2 = "virt-10.2"
+    case virt_11_0 = "virt-11.0"
+    case virt_11_1 = "virt-11.1"
+    case virt
+    case virt_11_2 = "virt-11.2"
     case virt_6_0 = "virt-6.0"
     case virt_6_1 = "virt-6.1"
     case virt_6_2 = "virt-6.2"
@@ -5105,8 +5298,6 @@ enum QEMUTarget_arm: String, CaseIterable, QEMUTarget {
     case virt_9_0 = "virt-9.0"
     case virt_9_1 = "virt-9.1"
     case virt_9_2 = "virt-9.2"
-    case qcom_dc_scm_v1_bmc = "qcom-dc-scm-v1-bmc"
-    case qcom_firework_bmc = "qcom-firework-bmc"
     case quanta_gbs_bmc = "quanta-gbs-bmc"
     case quanta_gsj = "quanta-gsj"
     case quanta_q71l_bmc = "quanta-q71l-bmc"
@@ -5145,6 +5336,7 @@ enum QEMUTarget_arm: String, CaseIterable, QEMUTarget {
         case .mps3_an524: return "ARM MPS3 with AN524 FPGA image for dual Cortex-M33 (mps3-an524)"
         case .mps3_an536: return "ARM MPS3 with AN536 FPGA image for Cortex-R52 (mps3-an536)"
         case .mps3_an547: return "ARM MPS3 with AN547 FPGA image for Cortex-M55 (mps3-an547)"
+        case .mps3_an555: return "ARM MPS3 with AN555 FPGA image for Cortex-M85 (mps3-an555)"
         case .musca_a: return "ARM Musca-A board (dual Cortex-M33) (musca-a)"
         case .musca_b1: return "ARM Musca-B1 board (dual Cortex-M33) (musca-b1)"
         case .realview_eb_mpcore: return "ARM RealView Emulation Baseboard (ARM11MPCore) (realview-eb-mpcore)"
@@ -5157,17 +5349,21 @@ enum QEMUTarget_arm: String, CaseIterable, QEMUTarget {
         case .versatilepb: return "ARM Versatile/PB (ARM926EJ-S) (versatilepb)"
         case .imx25_pdk: return "ARM i.MX25 PDK board (ARM926) (imx25-pdk)"
         case .ast1030_evb: return "Aspeed AST1030 MiniBMC (Cortex-M4) (ast1030-evb)"
+        case .ast1040_evb: return "Aspeed AST1040 BIC EVB (Cortex-M4F) (ast1040-evb)"
+        case .ast1060_evb: return "Aspeed AST1060 Platform Root of Trust (Cortex-M4) (ast1060-evb)"
+        case .ast1080_evb: return "Aspeed AST1080 Platform Root of Trust (Cortex-M4) (ast1080-evb)"
         case .ast2500_evb: return "Aspeed AST2500 EVB (ARM1176) (ast2500-evb)"
         case .ast2600_evb: return "Aspeed AST2600 EVB (Cortex-A7) (ast2600-evb)"
         case .b_l475e_iot01a: return "B-L475E-IOT01A Discovery Kit (Cortex-M4) (b-l475e-iot01a)"
         case .microbit: return "BBC micro:bit (Cortex-M0) (microbit)"
         case .bpim2u: return "Bananapi M2U (Cortex-A7) (bpim2u)"
         case .g220a_bmc: return "Bytedance G220A BMC (ARM1176) (g220a-bmc)"
-        case .highbank: return "Calxeda Highbank (ECX-1000) (highbank)"
-        case .midway: return "Calxeda Midway (ECX-2000) (midway)"
         case .canon_a1100: return "Canon PowerShot A1100 IS (ARM946) (canon-a1100)"
+        case .anacapa_bmc: return "Facebook Anacapa BMC (Cortex-A7) (anacapa-bmc)"
         case .bletchley_bmc: return "Facebook Bletchley BMC (Cortex-A7) (bletchley-bmc)"
+        case .catalina_bmc: return "Facebook Catalina BMC (Cortex-A7) (catalina-bmc)"
         case .fuji_bmc: return "Facebook Fuji BMC (Cortex-A7) (fuji-bmc)"
+        case .sanmiguel_bmc: return "Facebook SanMiguel BMC (Cortex-A7) (sanmiguel-bmc)"
         case .tiogapass_bmc: return "Facebook Tiogapass BMC (ARM1176) (tiogapass-bmc)"
         case .yosemitev2_bmc: return "Facebook YosemiteV2 BMC (ARM1176) (yosemitev2-bmc)"
         case .fby35_bmc: return "Facebook fby35 BMC (Cortex-A7) (fby35-bmc)"
@@ -5175,53 +5371,39 @@ enum QEMUTarget_arm: String, CaseIterable, QEMUTarget {
         case .mcimx6ul_evk: return "Freescale i.MX6UL Evaluation Kit (Cortex-A7) (mcimx6ul-evk)"
         case .mcimx7d_sabre: return "Freescale i.MX7 DUAL SABRE (Cortex-A7) (mcimx7d-sabre)"
         case .rainier_bmc: return "IBM Rainier BMC (Cortex-A7) (rainier-bmc)"
-        case .fp5280g2_bmc: return "Inspur FP5280G2 BMC (ARM1176) (fp5280g2-bmc)"
         case .kudo_bmc: return "Kudo BMC (Cortex-A9) (kudo-bmc)"
-        case .musicpal: return "Marvell 88w8618 / MusicPal (ARM926EJ-S) (musicpal)"
-        case .fby35: return "Meta Platforms fby35 (fby35)"
+        case .max78000fthr: return "MAX78000FTHR Board (Cortex-M4 / (Unimplemented) RISC-V) (max78000fthr)"
         case .mori_bmc: return "Mori BMC (Cortex-A9) (mori-bmc)"
         case .netduino2: return "Netduino 2 Machine (Cortex-M3) (netduino2)"
         case .netduinoplus2: return "Netduino Plus 2 Machine (Cortex-M4) (netduinoplus2)"
         case .npcm750_evb: return "Nuvoton NPCM750 Evaluation Board (Cortex-A9) (npcm750-evb)"
-        case .sonorapass_bmc: return "OCP SonoraPass BMC (ARM1176) (sonorapass-bmc)"
+        case .gb200nvl_bmc: return "Nvidia GB200NVL BMC (Cortex-A7) (gb200nvl-bmc)"
         case .olimex_stm32_h405: return "Olimex STM32-H405 (Cortex-M4) (olimex-stm32-h405)"
         case .palmetto_bmc: return "OpenPOWER Palmetto BMC (ARM926EJ-S) (palmetto-bmc)"
         case .romulus_bmc: return "OpenPOWER Romulus BMC (ARM1176) (romulus-bmc)"
         case .witherspoon_bmc: return "OpenPOWER Witherspoon BMC (ARM1176) (witherspoon-bmc)"
         case .orangepi_pc: return "Orange Pi PC (Cortex-A7) (orangepi-pc)"
-        case .virt: return "QEMU 10.0 ARM Virtual Machine (alias of virt-10.0) (virt)"
         case .virt_10_0: return "QEMU 10.0 ARM Virtual Machine (virt-10.0)"
-        case .virt_2_10: return "QEMU 2.10 ARM Virtual Machine (deprecated) (virt-2.10)"
-        case .virt_2_11: return "QEMU 2.11 ARM Virtual Machine (deprecated) (virt-2.11)"
-        case .virt_2_12: return "QEMU 2.12 ARM Virtual Machine (deprecated) (virt-2.12)"
-        case .virt_2_6: return "QEMU 2.6 ARM Virtual Machine (deprecated) (virt-2.6)"
-        case .virt_2_7: return "QEMU 2.7 ARM Virtual Machine (deprecated) (virt-2.7)"
-        case .virt_2_8: return "QEMU 2.8 ARM Virtual Machine (deprecated) (virt-2.8)"
-        case .virt_2_9: return "QEMU 2.9 ARM Virtual Machine (deprecated) (virt-2.9)"
-        case .virt_3_0: return "QEMU 3.0 ARM Virtual Machine (deprecated) (virt-3.0)"
-        case .virt_3_1: return "QEMU 3.1 ARM Virtual Machine (deprecated) (virt-3.1)"
-        case .virt_4_0: return "QEMU 4.0 ARM Virtual Machine (deprecated) (virt-4.0)"
-        case .virt_4_1: return "QEMU 4.1 ARM Virtual Machine (deprecated) (virt-4.1)"
-        case .virt_4_2: return "QEMU 4.2 ARM Virtual Machine (deprecated) (virt-4.2)"
-        case .virt_5_0: return "QEMU 5.0 ARM Virtual Machine (deprecated) (virt-5.0)"
-        case .virt_5_1: return "QEMU 5.1 ARM Virtual Machine (deprecated) (virt-5.1)"
-        case .virt_5_2: return "QEMU 5.2 ARM Virtual Machine (deprecated) (virt-5.2)"
+        case .virt_10_1: return "QEMU 10.1 ARM Virtual Machine (virt-10.1)"
+        case .virt_10_2: return "QEMU 10.2 ARM Virtual Machine (virt-10.2)"
+        case .virt_11_0: return "QEMU 11.0 ARM Virtual Machine (virt-11.0)"
+        case .virt_11_1: return "QEMU 11.1 ARM Virtual Machine (virt-11.1)"
+        case .virt: return "QEMU 11.2 ARM Virtual Machine (alias of virt-11.2) (virt)"
+        case .virt_11_2: return "QEMU 11.2 ARM Virtual Machine (virt-11.2)"
         case .virt_6_0: return "QEMU 6.0 ARM Virtual Machine (deprecated) (virt-6.0)"
         case .virt_6_1: return "QEMU 6.1 ARM Virtual Machine (deprecated) (virt-6.1)"
         case .virt_6_2: return "QEMU 6.2 ARM Virtual Machine (deprecated) (virt-6.2)"
         case .virt_7_0: return "QEMU 7.0 ARM Virtual Machine (deprecated) (virt-7.0)"
-        case .virt_7_1: return "QEMU 7.1 ARM Virtual Machine (virt-7.1)"
-        case .virt_7_2: return "QEMU 7.2 ARM Virtual Machine (virt-7.2)"
-        case .virt_8_0: return "QEMU 8.0 ARM Virtual Machine (virt-8.0)"
-        case .virt_8_1: return "QEMU 8.1 ARM Virtual Machine (virt-8.1)"
-        case .virt_8_2: return "QEMU 8.2 ARM Virtual Machine (virt-8.2)"
+        case .virt_7_1: return "QEMU 7.1 ARM Virtual Machine (deprecated) (virt-7.1)"
+        case .virt_7_2: return "QEMU 7.2 ARM Virtual Machine (deprecated) (virt-7.2)"
+        case .virt_8_0: return "QEMU 8.0 ARM Virtual Machine (deprecated) (virt-8.0)"
+        case .virt_8_1: return "QEMU 8.1 ARM Virtual Machine (deprecated) (virt-8.1)"
+        case .virt_8_2: return "QEMU 8.2 ARM Virtual Machine (deprecated) (virt-8.2)"
         case .virt_9_0: return "QEMU 9.0 ARM Virtual Machine (virt-9.0)"
         case .virt_9_1: return "QEMU 9.1 ARM Virtual Machine (virt-9.1)"
         case .virt_9_2: return "QEMU 9.2 ARM Virtual Machine (virt-9.2)"
-        case .qcom_dc_scm_v1_bmc: return "Qualcomm DC-SCM V1 BMC (Cortex A7) (qcom-dc-scm-v1-bmc)"
-        case .qcom_firework_bmc: return "Qualcomm DC-SCM V1/Firework BMC (Cortex A7) (qcom-firework-bmc)"
         case .quanta_gbs_bmc: return "Quanta GBS (Cortex-A9) (quanta-gbs-bmc)"
-        case .quanta_gsj: return "Quanta GSJ (Cortex-A9) (quanta-gsj)"
+        case .quanta_gsj: return "Quanta GSJ (Cortex-A9) (deprecated) (quanta-gsj)"
         case .quanta_q71l_bmc: return "Quanta-Q71l BMC (ARM926EJ-S) (quanta-q71l-bmc)"
         case .raspi2b: return "Raspberry Pi 2B (revision 1.1) (raspi2b)"
         case .raspi1ap: return "Raspberry Pi A+ (revision 1.1) (raspi1ap)"
@@ -5245,6 +5427,9 @@ enum QEMUTarget_arm: String, CaseIterable, QEMUTarget {
 }
 
 enum QEMUTarget_aarch64: String, CaseIterable, QEMUTarget {
+    case amd_versal2_virt = "amd-versal2-virt"
+    case xlnx_versal_virt = "xlnx-versal-virt"
+    case amd_versal_virt = "amd-versal-virt"
     case integratorcp
     case kzm
     case mps2_an385 = "mps2-an385"
@@ -5256,6 +5441,7 @@ enum QEMUTarget_aarch64: String, CaseIterable, QEMUTarget {
     case mps3_an524 = "mps3-an524"
     case mps3_an536 = "mps3-an536"
     case mps3_an547 = "mps3-an547"
+    case mps3_an555 = "mps3-an555"
     case musca_a = "musca-a"
     case musca_b1 = "musca-b1"
     case realview_eb_mpcore = "realview-eb-mpcore"
@@ -5267,22 +5453,26 @@ enum QEMUTarget_aarch64: String, CaseIterable, QEMUTarget {
     case versatileab
     case versatilepb
     case imx25_pdk = "imx25-pdk"
-    case vmapple
     case ast1030_evb = "ast1030-evb"
+    case ast1040_evb = "ast1040-evb"
+    case ast1060_evb = "ast1060-evb"
+    case ast1080_evb = "ast1080-evb"
     case ast2500_evb = "ast2500-evb"
     case ast2600_evb = "ast2600-evb"
-    case ast2700_evb = "ast2700-evb"
-    case ast2700a0_evb = "ast2700a0-evb"
     case ast2700a1_evb = "ast2700a1-evb"
+    case ast2700_evb = "ast2700-evb"
+    case ast2700a2_evb = "ast2700a2-evb"
+    case axiado_scm3003 = "axiado-scm3003"
     case b_l475e_iot01a = "b-l475e-iot01a"
     case microbit
     case bpim2u
     case g220a_bmc = "g220a-bmc"
-    case highbank
-    case midway
     case canon_a1100 = "canon-a1100"
+    case anacapa_bmc = "anacapa-bmc"
     case bletchley_bmc = "bletchley-bmc"
+    case catalina_bmc = "catalina-bmc"
     case fuji_bmc = "fuji-bmc"
+    case sanmiguel_bmc = "sanmiguel-bmc"
     case tiogapass_bmc = "tiogapass-bmc"
     case yosemitev2_bmc = "yosemitev2-bmc"
     case fby35_bmc = "fby35-bmc"
@@ -5290,40 +5480,29 @@ enum QEMUTarget_aarch64: String, CaseIterable, QEMUTarget {
     case mcimx6ul_evk = "mcimx6ul-evk"
     case mcimx7d_sabre = "mcimx7d-sabre"
     case rainier_bmc = "rainier-bmc"
-    case fp5280g2_bmc = "fp5280g2-bmc"
     case kudo_bmc = "kudo-bmc"
-    case musicpal
-    case fby35
+    case max78000fthr
     case mori_bmc = "mori-bmc"
     case imx8mp_evk = "imx8mp-evk"
+    case imx8mm_evk = "imx8mm-evk"
     case netduino2
     case netduinoplus2
     case npcm750_evb = "npcm750-evb"
     case npcm845_evb = "npcm845-evb"
-    case sonorapass_bmc = "sonorapass-bmc"
+    case gb200nvl_bmc = "gb200nvl-bmc"
     case olimex_stm32_h405 = "olimex-stm32-h405"
     case palmetto_bmc = "palmetto-bmc"
     case romulus_bmc = "romulus-bmc"
     case witherspoon_bmc = "witherspoon-bmc"
     case orangepi_pc = "orangepi-pc"
     case sbsa_ref = "sbsa-ref"
-    case virt
     case virt_10_0 = "virt-10.0"
-    case virt_2_10 = "virt-2.10"
-    case virt_2_11 = "virt-2.11"
-    case virt_2_12 = "virt-2.12"
-    case virt_2_6 = "virt-2.6"
-    case virt_2_7 = "virt-2.7"
-    case virt_2_8 = "virt-2.8"
-    case virt_2_9 = "virt-2.9"
-    case virt_3_0 = "virt-3.0"
-    case virt_3_1 = "virt-3.1"
-    case virt_4_0 = "virt-4.0"
-    case virt_4_1 = "virt-4.1"
-    case virt_4_2 = "virt-4.2"
-    case virt_5_0 = "virt-5.0"
-    case virt_5_1 = "virt-5.1"
-    case virt_5_2 = "virt-5.2"
+    case virt_10_1 = "virt-10.1"
+    case virt_10_2 = "virt-10.2"
+    case virt_11_0 = "virt-11.0"
+    case virt_11_1 = "virt-11.1"
+    case virt
+    case virt_11_2 = "virt-11.2"
     case virt_6_0 = "virt-6.0"
     case virt_6_1 = "virt-6.1"
     case virt_6_2 = "virt-6.2"
@@ -5336,8 +5515,6 @@ enum QEMUTarget_aarch64: String, CaseIterable, QEMUTarget {
     case virt_9_0 = "virt-9.0"
     case virt_9_1 = "virt-9.1"
     case virt_9_2 = "virt-9.2"
-    case qcom_dc_scm_v1_bmc = "qcom-dc-scm-v1-bmc"
-    case qcom_firework_bmc = "qcom-firework-bmc"
     case quanta_gbs_bmc = "quanta-gbs-bmc"
     case quanta_gsj = "quanta-gsj"
     case quanta_q71l_bmc = "quanta-q71l-bmc"
@@ -5358,9 +5535,9 @@ enum QEMUTarget_aarch64: String, CaseIterable, QEMUTarget {
     case lm3s811evb
     case supermicrox11_bmc = "supermicrox11-bmc"
     case supermicro_x11spi_bmc = "supermicro-x11spi-bmc"
-    case xlnx_versal_virt = "xlnx-versal-virt"
     case xilinx_zynq_a9 = "xilinx-zynq-a9"
     case xlnx_zcu102 = "xlnx-zcu102"
+    case ast2700fc
     case cubieboard
     case none
 
@@ -5370,6 +5547,9 @@ enum QEMUTarget_aarch64: String, CaseIterable, QEMUTarget {
 
     var prettyValue: String {
         switch self {
+        case .amd_versal2_virt: return "AMD Versal Gen 2 Virtual development board (amd-versal2-virt)"
+        case .xlnx_versal_virt: return "AMD Versal Virtual development board (alias of amd-versal-virt) (xlnx-versal-virt)"
+        case .amd_versal_virt: return "AMD Versal Virtual development board (amd-versal-virt)"
         case .integratorcp: return "ARM Integrator/CP (ARM926EJ-S) (integratorcp)"
         case .kzm: return "ARM KZM Emulation Baseboard (ARM1136) (kzm)"
         case .mps2_an385: return "ARM MPS2 with AN385 FPGA image for Cortex-M3 (mps2-an385)"
@@ -5381,6 +5561,7 @@ enum QEMUTarget_aarch64: String, CaseIterable, QEMUTarget {
         case .mps3_an524: return "ARM MPS3 with AN524 FPGA image for dual Cortex-M33 (mps3-an524)"
         case .mps3_an536: return "ARM MPS3 with AN536 FPGA image for Cortex-R52 (mps3-an536)"
         case .mps3_an547: return "ARM MPS3 with AN547 FPGA image for Cortex-M55 (mps3-an547)"
+        case .mps3_an555: return "ARM MPS3 with AN555 FPGA image for Cortex-M85 (mps3-an555)"
         case .musca_a: return "ARM Musca-A board (dual Cortex-M33) (musca-a)"
         case .musca_b1: return "ARM Musca-B1 board (dual Cortex-M33) (musca-b1)"
         case .realview_eb_mpcore: return "ARM RealView Emulation Baseboard (ARM11MPCore) (realview-eb-mpcore)"
@@ -5392,22 +5573,26 @@ enum QEMUTarget_aarch64: String, CaseIterable, QEMUTarget {
         case .versatileab: return "ARM Versatile/AB (ARM926EJ-S) (versatileab)"
         case .versatilepb: return "ARM Versatile/PB (ARM926EJ-S) (versatilepb)"
         case .imx25_pdk: return "ARM i.MX25 PDK board (ARM926) (imx25-pdk)"
-        case .vmapple: return "Apple aarch64 Virtual Machine (vmapple)"
         case .ast1030_evb: return "Aspeed AST1030 MiniBMC (Cortex-M4) (ast1030-evb)"
+        case .ast1040_evb: return "Aspeed AST1040 BIC EVB (Cortex-M4F) (ast1040-evb)"
+        case .ast1060_evb: return "Aspeed AST1060 Platform Root of Trust (Cortex-M4) (ast1060-evb)"
+        case .ast1080_evb: return "Aspeed AST1080 Platform Root of Trust (Cortex-M4) (ast1080-evb)"
         case .ast2500_evb: return "Aspeed AST2500 EVB (ARM1176) (ast2500-evb)"
         case .ast2600_evb: return "Aspeed AST2600 EVB (Cortex-A7) (ast2600-evb)"
-        case .ast2700_evb: return "Aspeed AST2700 A0 EVB (Cortex-A35) (alias of ast2700a0-evb) (ast2700-evb)"
-        case .ast2700a0_evb: return "Aspeed AST2700 A0 EVB (Cortex-A35) (ast2700a0-evb)"
         case .ast2700a1_evb: return "Aspeed AST2700 A1 EVB (Cortex-A35) (ast2700a1-evb)"
+        case .ast2700_evb: return "Aspeed AST2700 A2 EVB (Cortex-A35) (alias of ast2700a2-evb) (ast2700-evb)"
+        case .ast2700a2_evb: return "Aspeed AST2700 A2 EVB (Cortex-A35) (ast2700a2-evb)"
+        case .axiado_scm3003: return "Axiado SCM3003 EVK Board (axiado-scm3003)"
         case .b_l475e_iot01a: return "B-L475E-IOT01A Discovery Kit (Cortex-M4) (b-l475e-iot01a)"
         case .microbit: return "BBC micro:bit (Cortex-M0) (microbit)"
         case .bpim2u: return "Bananapi M2U (Cortex-A7) (bpim2u)"
         case .g220a_bmc: return "Bytedance G220A BMC (ARM1176) (g220a-bmc)"
-        case .highbank: return "Calxeda Highbank (ECX-1000) (highbank)"
-        case .midway: return "Calxeda Midway (ECX-2000) (midway)"
         case .canon_a1100: return "Canon PowerShot A1100 IS (ARM946) (canon-a1100)"
+        case .anacapa_bmc: return "Facebook Anacapa BMC (Cortex-A7) (anacapa-bmc)"
         case .bletchley_bmc: return "Facebook Bletchley BMC (Cortex-A7) (bletchley-bmc)"
+        case .catalina_bmc: return "Facebook Catalina BMC (Cortex-A7) (catalina-bmc)"
         case .fuji_bmc: return "Facebook Fuji BMC (Cortex-A7) (fuji-bmc)"
+        case .sanmiguel_bmc: return "Facebook SanMiguel BMC (Cortex-A7) (sanmiguel-bmc)"
         case .tiogapass_bmc: return "Facebook Tiogapass BMC (ARM1176) (tiogapass-bmc)"
         case .yosemitev2_bmc: return "Facebook YosemiteV2 BMC (ARM1176) (yosemitev2-bmc)"
         case .fby35_bmc: return "Facebook fby35 BMC (Cortex-A7) (fby35-bmc)"
@@ -5415,56 +5600,43 @@ enum QEMUTarget_aarch64: String, CaseIterable, QEMUTarget {
         case .mcimx6ul_evk: return "Freescale i.MX6UL Evaluation Kit (Cortex-A7) (mcimx6ul-evk)"
         case .mcimx7d_sabre: return "Freescale i.MX7 DUAL SABRE (Cortex-A7) (mcimx7d-sabre)"
         case .rainier_bmc: return "IBM Rainier BMC (Cortex-A7) (rainier-bmc)"
-        case .fp5280g2_bmc: return "Inspur FP5280G2 BMC (ARM1176) (fp5280g2-bmc)"
         case .kudo_bmc: return "Kudo BMC (Cortex-A9) (kudo-bmc)"
-        case .musicpal: return "Marvell 88w8618 / MusicPal (ARM926EJ-S) (musicpal)"
-        case .fby35: return "Meta Platforms fby35 (fby35)"
+        case .max78000fthr: return "MAX78000FTHR Board (Cortex-M4 / (Unimplemented) RISC-V) (max78000fthr)"
         case .mori_bmc: return "Mori BMC (Cortex-A9) (mori-bmc)"
         case .imx8mp_evk: return "NXP i.MX 8M Plus EVK Board (imx8mp-evk)"
+        case .imx8mm_evk: return "NXP i.MX 8MM EVK Board (imx8mm-evk)"
         case .netduino2: return "Netduino 2 Machine (Cortex-M3) (netduino2)"
         case .netduinoplus2: return "Netduino Plus 2 Machine (Cortex-M4) (netduinoplus2)"
         case .npcm750_evb: return "Nuvoton NPCM750 Evaluation Board (Cortex-A9) (npcm750-evb)"
         case .npcm845_evb: return "Nuvoton NPCM845 Evaluation Board (Cortex-A35) (npcm845-evb)"
-        case .sonorapass_bmc: return "OCP SonoraPass BMC (ARM1176) (sonorapass-bmc)"
+        case .gb200nvl_bmc: return "Nvidia GB200NVL BMC (Cortex-A7) (gb200nvl-bmc)"
         case .olimex_stm32_h405: return "Olimex STM32-H405 (Cortex-M4) (olimex-stm32-h405)"
         case .palmetto_bmc: return "OpenPOWER Palmetto BMC (ARM926EJ-S) (palmetto-bmc)"
         case .romulus_bmc: return "OpenPOWER Romulus BMC (ARM1176) (romulus-bmc)"
         case .witherspoon_bmc: return "OpenPOWER Witherspoon BMC (ARM1176) (witherspoon-bmc)"
         case .orangepi_pc: return "Orange Pi PC (Cortex-A7) (orangepi-pc)"
         case .sbsa_ref: return "QEMU 'SBSA Reference' ARM Virtual Machine (sbsa-ref)"
-        case .virt: return "QEMU 10.0 ARM Virtual Machine (alias of virt-10.0) (virt)"
         case .virt_10_0: return "QEMU 10.0 ARM Virtual Machine (virt-10.0)"
-        case .virt_2_10: return "QEMU 2.10 ARM Virtual Machine (deprecated) (virt-2.10)"
-        case .virt_2_11: return "QEMU 2.11 ARM Virtual Machine (deprecated) (virt-2.11)"
-        case .virt_2_12: return "QEMU 2.12 ARM Virtual Machine (deprecated) (virt-2.12)"
-        case .virt_2_6: return "QEMU 2.6 ARM Virtual Machine (deprecated) (virt-2.6)"
-        case .virt_2_7: return "QEMU 2.7 ARM Virtual Machine (deprecated) (virt-2.7)"
-        case .virt_2_8: return "QEMU 2.8 ARM Virtual Machine (deprecated) (virt-2.8)"
-        case .virt_2_9: return "QEMU 2.9 ARM Virtual Machine (deprecated) (virt-2.9)"
-        case .virt_3_0: return "QEMU 3.0 ARM Virtual Machine (deprecated) (virt-3.0)"
-        case .virt_3_1: return "QEMU 3.1 ARM Virtual Machine (deprecated) (virt-3.1)"
-        case .virt_4_0: return "QEMU 4.0 ARM Virtual Machine (deprecated) (virt-4.0)"
-        case .virt_4_1: return "QEMU 4.1 ARM Virtual Machine (deprecated) (virt-4.1)"
-        case .virt_4_2: return "QEMU 4.2 ARM Virtual Machine (deprecated) (virt-4.2)"
-        case .virt_5_0: return "QEMU 5.0 ARM Virtual Machine (deprecated) (virt-5.0)"
-        case .virt_5_1: return "QEMU 5.1 ARM Virtual Machine (deprecated) (virt-5.1)"
-        case .virt_5_2: return "QEMU 5.2 ARM Virtual Machine (deprecated) (virt-5.2)"
+        case .virt_10_1: return "QEMU 10.1 ARM Virtual Machine (virt-10.1)"
+        case .virt_10_2: return "QEMU 10.2 ARM Virtual Machine (virt-10.2)"
+        case .virt_11_0: return "QEMU 11.0 ARM Virtual Machine (virt-11.0)"
+        case .virt_11_1: return "QEMU 11.1 ARM Virtual Machine (virt-11.1)"
+        case .virt: return "QEMU 11.2 ARM Virtual Machine (alias of virt-11.2) (virt)"
+        case .virt_11_2: return "QEMU 11.2 ARM Virtual Machine (virt-11.2)"
         case .virt_6_0: return "QEMU 6.0 ARM Virtual Machine (deprecated) (virt-6.0)"
         case .virt_6_1: return "QEMU 6.1 ARM Virtual Machine (deprecated) (virt-6.1)"
         case .virt_6_2: return "QEMU 6.2 ARM Virtual Machine (deprecated) (virt-6.2)"
         case .virt_7_0: return "QEMU 7.0 ARM Virtual Machine (deprecated) (virt-7.0)"
-        case .virt_7_1: return "QEMU 7.1 ARM Virtual Machine (virt-7.1)"
-        case .virt_7_2: return "QEMU 7.2 ARM Virtual Machine (virt-7.2)"
-        case .virt_8_0: return "QEMU 8.0 ARM Virtual Machine (virt-8.0)"
-        case .virt_8_1: return "QEMU 8.1 ARM Virtual Machine (virt-8.1)"
-        case .virt_8_2: return "QEMU 8.2 ARM Virtual Machine (virt-8.2)"
+        case .virt_7_1: return "QEMU 7.1 ARM Virtual Machine (deprecated) (virt-7.1)"
+        case .virt_7_2: return "QEMU 7.2 ARM Virtual Machine (deprecated) (virt-7.2)"
+        case .virt_8_0: return "QEMU 8.0 ARM Virtual Machine (deprecated) (virt-8.0)"
+        case .virt_8_1: return "QEMU 8.1 ARM Virtual Machine (deprecated) (virt-8.1)"
+        case .virt_8_2: return "QEMU 8.2 ARM Virtual Machine (deprecated) (virt-8.2)"
         case .virt_9_0: return "QEMU 9.0 ARM Virtual Machine (virt-9.0)"
         case .virt_9_1: return "QEMU 9.1 ARM Virtual Machine (virt-9.1)"
         case .virt_9_2: return "QEMU 9.2 ARM Virtual Machine (virt-9.2)"
-        case .qcom_dc_scm_v1_bmc: return "Qualcomm DC-SCM V1 BMC (Cortex A7) (qcom-dc-scm-v1-bmc)"
-        case .qcom_firework_bmc: return "Qualcomm DC-SCM V1/Firework BMC (Cortex A7) (qcom-firework-bmc)"
         case .quanta_gbs_bmc: return "Quanta GBS (Cortex-A9) (quanta-gbs-bmc)"
-        case .quanta_gsj: return "Quanta GSJ (Cortex-A9) (quanta-gsj)"
+        case .quanta_gsj: return "Quanta GSJ (Cortex-A9) (deprecated) (quanta-gsj)"
         case .quanta_q71l_bmc: return "Quanta-Q71l BMC (ARM926EJ-S) (quanta-q71l-bmc)"
         case .raspi2b: return "Raspberry Pi 2B (revision 1.1) (raspi2b)"
         case .raspi3ap: return "Raspberry Pi 3A+ (revision 1.0) (raspi3ap)"
@@ -5483,9 +5655,9 @@ enum QEMUTarget_aarch64: String, CaseIterable, QEMUTarget {
         case .lm3s811evb: return "Stellaris LM3S811EVB (Cortex-M3) (lm3s811evb)"
         case .supermicrox11_bmc: return "Supermicro X11 BMC (ARM926EJ-S) (supermicrox11-bmc)"
         case .supermicro_x11spi_bmc: return "Supermicro X11 SPI BMC (ARM1176) (supermicro-x11spi-bmc)"
-        case .xlnx_versal_virt: return "Xilinx Versal Virtual development board (xlnx-versal-virt)"
         case .xilinx_zynq_a9: return "Xilinx Zynq 7000 Platform Baseboard for Cortex-A9 (xilinx-zynq-a9)"
         case .xlnx_zcu102: return "Xilinx ZynqMP ZCU102 board with 4xA53s and 2xR5Fs based on the value of smp (xlnx-zcu102)"
+        case .ast2700fc: return "ast2700 full core support (ast2700fc)"
         case .cubieboard: return "cubietech cubieboard (Cortex-A8) (cubieboard)"
         case .none: return "empty machine (none)"
         }
@@ -5523,6 +5695,8 @@ enum QEMUTarget_avr: String, CaseIterable, QEMUTarget {
 }
 
 enum QEMUTarget_hppa: String, CaseIterable, QEMUTarget {
+    case _715 = "715"
+    case A400
     case B160L
     case C3700
     case none
@@ -5533,6 +5707,8 @@ enum QEMUTarget_hppa: String, CaseIterable, QEMUTarget {
 
     var prettyValue: String {
         switch self {
+        case ._715: return "HP 715/64 workstation (715)"
+        case .A400: return "HP A400-44 server (A400)"
         case .B160L: return "HP B160L workstation (default) (B160L)"
         case .C3700: return "HP C3700 workstation (C3700)"
         case .none: return "empty machine (none)"
@@ -5543,56 +5719,26 @@ enum QEMUTarget_hppa: String, CaseIterable, QEMUTarget {
 enum QEMUTarget_i386: String, CaseIterable, QEMUTarget {
     case isapc
     case q35
-    case pc_q35_2_10 = "pc-q35-2.10"
-    case pc_q35_2_11 = "pc-q35-2.11"
-    case pc_q35_2_12 = "pc-q35-2.12"
-    case pc_q35_2_4 = "pc-q35-2.4"
-    case pc_q35_2_5 = "pc-q35-2.5"
-    case pc_q35_2_6 = "pc-q35-2.6"
-    case pc_q35_2_7 = "pc-q35-2.7"
-    case pc_q35_2_8 = "pc-q35-2.8"
-    case pc_q35_2_9 = "pc-q35-2.9"
-    case pc_q35_3_0 = "pc-q35-3.0"
-    case pc_q35_3_1 = "pc-q35-3.1"
-    case pc_q35_4_0 = "pc-q35-4.0"
-    case pc_q35_4_0_1 = "pc-q35-4.0.1"
-    case pc_q35_4_1 = "pc-q35-4.1"
-    case pc_q35_4_2 = "pc-q35-4.2"
-    case pc_q35_5_0 = "pc-q35-5.0"
-    case pc_q35_5_1 = "pc-q35-5.1"
-    case pc_q35_5_2 = "pc-q35-5.2"
     case pc_q35_6_0 = "pc-q35-6.0"
     case pc_q35_6_1 = "pc-q35-6.1"
     case pc_q35_6_2 = "pc-q35-6.2"
     case pc_q35_7_0 = "pc-q35-7.0"
-    case pc_q35_10_0 = "pc-q35-10.0"
     case pc_q35_7_1 = "pc-q35-7.1"
     case pc_q35_7_2 = "pc-q35-7.2"
     case pc_q35_8_0 = "pc-q35-8.0"
     case pc_q35_8_1 = "pc-q35-8.1"
     case pc_q35_8_2 = "pc-q35-8.2"
+    case pc_q35_10_0 = "pc-q35-10.0"
+    case pc_q35_10_1 = "pc-q35-10.1"
+    case pc_q35_10_2 = "pc-q35-10.2"
+    case pc_q35_11_0 = "pc-q35-11.0"
+    case pc_q35_11_1 = "pc-q35-11.1"
+    case pc_q35_11_2 = "pc-q35-11.2"
     case pc_q35_9_0 = "pc-q35-9.0"
     case pc_q35_9_1 = "pc-q35-9.1"
     case pc_q35_9_2 = "pc-q35-9.2"
     case pc
-    case pc_i440fx_10_0 = "pc-i440fx-10.0"
-    case pc_i440fx_2_10 = "pc-i440fx-2.10"
-    case pc_i440fx_2_11 = "pc-i440fx-2.11"
-    case pc_i440fx_2_12 = "pc-i440fx-2.12"
-    case pc_i440fx_2_4 = "pc-i440fx-2.4"
-    case pc_i440fx_2_5 = "pc-i440fx-2.5"
-    case pc_i440fx_2_6 = "pc-i440fx-2.6"
-    case pc_i440fx_2_7 = "pc-i440fx-2.7"
-    case pc_i440fx_2_8 = "pc-i440fx-2.8"
-    case pc_i440fx_2_9 = "pc-i440fx-2.9"
-    case pc_i440fx_3_0 = "pc-i440fx-3.0"
-    case pc_i440fx_3_1 = "pc-i440fx-3.1"
-    case pc_i440fx_4_0 = "pc-i440fx-4.0"
-    case pc_i440fx_4_1 = "pc-i440fx-4.1"
-    case pc_i440fx_4_2 = "pc-i440fx-4.2"
-    case pc_i440fx_5_0 = "pc-i440fx-5.0"
-    case pc_i440fx_5_1 = "pc-i440fx-5.1"
-    case pc_i440fx_5_2 = "pc-i440fx-5.2"
+    case pc_i440fx_11_2 = "pc-i440fx-11.2"
     case pc_i440fx_6_0 = "pc-i440fx-6.0"
     case pc_i440fx_6_1 = "pc-i440fx-6.1"
     case pc_i440fx_6_2 = "pc-i440fx-6.2"
@@ -5602,6 +5748,11 @@ enum QEMUTarget_i386: String, CaseIterable, QEMUTarget {
     case pc_i440fx_8_0 = "pc-i440fx-8.0"
     case pc_i440fx_8_1 = "pc-i440fx-8.1"
     case pc_i440fx_8_2 = "pc-i440fx-8.2"
+    case pc_i440fx_10_0 = "pc-i440fx-10.0"
+    case pc_i440fx_10_1 = "pc-i440fx-10.1"
+    case pc_i440fx_10_2 = "pc-i440fx-10.2"
+    case pc_i440fx_11_0 = "pc-i440fx-11.0"
+    case pc_i440fx_11_1 = "pc-i440fx-11.1"
     case pc_i440fx_9_0 = "pc-i440fx-9.0"
     case pc_i440fx_9_1 = "pc-i440fx-9.1"
     case pc_i440fx_9_2 = "pc-i440fx-9.2"
@@ -5615,66 +5766,41 @@ enum QEMUTarget_i386: String, CaseIterable, QEMUTarget {
     var prettyValue: String {
         switch self {
         case .isapc: return "ISA-only PC (isapc)"
-        case .q35: return "Standard PC (Q35 + ICH9, 2009) (alias of pc-q35-10.0) (q35)"
-        case .pc_q35_2_10: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-2.10)"
-        case .pc_q35_2_11: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-2.11)"
-        case .pc_q35_2_12: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-2.12)"
-        case .pc_q35_2_4: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-2.4)"
-        case .pc_q35_2_5: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-2.5)"
-        case .pc_q35_2_6: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-2.6)"
-        case .pc_q35_2_7: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-2.7)"
-        case .pc_q35_2_8: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-2.8)"
-        case .pc_q35_2_9: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-2.9)"
-        case .pc_q35_3_0: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-3.0)"
-        case .pc_q35_3_1: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-3.1)"
-        case .pc_q35_4_0: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-4.0)"
-        case .pc_q35_4_0_1: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-4.0.1)"
-        case .pc_q35_4_1: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-4.1)"
-        case .pc_q35_4_2: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-4.2)"
-        case .pc_q35_5_0: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-5.0)"
-        case .pc_q35_5_1: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-5.1)"
-        case .pc_q35_5_2: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-5.2)"
+        case .q35: return "Standard PC (Q35 + ICH9, 2009) (alias of pc-q35-11.2) (q35)"
         case .pc_q35_6_0: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-6.0)"
         case .pc_q35_6_1: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-6.1)"
         case .pc_q35_6_2: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-6.2)"
         case .pc_q35_7_0: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-7.0)"
+        case .pc_q35_7_1: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-7.1)"
+        case .pc_q35_7_2: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-7.2)"
+        case .pc_q35_8_0: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-8.0)"
+        case .pc_q35_8_1: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-8.1)"
+        case .pc_q35_8_2: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-8.2)"
         case .pc_q35_10_0: return "Standard PC (Q35 + ICH9, 2009) (pc-q35-10.0)"
-        case .pc_q35_7_1: return "Standard PC (Q35 + ICH9, 2009) (pc-q35-7.1)"
-        case .pc_q35_7_2: return "Standard PC (Q35 + ICH9, 2009) (pc-q35-7.2)"
-        case .pc_q35_8_0: return "Standard PC (Q35 + ICH9, 2009) (pc-q35-8.0)"
-        case .pc_q35_8_1: return "Standard PC (Q35 + ICH9, 2009) (pc-q35-8.1)"
-        case .pc_q35_8_2: return "Standard PC (Q35 + ICH9, 2009) (pc-q35-8.2)"
+        case .pc_q35_10_1: return "Standard PC (Q35 + ICH9, 2009) (pc-q35-10.1)"
+        case .pc_q35_10_2: return "Standard PC (Q35 + ICH9, 2009) (pc-q35-10.2)"
+        case .pc_q35_11_0: return "Standard PC (Q35 + ICH9, 2009) (pc-q35-11.0)"
+        case .pc_q35_11_1: return "Standard PC (Q35 + ICH9, 2009) (pc-q35-11.1)"
+        case .pc_q35_11_2: return "Standard PC (Q35 + ICH9, 2009) (pc-q35-11.2)"
         case .pc_q35_9_0: return "Standard PC (Q35 + ICH9, 2009) (pc-q35-9.0)"
         case .pc_q35_9_1: return "Standard PC (Q35 + ICH9, 2009) (pc-q35-9.1)"
         case .pc_q35_9_2: return "Standard PC (Q35 + ICH9, 2009) (pc-q35-9.2)"
-        case .pc: return "Standard PC (i440FX + PIIX, 1996) (alias of pc-i440fx-10.0) (pc)"
-        case .pc_i440fx_10_0: return "Standard PC (i440FX + PIIX, 1996) (default) (pc-i440fx-10.0)"
-        case .pc_i440fx_2_10: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-2.10)"
-        case .pc_i440fx_2_11: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-2.11)"
-        case .pc_i440fx_2_12: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-2.12)"
-        case .pc_i440fx_2_4: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-2.4)"
-        case .pc_i440fx_2_5: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-2.5)"
-        case .pc_i440fx_2_6: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-2.6)"
-        case .pc_i440fx_2_7: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-2.7)"
-        case .pc_i440fx_2_8: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-2.8)"
-        case .pc_i440fx_2_9: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-2.9)"
-        case .pc_i440fx_3_0: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-3.0)"
-        case .pc_i440fx_3_1: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-3.1)"
-        case .pc_i440fx_4_0: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-4.0)"
-        case .pc_i440fx_4_1: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-4.1)"
-        case .pc_i440fx_4_2: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-4.2)"
-        case .pc_i440fx_5_0: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-5.0)"
-        case .pc_i440fx_5_1: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-5.1)"
-        case .pc_i440fx_5_2: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-5.2)"
+        case .pc: return "Standard PC (i440FX + PIIX, 1996) (alias of pc-i440fx-11.2) (pc)"
+        case .pc_i440fx_11_2: return "Standard PC (i440FX + PIIX, 1996) (default) (pc-i440fx-11.2)"
         case .pc_i440fx_6_0: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-6.0)"
         case .pc_i440fx_6_1: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-6.1)"
         case .pc_i440fx_6_2: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-6.2)"
         case .pc_i440fx_7_0: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-7.0)"
-        case .pc_i440fx_7_1: return "Standard PC (i440FX + PIIX, 1996) (pc-i440fx-7.1)"
-        case .pc_i440fx_7_2: return "Standard PC (i440FX + PIIX, 1996) (pc-i440fx-7.2)"
-        case .pc_i440fx_8_0: return "Standard PC (i440FX + PIIX, 1996) (pc-i440fx-8.0)"
-        case .pc_i440fx_8_1: return "Standard PC (i440FX + PIIX, 1996) (pc-i440fx-8.1)"
-        case .pc_i440fx_8_2: return "Standard PC (i440FX + PIIX, 1996) (pc-i440fx-8.2)"
+        case .pc_i440fx_7_1: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-7.1)"
+        case .pc_i440fx_7_2: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-7.2)"
+        case .pc_i440fx_8_0: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-8.0)"
+        case .pc_i440fx_8_1: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-8.1)"
+        case .pc_i440fx_8_2: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-8.2)"
+        case .pc_i440fx_10_0: return "Standard PC (i440FX + PIIX, 1996) (pc-i440fx-10.0)"
+        case .pc_i440fx_10_1: return "Standard PC (i440FX + PIIX, 1996) (pc-i440fx-10.1)"
+        case .pc_i440fx_10_2: return "Standard PC (i440FX + PIIX, 1996) (pc-i440fx-10.2)"
+        case .pc_i440fx_11_0: return "Standard PC (i440FX + PIIX, 1996) (pc-i440fx-11.0)"
+        case .pc_i440fx_11_1: return "Standard PC (i440FX + PIIX, 1996) (pc-i440fx-11.1)"
         case .pc_i440fx_9_0: return "Standard PC (i440FX + PIIX, 1996) (pc-i440fx-9.0)"
         case .pc_i440fx_9_1: return "Standard PC (i440FX + PIIX, 1996) (pc-i440fx-9.1)"
         case .pc_i440fx_9_2: return "Standard PC (i440FX + PIIX, 1996) (pc-i440fx-9.2)"
@@ -5685,16 +5811,20 @@ enum QEMUTarget_i386: String, CaseIterable, QEMUTarget {
 }
 
 enum QEMUTarget_loongarch64: String, CaseIterable, QEMUTarget {
+    case virt_11_1 = "virt-11.1"
     case virt
+    case virt_11_2 = "virt-11.2"
     case none
 
     static var `default`: QEMUTarget_loongarch64 {
-        .virt
+        .virt_11_2
     }
 
     var prettyValue: String {
         switch self {
-        case .virt: return "QEMU LoongArch Virtual Machine (default) (virt)"
+        case .virt_11_1: return "QEMU 11.1 LoongArch Virtual Machine (virt-11.1)"
+        case .virt: return "QEMU 11.2 LoongArch Virtual Machine (alias of virt-11.2) (virt)"
+        case .virt_11_2: return "QEMU 11.2 LoongArch Virtual Machine (default) (virt-11.2)"
         case .none: return "empty machine (none)"
         }
     }
@@ -5705,8 +5835,13 @@ enum QEMUTarget_m68k: String, CaseIterable, QEMUTarget {
     case mcf5208evb
     case q800
     case next_cube = "next-cube"
-    case virt
     case virt_10_0 = "virt-10.0"
+    case virt_10_1 = "virt-10.1"
+    case virt_10_2 = "virt-10.2"
+    case virt_11_0 = "virt-11.0"
+    case virt_11_1 = "virt-11.1"
+    case virt
+    case virt_11_2 = "virt-11.2"
     case virt_6_0 = "virt-6.0"
     case virt_6_1 = "virt-6.1"
     case virt_6_2 = "virt-6.2"
@@ -5730,18 +5865,23 @@ enum QEMUTarget_m68k: String, CaseIterable, QEMUTarget {
         case .an5206: return "Arnewsh 5206 (an5206)"
         case .mcf5208evb: return "MCF5208EVB (default) (mcf5208evb)"
         case .q800: return "Macintosh Quadra 800 (q800)"
-        case .next_cube: return "NeXT Cube (next-cube)"
-        case .virt: return "QEMU 10.0 M68K Virtual Machine (alias of virt-10.0) (virt)"
+        case .next_cube: return "NeXT Cube (deprecated) (next-cube)"
         case .virt_10_0: return "QEMU 10.0 M68K Virtual Machine (virt-10.0)"
+        case .virt_10_1: return "QEMU 10.1 M68K Virtual Machine (virt-10.1)"
+        case .virt_10_2: return "QEMU 10.2 M68K Virtual Machine (virt-10.2)"
+        case .virt_11_0: return "QEMU 11.0 M68K Virtual Machine (virt-11.0)"
+        case .virt_11_1: return "QEMU 11.1 M68K Virtual Machine (virt-11.1)"
+        case .virt: return "QEMU 11.2 M68K Virtual Machine (alias of virt-11.2) (virt)"
+        case .virt_11_2: return "QEMU 11.2 M68K Virtual Machine (virt-11.2)"
         case .virt_6_0: return "QEMU 6.0 M68K Virtual Machine (deprecated) (virt-6.0)"
         case .virt_6_1: return "QEMU 6.1 M68K Virtual Machine (deprecated) (virt-6.1)"
         case .virt_6_2: return "QEMU 6.2 M68K Virtual Machine (deprecated) (virt-6.2)"
         case .virt_7_0: return "QEMU 7.0 M68K Virtual Machine (deprecated) (virt-7.0)"
-        case .virt_7_1: return "QEMU 7.1 M68K Virtual Machine (virt-7.1)"
-        case .virt_7_2: return "QEMU 7.2 M68K Virtual Machine (virt-7.2)"
-        case .virt_8_0: return "QEMU 8.0 M68K Virtual Machine (virt-8.0)"
-        case .virt_8_1: return "QEMU 8.1 M68K Virtual Machine (virt-8.1)"
-        case .virt_8_2: return "QEMU 8.2 M68K Virtual Machine (virt-8.2)"
+        case .virt_7_1: return "QEMU 7.1 M68K Virtual Machine (deprecated) (virt-7.1)"
+        case .virt_7_2: return "QEMU 7.2 M68K Virtual Machine (deprecated) (virt-7.2)"
+        case .virt_8_0: return "QEMU 8.0 M68K Virtual Machine (deprecated) (virt-8.0)"
+        case .virt_8_1: return "QEMU 8.1 M68K Virtual Machine (deprecated) (virt-8.1)"
+        case .virt_8_2: return "QEMU 8.2 M68K Virtual Machine (deprecated) (virt-8.2)"
         case .virt_9_0: return "QEMU 9.0 M68K Virtual Machine (virt-9.0)"
         case .virt_9_1: return "QEMU 9.1 M68K Virtual Machine (virt-9.1)"
         case .virt_9_2: return "QEMU 9.2 M68K Virtual Machine (virt-9.2)"
@@ -5763,26 +5903,6 @@ enum QEMUTarget_microblaze: String, CaseIterable, QEMUTarget {
     var prettyValue: String {
         switch self {
         case .petalogix_s3adsp1800: return "PetaLogix linux refdesign for xilinx Spartan 3ADSP1800 (default) (petalogix-s3adsp1800)"
-        case .petalogix_ml605: return "PetaLogix linux refdesign for xilinx ml605 (big endian) (deprecated) (petalogix-ml605)"
-        case .xlnx_zynqmp_pmu: return "Xilinx ZynqMP PMU machine (big endian) (deprecated) (xlnx-zynqmp-pmu)"
-        case .none: return "empty machine (none)"
-        }
-    }
-}
-
-enum QEMUTarget_microblazeel: String, CaseIterable, QEMUTarget {
-    case petalogix_s3adsp1800 = "petalogix-s3adsp1800"
-    case petalogix_ml605 = "petalogix-ml605"
-    case xlnx_zynqmp_pmu = "xlnx-zynqmp-pmu"
-    case none
-
-    static var `default`: QEMUTarget_microblazeel {
-        .petalogix_s3adsp1800
-    }
-
-    var prettyValue: String {
-        switch self {
-        case .petalogix_s3adsp1800: return "PetaLogix linux refdesign for xilinx Spartan 3ADSP1800 (default) (petalogix-s3adsp1800)"
         case .petalogix_ml605: return "PetaLogix linux refdesign for xilinx ml605 (little endian) (petalogix-ml605)"
         case .xlnx_zynqmp_pmu: return "Xilinx ZynqMP PMU machine (little endian) (xlnx-zynqmp-pmu)"
         case .none: return "empty machine (none)"
@@ -5791,7 +5911,6 @@ enum QEMUTarget_microblazeel: String, CaseIterable, QEMUTarget {
 }
 
 enum QEMUTarget_mips: String, CaseIterable, QEMUTarget {
-    case mipssim
     case malta
     case none
 
@@ -5801,7 +5920,6 @@ enum QEMUTarget_mips: String, CaseIterable, QEMUTarget {
 
     var prettyValue: String {
         switch self {
-        case .mipssim: return "MIPS MIPSsim platform (mipssim)"
         case .malta: return "MIPS Malta Core LV (default) (malta)"
         case .none: return "empty machine (none)"
         }
@@ -5809,7 +5927,6 @@ enum QEMUTarget_mips: String, CaseIterable, QEMUTarget {
 }
 
 enum QEMUTarget_mipsel: String, CaseIterable, QEMUTarget {
-    case mipssim
     case malta
     case none
 
@@ -5819,7 +5936,6 @@ enum QEMUTarget_mipsel: String, CaseIterable, QEMUTarget {
 
     var prettyValue: String {
         switch self {
-        case .mipssim: return "MIPS MIPSsim platform (mipssim)"
         case .malta: return "MIPS Malta Core LV (default) (malta)"
         case .none: return "empty machine (none)"
         }
@@ -5828,7 +5944,6 @@ enum QEMUTarget_mipsel: String, CaseIterable, QEMUTarget {
 
 enum QEMUTarget_mips64: String, CaseIterable, QEMUTarget {
     case pica61
-    case mipssim
     case magnum
     case malta
     case none
@@ -5840,7 +5955,6 @@ enum QEMUTarget_mips64: String, CaseIterable, QEMUTarget {
     var prettyValue: String {
         switch self {
         case .pica61: return "Acer Pica 61 (pica61)"
-        case .mipssim: return "MIPS MIPSsim platform (mipssim)"
         case .magnum: return "MIPS Magnum (magnum)"
         case .malta: return "MIPS Malta Core LV (default) (malta)"
         case .none: return "empty machine (none)"
@@ -5853,7 +5967,6 @@ enum QEMUTarget_mips64el: String, CaseIterable, QEMUTarget {
     case fuloong2e
     case loongson3_virt = "loongson3-virt"
     case boston
-    case mipssim
     case magnum
     case malta
     case none
@@ -5868,7 +5981,6 @@ enum QEMUTarget_mips64el: String, CaseIterable, QEMUTarget {
         case .fuloong2e: return "Fuloong 2e mini pc (fuloong2e)"
         case .loongson3_virt: return "Loongson-3 Virtualization Platform (loongson3-virt)"
         case .boston: return "MIPS Boston (boston)"
-        case .mipssim: return "MIPS MIPSsim platform (mipssim)"
         case .magnum: return "MIPS Magnum (magnum)"
         case .malta: return "MIPS Malta Core LV (default) (malta)"
         case .none: return "empty machine (none)"
@@ -5896,10 +6008,12 @@ enum QEMUTarget_or1k: String, CaseIterable, QEMUTarget {
 
 enum QEMUTarget_ppc: String, CaseIterable, QEMUTarget {
     case amigaone
+    case pegasos1
     case pegasos2
     case g3beige
     case _40p = "40p"
     case mac99
+    case ppe42_machine
     case virtex_ml507 = "virtex-ml507"
     case sam460ex
     case bamboo
@@ -5914,10 +6028,12 @@ enum QEMUTarget_ppc: String, CaseIterable, QEMUTarget {
     var prettyValue: String {
         switch self {
         case .amigaone: return "Eyetech AmigaOne/Mai Logic Teron (amigaone)"
+        case .pegasos1: return "Genesi/bPlan Pegasos I (pegasos1)"
         case .pegasos2: return "Genesi/bPlan Pegasos II (pegasos2)"
         case .g3beige: return "Heathrow based PowerMac (default) (g3beige)"
         case ._40p: return "IBM RS/6000 7020 (40p) (40p)"
         case .mac99: return "Mac99 based PowerMac (mac99)"
+        case .ppe42_machine: return "PPE42 Test Machine (ppe42_machine)"
         case .virtex_ml507: return "Xilinx Virtex ML507 reference design (virtex-ml507)"
         case .sam460ex: return "aCube Sam460ex (sam460ex)"
         case .bamboo: return "bamboo (bamboo)"
@@ -5930,15 +6046,18 @@ enum QEMUTarget_ppc: String, CaseIterable, QEMUTarget {
 
 enum QEMUTarget_ppc64: String, CaseIterable, QEMUTarget {
     case amigaone
+    case pegasos1
     case pegasos2
     case g3beige
-    case powernv
     case powernv10
     case powernv10_rainier = "powernv10-rainier"
     case powernv8
     case powernv9
+    case powernv
+    case powernv11
     case _40p = "40p"
     case mac99
+    case ppe42_machine
     case virtex_ml507 = "virtex-ml507"
     case sam460ex
     case bamboo
@@ -5946,15 +6065,7 @@ enum QEMUTarget_ppc64: String, CaseIterable, QEMUTarget {
     case ppce500
     case mpc8544ds
     case pseries
-    case pseries_10_0 = "pseries-10.0"
-    case pseries_3_0 = "pseries-3.0"
-    case pseries_3_1 = "pseries-3.1"
-    case pseries_4_0 = "pseries-4.0"
-    case pseries_4_1 = "pseries-4.1"
-    case pseries_4_2 = "pseries-4.2"
-    case pseries_5_0 = "pseries-5.0"
-    case pseries_5_1 = "pseries-5.1"
-    case pseries_5_2 = "pseries-5.2"
+    case pseries_11_2 = "pseries-11.2"
     case pseries_6_0 = "pseries-6.0"
     case pseries_6_1 = "pseries-6.1"
     case pseries_6_2 = "pseries-6.2"
@@ -5964,51 +6075,56 @@ enum QEMUTarget_ppc64: String, CaseIterable, QEMUTarget {
     case pseries_8_0 = "pseries-8.0"
     case pseries_8_1 = "pseries-8.1"
     case pseries_8_2 = "pseries-8.2"
+    case pseries_10_0 = "pseries-10.0"
+    case pseries_10_1 = "pseries-10.1"
+    case pseries_10_2 = "pseries-10.2"
+    case pseries_11_0 = "pseries-11.0"
+    case pseries_11_1 = "pseries-11.1"
     case pseries_9_0 = "pseries-9.0"
     case pseries_9_1 = "pseries-9.1"
     case pseries_9_2 = "pseries-9.2"
 
     static var `default`: QEMUTarget_ppc64 {
-        .pseries_10_0
+        .pseries_11_2
     }
 
     var prettyValue: String {
         switch self {
         case .amigaone: return "Eyetech AmigaOne/Mai Logic Teron (amigaone)"
+        case .pegasos1: return "Genesi/bPlan Pegasos I (pegasos1)"
         case .pegasos2: return "Genesi/bPlan Pegasos II (pegasos2)"
         case .g3beige: return "Heathrow based PowerMac (g3beige)"
-        case .powernv: return "IBM PowerNV (Non-Virtualized) POWER10 (alias of powernv10) (powernv)"
         case .powernv10: return "IBM PowerNV (Non-Virtualized) POWER10 (powernv10)"
         case .powernv10_rainier: return "IBM PowerNV (Non-Virtualized) POWER10 Rainier (powernv10-rainier)"
         case .powernv8: return "IBM PowerNV (Non-Virtualized) POWER8 (powernv8)"
         case .powernv9: return "IBM PowerNV (Non-Virtualized) POWER9 (powernv9)"
+        case .powernv: return "IBM PowerNV (Non-Virtualized) Power11 (alias of powernv11) (powernv)"
+        case .powernv11: return "IBM PowerNV (Non-Virtualized) Power11 (powernv11)"
         case ._40p: return "IBM RS/6000 7020 (40p) (40p)"
         case .mac99: return "Mac99 based PowerMac (mac99)"
+        case .ppe42_machine: return "PPE42 Test Machine (ppe42_machine)"
         case .virtex_ml507: return "Xilinx Virtex ML507 reference design (virtex-ml507)"
         case .sam460ex: return "aCube Sam460ex (sam460ex)"
         case .bamboo: return "bamboo (bamboo)"
         case .none: return "empty machine (none)"
         case .ppce500: return "generic paravirt e500 platform (ppce500)"
         case .mpc8544ds: return "mpc8544ds (mpc8544ds)"
-        case .pseries: return "pSeries Logical Partition (PAPR compliant) (alias of pseries-10.0) (pseries)"
-        case .pseries_10_0: return "pSeries Logical Partition (PAPR compliant) (default) (pseries-10.0)"
-        case .pseries_3_0: return "pSeries Logical Partition (PAPR compliant) (deprecated) (pseries-3.0)"
-        case .pseries_3_1: return "pSeries Logical Partition (PAPR compliant) (deprecated) (pseries-3.1)"
-        case .pseries_4_0: return "pSeries Logical Partition (PAPR compliant) (deprecated) (pseries-4.0)"
-        case .pseries_4_1: return "pSeries Logical Partition (PAPR compliant) (deprecated) (pseries-4.1)"
-        case .pseries_4_2: return "pSeries Logical Partition (PAPR compliant) (deprecated) (pseries-4.2)"
-        case .pseries_5_0: return "pSeries Logical Partition (PAPR compliant) (deprecated) (pseries-5.0)"
-        case .pseries_5_1: return "pSeries Logical Partition (PAPR compliant) (deprecated) (pseries-5.1)"
-        case .pseries_5_2: return "pSeries Logical Partition (PAPR compliant) (deprecated) (pseries-5.2)"
+        case .pseries: return "pSeries Logical Partition (PAPR compliant) (alias of pseries-11.2) (pseries)"
+        case .pseries_11_2: return "pSeries Logical Partition (PAPR compliant) (default) (pseries-11.2)"
         case .pseries_6_0: return "pSeries Logical Partition (PAPR compliant) (deprecated) (pseries-6.0)"
         case .pseries_6_1: return "pSeries Logical Partition (PAPR compliant) (deprecated) (pseries-6.1)"
         case .pseries_6_2: return "pSeries Logical Partition (PAPR compliant) (deprecated) (pseries-6.2)"
         case .pseries_7_0: return "pSeries Logical Partition (PAPR compliant) (deprecated) (pseries-7.0)"
-        case .pseries_7_1: return "pSeries Logical Partition (PAPR compliant) (pseries-7.1)"
-        case .pseries_7_2: return "pSeries Logical Partition (PAPR compliant) (pseries-7.2)"
-        case .pseries_8_0: return "pSeries Logical Partition (PAPR compliant) (pseries-8.0)"
-        case .pseries_8_1: return "pSeries Logical Partition (PAPR compliant) (pseries-8.1)"
-        case .pseries_8_2: return "pSeries Logical Partition (PAPR compliant) (pseries-8.2)"
+        case .pseries_7_1: return "pSeries Logical Partition (PAPR compliant) (deprecated) (pseries-7.1)"
+        case .pseries_7_2: return "pSeries Logical Partition (PAPR compliant) (deprecated) (pseries-7.2)"
+        case .pseries_8_0: return "pSeries Logical Partition (PAPR compliant) (deprecated) (pseries-8.0)"
+        case .pseries_8_1: return "pSeries Logical Partition (PAPR compliant) (deprecated) (pseries-8.1)"
+        case .pseries_8_2: return "pSeries Logical Partition (PAPR compliant) (deprecated) (pseries-8.2)"
+        case .pseries_10_0: return "pSeries Logical Partition (PAPR compliant) (pseries-10.0)"
+        case .pseries_10_1: return "pSeries Logical Partition (PAPR compliant) (pseries-10.1)"
+        case .pseries_10_2: return "pSeries Logical Partition (PAPR compliant) (pseries-10.2)"
+        case .pseries_11_0: return "pSeries Logical Partition (PAPR compliant) (pseries-11.0)"
+        case .pseries_11_1: return "pSeries Logical Partition (PAPR compliant) (pseries-11.1)"
         case .pseries_9_0: return "pSeries Logical Partition (PAPR compliant) (pseries-9.0)"
         case .pseries_9_1: return "pSeries Logical Partition (PAPR compliant) (pseries-9.1)"
         case .pseries_9_2: return "pSeries Logical Partition (PAPR compliant) (pseries-9.2)"
@@ -6026,7 +6142,7 @@ enum QEMUTarget_riscv32: String, CaseIterable, QEMUTarget {
     case none
 
     static var `default`: QEMUTarget_riscv32 {
-        .spike
+        .amd_microblaze_v_generic
     }
 
     var prettyValue: String {
@@ -6035,7 +6151,7 @@ enum QEMUTarget_riscv32: String, CaseIterable, QEMUTarget {
         case .opentitan: return "RISC-V Board compatible with OpenTitan (opentitan)"
         case .sifive_e: return "RISC-V Board compatible with SiFive E SDK (sifive_e)"
         case .sifive_u: return "RISC-V Board compatible with SiFive U SDK (sifive_u)"
-        case .spike: return "RISC-V Spike board (default) (spike)"
+        case .spike: return "RISC-V Spike board (spike)"
         case .virt: return "RISC-V VirtIO board (virt)"
         case .none: return "empty machine (none)"
         }
@@ -6044,12 +6160,18 @@ enum QEMUTarget_riscv32: String, CaseIterable, QEMUTarget {
 
 enum QEMUTarget_riscv64: String, CaseIterable, QEMUTarget {
     case amd_microblaze_v_generic = "amd-microblaze-v-generic"
+    case boston_aia = "boston-aia"
     case microchip_icicle_kit = "microchip-icicle-kit"
+    case milkv_duo = "milkv-duo"
+    case k230
     case shakti_c
     case sifive_e
     case sifive_u
+    case xiangshan_kunminghu = "xiangshan-kunminghu"
+    case riscv_server_ref = "riscv-server-ref"
     case spike
     case virt
+    case tt_atlantis = "tt-atlantis"
     case none
 
     static var `default`: QEMUTarget_riscv64 {
@@ -6059,12 +6181,18 @@ enum QEMUTarget_riscv64: String, CaseIterable, QEMUTarget {
     var prettyValue: String {
         switch self {
         case .amd_microblaze_v_generic: return "AMD Microblaze-V generic platform (amd-microblaze-v-generic)"
+        case .boston_aia: return "MIPS Boston-aia (boston-aia)"
         case .microchip_icicle_kit: return "Microchip PolarFire SoC Icicle Kit (microchip-icicle-kit)"
-        case .shakti_c: return "RISC-V Board compatible with Shakti SDK (shakti_c)"
+        case .milkv_duo: return "Milk-V Duo Board (CV1800B) (milkv-duo)"
+        case .k230: return "RISC-V Board compatible with Kendryte K230 SDK (k230)"
+        case .shakti_c: return "RISC-V Board compatible with Shakti SDK (deprecated) (shakti_c)"
         case .sifive_e: return "RISC-V Board compatible with SiFive E SDK (sifive_e)"
         case .sifive_u: return "RISC-V Board compatible with SiFive U SDK (sifive_u)"
-        case .spike: return "RISC-V Spike board (default) (spike)"
+        case .xiangshan_kunminghu: return "RISC-V Board compatible with the Xiangshan Kunminghu FPGA prototype platform (xiangshan-kunminghu)"
+        case .riscv_server_ref: return "RISC-V Server Platform Reference Board v1.0 (riscv-server-ref)"
+        case .spike: return "RISC-V Spike board (spike)"
         case .virt: return "RISC-V VirtIO board (virt)"
+        case .tt_atlantis: return "Tenstorrent Atlantis RISC-V SoC (Experimental) (tt-atlantis)"
         case .none: return "empty machine (none)"
         }
     }
@@ -6089,20 +6217,13 @@ enum QEMUTarget_rx: String, CaseIterable, QEMUTarget {
 }
 
 enum QEMUTarget_s390x: String, CaseIterable, QEMUTarget {
-    case s390_ccw_virtio = "s390-ccw-virtio"
     case s390_ccw_virtio_10_0 = "s390-ccw-virtio-10.0"
-    case s390_ccw_virtio_2_10 = "s390-ccw-virtio-2.10"
-    case s390_ccw_virtio_2_11 = "s390-ccw-virtio-2.11"
-    case s390_ccw_virtio_2_12 = "s390-ccw-virtio-2.12"
-    case s390_ccw_virtio_2_9 = "s390-ccw-virtio-2.9"
-    case s390_ccw_virtio_3_0 = "s390-ccw-virtio-3.0"
-    case s390_ccw_virtio_3_1 = "s390-ccw-virtio-3.1"
-    case s390_ccw_virtio_4_0 = "s390-ccw-virtio-4.0"
-    case s390_ccw_virtio_4_1 = "s390-ccw-virtio-4.1"
-    case s390_ccw_virtio_4_2 = "s390-ccw-virtio-4.2"
-    case s390_ccw_virtio_5_0 = "s390-ccw-virtio-5.0"
-    case s390_ccw_virtio_5_1 = "s390-ccw-virtio-5.1"
-    case s390_ccw_virtio_5_2 = "s390-ccw-virtio-5.2"
+    case s390_ccw_virtio_10_1 = "s390-ccw-virtio-10.1"
+    case s390_ccw_virtio_10_2 = "s390-ccw-virtio-10.2"
+    case s390_ccw_virtio_11_0 = "s390-ccw-virtio-11.0"
+    case s390_ccw_virtio_11_1 = "s390-ccw-virtio-11.1"
+    case s390_ccw_virtio = "s390-ccw-virtio"
+    case s390_ccw_virtio_11_2 = "s390-ccw-virtio-11.2"
     case s390_ccw_virtio_6_0 = "s390-ccw-virtio-6.0"
     case s390_ccw_virtio_6_1 = "s390-ccw-virtio-6.1"
     case s390_ccw_virtio_6_2 = "s390-ccw-virtio-6.2"
@@ -6118,34 +6239,27 @@ enum QEMUTarget_s390x: String, CaseIterable, QEMUTarget {
     case none
 
     static var `default`: QEMUTarget_s390x {
-        .s390_ccw_virtio_10_0
+        .s390_ccw_virtio_11_2
     }
 
     var prettyValue: String {
         switch self {
-        case .s390_ccw_virtio: return "Virtual s390x machine (version 10.0) (alias of s390-ccw-virtio-10.0) (s390-ccw-virtio)"
-        case .s390_ccw_virtio_10_0: return "Virtual s390x machine (version 10.0) (default) (s390-ccw-virtio-10.0)"
-        case .s390_ccw_virtio_2_10: return "Virtual s390x machine (version 2.10) (deprecated) (s390-ccw-virtio-2.10)"
-        case .s390_ccw_virtio_2_11: return "Virtual s390x machine (version 2.11) (deprecated) (s390-ccw-virtio-2.11)"
-        case .s390_ccw_virtio_2_12: return "Virtual s390x machine (version 2.12) (deprecated) (s390-ccw-virtio-2.12)"
-        case .s390_ccw_virtio_2_9: return "Virtual s390x machine (version 2.9) (deprecated) (s390-ccw-virtio-2.9)"
-        case .s390_ccw_virtio_3_0: return "Virtual s390x machine (version 3.0) (deprecated) (s390-ccw-virtio-3.0)"
-        case .s390_ccw_virtio_3_1: return "Virtual s390x machine (version 3.1) (deprecated) (s390-ccw-virtio-3.1)"
-        case .s390_ccw_virtio_4_0: return "Virtual s390x machine (version 4.0) (deprecated) (s390-ccw-virtio-4.0)"
-        case .s390_ccw_virtio_4_1: return "Virtual s390x machine (version 4.1) (deprecated) (s390-ccw-virtio-4.1)"
-        case .s390_ccw_virtio_4_2: return "Virtual s390x machine (version 4.2) (deprecated) (s390-ccw-virtio-4.2)"
-        case .s390_ccw_virtio_5_0: return "Virtual s390x machine (version 5.0) (deprecated) (s390-ccw-virtio-5.0)"
-        case .s390_ccw_virtio_5_1: return "Virtual s390x machine (version 5.1) (deprecated) (s390-ccw-virtio-5.1)"
-        case .s390_ccw_virtio_5_2: return "Virtual s390x machine (version 5.2) (deprecated) (s390-ccw-virtio-5.2)"
+        case .s390_ccw_virtio_10_0: return "Virtual s390x machine (version 10.0) (s390-ccw-virtio-10.0)"
+        case .s390_ccw_virtio_10_1: return "Virtual s390x machine (version 10.1) (s390-ccw-virtio-10.1)"
+        case .s390_ccw_virtio_10_2: return "Virtual s390x machine (version 10.2) (s390-ccw-virtio-10.2)"
+        case .s390_ccw_virtio_11_0: return "Virtual s390x machine (version 11.0) (s390-ccw-virtio-11.0)"
+        case .s390_ccw_virtio_11_1: return "Virtual s390x machine (version 11.1) (s390-ccw-virtio-11.1)"
+        case .s390_ccw_virtio: return "Virtual s390x machine (version 11.2) (alias of s390-ccw-virtio-11.2) (s390-ccw-virtio)"
+        case .s390_ccw_virtio_11_2: return "Virtual s390x machine (version 11.2) (default) (s390-ccw-virtio-11.2)"
         case .s390_ccw_virtio_6_0: return "Virtual s390x machine (version 6.0) (deprecated) (s390-ccw-virtio-6.0)"
         case .s390_ccw_virtio_6_1: return "Virtual s390x machine (version 6.1) (deprecated) (s390-ccw-virtio-6.1)"
         case .s390_ccw_virtio_6_2: return "Virtual s390x machine (version 6.2) (deprecated) (s390-ccw-virtio-6.2)"
         case .s390_ccw_virtio_7_0: return "Virtual s390x machine (version 7.0) (deprecated) (s390-ccw-virtio-7.0)"
-        case .s390_ccw_virtio_7_1: return "Virtual s390x machine (version 7.1) (s390-ccw-virtio-7.1)"
-        case .s390_ccw_virtio_7_2: return "Virtual s390x machine (version 7.2) (s390-ccw-virtio-7.2)"
-        case .s390_ccw_virtio_8_0: return "Virtual s390x machine (version 8.0) (s390-ccw-virtio-8.0)"
-        case .s390_ccw_virtio_8_1: return "Virtual s390x machine (version 8.1) (s390-ccw-virtio-8.1)"
-        case .s390_ccw_virtio_8_2: return "Virtual s390x machine (version 8.2) (s390-ccw-virtio-8.2)"
+        case .s390_ccw_virtio_7_1: return "Virtual s390x machine (version 7.1) (deprecated) (s390-ccw-virtio-7.1)"
+        case .s390_ccw_virtio_7_2: return "Virtual s390x machine (version 7.2) (deprecated) (s390-ccw-virtio-7.2)"
+        case .s390_ccw_virtio_8_0: return "Virtual s390x machine (version 8.0) (deprecated) (s390-ccw-virtio-8.0)"
+        case .s390_ccw_virtio_8_1: return "Virtual s390x machine (version 8.1) (deprecated) (s390-ccw-virtio-8.1)"
+        case .s390_ccw_virtio_8_2: return "Virtual s390x machine (version 8.2) (deprecated) (s390-ccw-virtio-8.2)"
         case .s390_ccw_virtio_9_0: return "Virtual s390x machine (version 9.0) (s390-ccw-virtio-9.0)"
         case .s390_ccw_virtio_9_1: return "Virtual s390x machine (version 9.1) (s390-ccw-virtio-9.1)"
         case .s390_ccw_virtio_9_2: return "Virtual s390x machine (version 9.2) (s390-ccw-virtio-9.2)"
@@ -6261,56 +6375,26 @@ enum QEMUTarget_tricore: String, CaseIterable, QEMUTarget {
 enum QEMUTarget_x86_64: String, CaseIterable, QEMUTarget {
     case isapc
     case q35
-    case pc_q35_2_10 = "pc-q35-2.10"
-    case pc_q35_2_11 = "pc-q35-2.11"
-    case pc_q35_2_12 = "pc-q35-2.12"
-    case pc_q35_2_4 = "pc-q35-2.4"
-    case pc_q35_2_5 = "pc-q35-2.5"
-    case pc_q35_2_6 = "pc-q35-2.6"
-    case pc_q35_2_7 = "pc-q35-2.7"
-    case pc_q35_2_8 = "pc-q35-2.8"
-    case pc_q35_2_9 = "pc-q35-2.9"
-    case pc_q35_3_0 = "pc-q35-3.0"
-    case pc_q35_3_1 = "pc-q35-3.1"
-    case pc_q35_4_0 = "pc-q35-4.0"
-    case pc_q35_4_0_1 = "pc-q35-4.0.1"
-    case pc_q35_4_1 = "pc-q35-4.1"
-    case pc_q35_4_2 = "pc-q35-4.2"
-    case pc_q35_5_0 = "pc-q35-5.0"
-    case pc_q35_5_1 = "pc-q35-5.1"
-    case pc_q35_5_2 = "pc-q35-5.2"
     case pc_q35_6_0 = "pc-q35-6.0"
     case pc_q35_6_1 = "pc-q35-6.1"
     case pc_q35_6_2 = "pc-q35-6.2"
     case pc_q35_7_0 = "pc-q35-7.0"
-    case pc_q35_10_0 = "pc-q35-10.0"
     case pc_q35_7_1 = "pc-q35-7.1"
     case pc_q35_7_2 = "pc-q35-7.2"
     case pc_q35_8_0 = "pc-q35-8.0"
     case pc_q35_8_1 = "pc-q35-8.1"
     case pc_q35_8_2 = "pc-q35-8.2"
+    case pc_q35_10_0 = "pc-q35-10.0"
+    case pc_q35_10_1 = "pc-q35-10.1"
+    case pc_q35_10_2 = "pc-q35-10.2"
+    case pc_q35_11_0 = "pc-q35-11.0"
+    case pc_q35_11_1 = "pc-q35-11.1"
+    case pc_q35_11_2 = "pc-q35-11.2"
     case pc_q35_9_0 = "pc-q35-9.0"
     case pc_q35_9_1 = "pc-q35-9.1"
     case pc_q35_9_2 = "pc-q35-9.2"
     case pc
-    case pc_i440fx_10_0 = "pc-i440fx-10.0"
-    case pc_i440fx_2_10 = "pc-i440fx-2.10"
-    case pc_i440fx_2_11 = "pc-i440fx-2.11"
-    case pc_i440fx_2_12 = "pc-i440fx-2.12"
-    case pc_i440fx_2_4 = "pc-i440fx-2.4"
-    case pc_i440fx_2_5 = "pc-i440fx-2.5"
-    case pc_i440fx_2_6 = "pc-i440fx-2.6"
-    case pc_i440fx_2_7 = "pc-i440fx-2.7"
-    case pc_i440fx_2_8 = "pc-i440fx-2.8"
-    case pc_i440fx_2_9 = "pc-i440fx-2.9"
-    case pc_i440fx_3_0 = "pc-i440fx-3.0"
-    case pc_i440fx_3_1 = "pc-i440fx-3.1"
-    case pc_i440fx_4_0 = "pc-i440fx-4.0"
-    case pc_i440fx_4_1 = "pc-i440fx-4.1"
-    case pc_i440fx_4_2 = "pc-i440fx-4.2"
-    case pc_i440fx_5_0 = "pc-i440fx-5.0"
-    case pc_i440fx_5_1 = "pc-i440fx-5.1"
-    case pc_i440fx_5_2 = "pc-i440fx-5.2"
+    case pc_i440fx_11_2 = "pc-i440fx-11.2"
     case pc_i440fx_6_0 = "pc-i440fx-6.0"
     case pc_i440fx_6_1 = "pc-i440fx-6.1"
     case pc_i440fx_6_2 = "pc-i440fx-6.2"
@@ -6320,6 +6404,11 @@ enum QEMUTarget_x86_64: String, CaseIterable, QEMUTarget {
     case pc_i440fx_8_0 = "pc-i440fx-8.0"
     case pc_i440fx_8_1 = "pc-i440fx-8.1"
     case pc_i440fx_8_2 = "pc-i440fx-8.2"
+    case pc_i440fx_10_0 = "pc-i440fx-10.0"
+    case pc_i440fx_10_1 = "pc-i440fx-10.1"
+    case pc_i440fx_10_2 = "pc-i440fx-10.2"
+    case pc_i440fx_11_0 = "pc-i440fx-11.0"
+    case pc_i440fx_11_1 = "pc-i440fx-11.1"
     case pc_i440fx_9_0 = "pc-i440fx-9.0"
     case pc_i440fx_9_1 = "pc-i440fx-9.1"
     case pc_i440fx_9_2 = "pc-i440fx-9.2"
@@ -6333,66 +6422,41 @@ enum QEMUTarget_x86_64: String, CaseIterable, QEMUTarget {
     var prettyValue: String {
         switch self {
         case .isapc: return "ISA-only PC (isapc)"
-        case .q35: return "Standard PC (Q35 + ICH9, 2009) (alias of pc-q35-10.0) (q35)"
-        case .pc_q35_2_10: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-2.10)"
-        case .pc_q35_2_11: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-2.11)"
-        case .pc_q35_2_12: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-2.12)"
-        case .pc_q35_2_4: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-2.4)"
-        case .pc_q35_2_5: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-2.5)"
-        case .pc_q35_2_6: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-2.6)"
-        case .pc_q35_2_7: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-2.7)"
-        case .pc_q35_2_8: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-2.8)"
-        case .pc_q35_2_9: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-2.9)"
-        case .pc_q35_3_0: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-3.0)"
-        case .pc_q35_3_1: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-3.1)"
-        case .pc_q35_4_0: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-4.0)"
-        case .pc_q35_4_0_1: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-4.0.1)"
-        case .pc_q35_4_1: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-4.1)"
-        case .pc_q35_4_2: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-4.2)"
-        case .pc_q35_5_0: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-5.0)"
-        case .pc_q35_5_1: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-5.1)"
-        case .pc_q35_5_2: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-5.2)"
+        case .q35: return "Standard PC (Q35 + ICH9, 2009) (alias of pc-q35-11.2) (q35)"
         case .pc_q35_6_0: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-6.0)"
         case .pc_q35_6_1: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-6.1)"
         case .pc_q35_6_2: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-6.2)"
         case .pc_q35_7_0: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-7.0)"
+        case .pc_q35_7_1: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-7.1)"
+        case .pc_q35_7_2: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-7.2)"
+        case .pc_q35_8_0: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-8.0)"
+        case .pc_q35_8_1: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-8.1)"
+        case .pc_q35_8_2: return "Standard PC (Q35 + ICH9, 2009) (deprecated) (pc-q35-8.2)"
         case .pc_q35_10_0: return "Standard PC (Q35 + ICH9, 2009) (pc-q35-10.0)"
-        case .pc_q35_7_1: return "Standard PC (Q35 + ICH9, 2009) (pc-q35-7.1)"
-        case .pc_q35_7_2: return "Standard PC (Q35 + ICH9, 2009) (pc-q35-7.2)"
-        case .pc_q35_8_0: return "Standard PC (Q35 + ICH9, 2009) (pc-q35-8.0)"
-        case .pc_q35_8_1: return "Standard PC (Q35 + ICH9, 2009) (pc-q35-8.1)"
-        case .pc_q35_8_2: return "Standard PC (Q35 + ICH9, 2009) (pc-q35-8.2)"
+        case .pc_q35_10_1: return "Standard PC (Q35 + ICH9, 2009) (pc-q35-10.1)"
+        case .pc_q35_10_2: return "Standard PC (Q35 + ICH9, 2009) (pc-q35-10.2)"
+        case .pc_q35_11_0: return "Standard PC (Q35 + ICH9, 2009) (pc-q35-11.0)"
+        case .pc_q35_11_1: return "Standard PC (Q35 + ICH9, 2009) (pc-q35-11.1)"
+        case .pc_q35_11_2: return "Standard PC (Q35 + ICH9, 2009) (pc-q35-11.2)"
         case .pc_q35_9_0: return "Standard PC (Q35 + ICH9, 2009) (pc-q35-9.0)"
         case .pc_q35_9_1: return "Standard PC (Q35 + ICH9, 2009) (pc-q35-9.1)"
         case .pc_q35_9_2: return "Standard PC (Q35 + ICH9, 2009) (pc-q35-9.2)"
-        case .pc: return "Standard PC (i440FX + PIIX, 1996) (alias of pc-i440fx-10.0) (pc)"
-        case .pc_i440fx_10_0: return "Standard PC (i440FX + PIIX, 1996) (default) (pc-i440fx-10.0)"
-        case .pc_i440fx_2_10: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-2.10)"
-        case .pc_i440fx_2_11: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-2.11)"
-        case .pc_i440fx_2_12: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-2.12)"
-        case .pc_i440fx_2_4: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-2.4)"
-        case .pc_i440fx_2_5: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-2.5)"
-        case .pc_i440fx_2_6: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-2.6)"
-        case .pc_i440fx_2_7: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-2.7)"
-        case .pc_i440fx_2_8: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-2.8)"
-        case .pc_i440fx_2_9: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-2.9)"
-        case .pc_i440fx_3_0: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-3.0)"
-        case .pc_i440fx_3_1: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-3.1)"
-        case .pc_i440fx_4_0: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-4.0)"
-        case .pc_i440fx_4_1: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-4.1)"
-        case .pc_i440fx_4_2: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-4.2)"
-        case .pc_i440fx_5_0: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-5.0)"
-        case .pc_i440fx_5_1: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-5.1)"
-        case .pc_i440fx_5_2: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-5.2)"
+        case .pc: return "Standard PC (i440FX + PIIX, 1996) (alias of pc-i440fx-11.2) (pc)"
+        case .pc_i440fx_11_2: return "Standard PC (i440FX + PIIX, 1996) (default) (pc-i440fx-11.2)"
         case .pc_i440fx_6_0: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-6.0)"
         case .pc_i440fx_6_1: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-6.1)"
         case .pc_i440fx_6_2: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-6.2)"
         case .pc_i440fx_7_0: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-7.0)"
-        case .pc_i440fx_7_1: return "Standard PC (i440FX + PIIX, 1996) (pc-i440fx-7.1)"
-        case .pc_i440fx_7_2: return "Standard PC (i440FX + PIIX, 1996) (pc-i440fx-7.2)"
-        case .pc_i440fx_8_0: return "Standard PC (i440FX + PIIX, 1996) (pc-i440fx-8.0)"
-        case .pc_i440fx_8_1: return "Standard PC (i440FX + PIIX, 1996) (pc-i440fx-8.1)"
-        case .pc_i440fx_8_2: return "Standard PC (i440FX + PIIX, 1996) (pc-i440fx-8.2)"
+        case .pc_i440fx_7_1: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-7.1)"
+        case .pc_i440fx_7_2: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-7.2)"
+        case .pc_i440fx_8_0: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-8.0)"
+        case .pc_i440fx_8_1: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-8.1)"
+        case .pc_i440fx_8_2: return "Standard PC (i440FX + PIIX, 1996) (deprecated) (pc-i440fx-8.2)"
+        case .pc_i440fx_10_0: return "Standard PC (i440FX + PIIX, 1996) (pc-i440fx-10.0)"
+        case .pc_i440fx_10_1: return "Standard PC (i440FX + PIIX, 1996) (pc-i440fx-10.1)"
+        case .pc_i440fx_10_2: return "Standard PC (i440FX + PIIX, 1996) (pc-i440fx-10.2)"
+        case .pc_i440fx_11_0: return "Standard PC (i440FX + PIIX, 1996) (pc-i440fx-11.0)"
+        case .pc_i440fx_11_1: return "Standard PC (i440FX + PIIX, 1996) (pc-i440fx-11.1)"
         case .pc_i440fx_9_0: return "Standard PC (i440FX + PIIX, 1996) (pc-i440fx-9.0)"
         case .pc_i440fx_9_1: return "Standard PC (i440FX + PIIX, 1996) (pc-i440fx-9.1)"
         case .pc_i440fx_9_2: return "Standard PC (i440FX + PIIX, 1996) (pc-i440fx-9.2)"
@@ -6699,8 +6763,6 @@ enum QEMUDisplayDevice_m68k: String, CaseIterable, QEMUDisplayDevice {
 }
 
 typealias QEMUDisplayDevice_microblaze = AnyQEMUConstant
-
-typealias QEMUDisplayDevice_microblazeel = AnyQEMUConstant
 
 enum QEMUDisplayDevice_mips: String, CaseIterable, QEMUDisplayDevice {
     case cirrus_vga = "cirrus-vga"
@@ -7593,20 +7655,18 @@ enum QEMUNetworkDevice_loongarch64: String, CaseIterable, QEMUNetworkDevice {
 }
 
 enum QEMUNetworkDevice_m68k: String, CaseIterable, QEMUNetworkDevice {
+    case dp8393x
     case virtio_net_device = "virtio-net-device"
-    case dp8393x = "dp8393x"
 
     var prettyValue: String {
         switch self {
-        case .virtio_net_device: return "virtio-net-device"
         case .dp8393x: return "SONIC DP8393x (Q800 only)"
+        case .virtio_net_device: return "virtio-net-device"
         }
     }
 }
 
 typealias QEMUNetworkDevice_microblaze = AnyQEMUConstant
-
-typealias QEMUNetworkDevice_microblazeel = AnyQEMUConstant
 
 enum QEMUNetworkDevice_mips: String, CaseIterable, QEMUNetworkDevice {
     case e1000
@@ -8775,20 +8835,18 @@ enum QEMUSoundDevice_loongarch64: String, CaseIterable, QEMUSoundDevice {
 }
 
 enum QEMUSoundDevice_m68k: String, CaseIterable, QEMUSoundDevice {
+    case asc
     case virtio_sound_device = "virtio-sound-device"
-    case asc = "asc"
 
     var prettyValue: String {
         switch self {
-        case .virtio_sound_device: return "virtio-sound-device"
         case .asc: return "Apple Sound Chip (Q800 only)"
+        case .virtio_sound_device: return "virtio-sound-device"
         }
     }
 }
 
 typealias QEMUSoundDevice_microblaze = AnyQEMUConstant
-
-typealias QEMUSoundDevice_microblazeel = AnyQEMUConstant
 
 enum QEMUSoundDevice_mips: String, CaseIterable, QEMUSoundDevice {
     case sb16
@@ -9404,8 +9462,6 @@ enum QEMUSerialDevice_m68k: String, CaseIterable, QEMUSerialDevice {
 
 typealias QEMUSerialDevice_microblaze = AnyQEMUConstant
 
-typealias QEMUSerialDevice_microblazeel = AnyQEMUConstant
-
 enum QEMUSerialDevice_mips: String, CaseIterable, QEMUSerialDevice {
     case isa_serial = "isa-serial"
     case pci_serial = "pci-serial"
@@ -9856,7 +9912,6 @@ extension QEMUArchitecture {
         case .loongarch64: return QEMUCPU_loongarch64.self
         case .m68k: return QEMUCPU_m68k.self
         case .microblaze: return QEMUCPU_microblaze.self
-        case .microblazeel: return QEMUCPU_microblazeel.self
         case .mips: return QEMUCPU_mips.self
         case .mipsel: return QEMUCPU_mipsel.self
         case .mips64: return QEMUCPU_mips64.self
@@ -9890,7 +9945,6 @@ extension QEMUArchitecture {
         case .loongarch64: return QEMUCPUFlag_loongarch64.self
         case .m68k: return QEMUCPUFlag_m68k.self
         case .microblaze: return QEMUCPUFlag_microblaze.self
-        case .microblazeel: return QEMUCPUFlag_microblazeel.self
         case .mips: return QEMUCPUFlag_mips.self
         case .mipsel: return QEMUCPUFlag_mipsel.self
         case .mips64: return QEMUCPUFlag_mips64.self
@@ -9924,7 +9978,6 @@ extension QEMUArchitecture {
         case .loongarch64: return QEMUTarget_loongarch64.self
         case .m68k: return QEMUTarget_m68k.self
         case .microblaze: return QEMUTarget_microblaze.self
-        case .microblazeel: return QEMUTarget_microblazeel.self
         case .mips: return QEMUTarget_mips.self
         case .mipsel: return QEMUTarget_mipsel.self
         case .mips64: return QEMUTarget_mips64.self
@@ -9958,7 +10011,6 @@ extension QEMUArchitecture {
         case .loongarch64: return QEMUDisplayDevice_loongarch64.self
         case .m68k: return QEMUDisplayDevice_m68k.self
         case .microblaze: return QEMUDisplayDevice_microblaze.self
-        case .microblazeel: return QEMUDisplayDevice_microblazeel.self
         case .mips: return QEMUDisplayDevice_mips.self
         case .mipsel: return QEMUDisplayDevice_mipsel.self
         case .mips64: return QEMUDisplayDevice_mips64.self
@@ -9992,7 +10044,6 @@ extension QEMUArchitecture {
         case .loongarch64: return QEMUNetworkDevice_loongarch64.self
         case .m68k: return QEMUNetworkDevice_m68k.self
         case .microblaze: return QEMUNetworkDevice_microblaze.self
-        case .microblazeel: return QEMUNetworkDevice_microblazeel.self
         case .mips: return QEMUNetworkDevice_mips.self
         case .mipsel: return QEMUNetworkDevice_mipsel.self
         case .mips64: return QEMUNetworkDevice_mips64.self
@@ -10026,7 +10077,6 @@ extension QEMUArchitecture {
         case .loongarch64: return QEMUSoundDevice_loongarch64.self
         case .m68k: return QEMUSoundDevice_m68k.self
         case .microblaze: return QEMUSoundDevice_microblaze.self
-        case .microblazeel: return QEMUSoundDevice_microblazeel.self
         case .mips: return QEMUSoundDevice_mips.self
         case .mipsel: return QEMUSoundDevice_mipsel.self
         case .mips64: return QEMUSoundDevice_mips64.self
@@ -10060,7 +10110,6 @@ extension QEMUArchitecture {
         case .loongarch64: return QEMUSerialDevice_loongarch64.self
         case .m68k: return QEMUSerialDevice_m68k.self
         case .microblaze: return QEMUSerialDevice_microblaze.self
-        case .microblazeel: return QEMUSerialDevice_microblazeel.self
         case .mips: return QEMUSerialDevice_mips.self
         case .mipsel: return QEMUSerialDevice_mipsel.self
         case .mips64: return QEMUSerialDevice_mips64.self

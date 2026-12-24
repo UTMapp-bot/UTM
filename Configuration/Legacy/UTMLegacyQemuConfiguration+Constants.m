@@ -111,7 +111,6 @@
         @"i386": @"q35",
         @"m68k": @"mcf5208evb",
         @"microblaze": @"petalogix-s3adsp1800",
-        @"microblazeel": @"petalogix-s3adsp1800",
         @"mips": @"malta",
         @"mipsel": @"malta",
         @"mips64": @"malta",

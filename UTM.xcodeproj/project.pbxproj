@@ -446,7 +446,6 @@
 		CE0DF19925A83C1700A51894 /* qemu-i386-softmmu.framework in Embed Libraries */ = {isa = PBXBuildFile; fileRef = CE2D63D722653C7300FC7E63 /* qemu-i386-softmmu.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		CE0DF19A25A83C1700A51894 /* qemu-m68k-softmmu.framework in Embed Libraries */ = {isa = PBXBuildFile; fileRef = CE2D63EB22653C7400FC7E63 /* qemu-m68k-softmmu.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		CE0DF19B25A83C1700A51894 /* qemu-microblaze-softmmu.framework in Embed Libraries */ = {isa = PBXBuildFile; fileRef = CE2D63E422653C7400FC7E63 /* qemu-microblaze-softmmu.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
-		CE0DF19C25A83C1700A51894 /* qemu-microblazeel-softmmu.framework in Embed Libraries */ = {isa = PBXBuildFile; fileRef = CE2D63F022653C7400FC7E63 /* qemu-microblazeel-softmmu.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		CE0DF19D25A83C1700A51894 /* qemu-mips-softmmu.framework in Embed Libraries */ = {isa = PBXBuildFile; fileRef = CE2D63FF22653C7500FC7E63 /* qemu-mips-softmmu.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		CE0DF19E25A83C1700A51894 /* qemu-mips64-softmmu.framework in Embed Libraries */ = {isa = PBXBuildFile; fileRef = CE2D63F422653C7400FC7E63 /* qemu-mips64-softmmu.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		CE0DF19F25A83C1700A51894 /* qemu-mips64el-softmmu.framework in Embed Libraries */ = {isa = PBXBuildFile; fileRef = CE2D640822653C7500FC7E63 /* qemu-mips64el-softmmu.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
@@ -617,7 +616,6 @@
 		CE2D93A424AD46670059923A /* json-glib-1.0.0.framework in Embed Libraries */ = {isa = PBXBuildFile; fileRef = CE2D63E222653C7400FC7E63 /* json-glib-1.0.0.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		CE2D93A524AD46670059923A /* pixman-1.0.framework in Embed Libraries */ = {isa = PBXBuildFile; fileRef = CE2D641922653C7600FC7E63 /* pixman-1.0.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		CE2D93A624AD46670059923A /* jpeg.62.framework in Embed Libraries */ = {isa = PBXBuildFile; fileRef = CE2D63D922653C7300FC7E63 /* jpeg.62.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
-		CE2D93A724AD46670059923A /* qemu-microblazeel-softmmu.framework in Embed Libraries */ = {isa = PBXBuildFile; fileRef = CE2D63F022653C7400FC7E63 /* qemu-microblazeel-softmmu.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		CE2D93A824AD46670059923A /* qemu-hppa-softmmu.framework in Embed Libraries */ = {isa = PBXBuildFile; fileRef = CE2D63F222653C7400FC7E63 /* qemu-hppa-softmmu.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		CE2D93A924AD46670059923A /* qemu-i386-softmmu.framework in Embed Libraries */ = {isa = PBXBuildFile; fileRef = CE2D63D722653C7300FC7E63 /* qemu-i386-softmmu.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		CE2D93AA24AD46670059923A /* spice-client-glib-2.0.8.framework in Embed Libraries */ = {isa = PBXBuildFile; fileRef = CE2D63FE22653C7500FC7E63 /* spice-client-glib-2.0.8.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
@@ -1640,7 +1638,6 @@
 				CE0DF19925A83C1700A51894 /* qemu-i386-softmmu.framework in Embed Libraries */,
 				CE0DF19A25A83C1700A51894 /* qemu-m68k-softmmu.framework in Embed Libraries */,
 				CE0DF19B25A83C1700A51894 /* qemu-microblaze-softmmu.framework in Embed Libraries */,
-				CE0DF19C25A83C1700A51894 /* qemu-microblazeel-softmmu.framework in Embed Libraries */,
 				CE0DF19D25A83C1700A51894 /* qemu-mips-softmmu.framework in Embed Libraries */,
 				CE0DF19E25A83C1700A51894 /* qemu-mips64-softmmu.framework in Embed Libraries */,
 				CE0DF19F25A83C1700A51894 /* qemu-mips64el-softmmu.framework in Embed Libraries */,
@@ -1736,7 +1733,6 @@
 				CE2D93A524AD46670059923A /* pixman-1.0.framework in Embed Libraries */,
 				CED2971A2CE4263100F1E3EB /* soup-3.0.0.framework in Embed Libraries */,
 				CE2D93A624AD46670059923A /* jpeg.62.framework in Embed Libraries */,
-				CE2D93A724AD46670059923A /* qemu-microblazeel-softmmu.framework in Embed Libraries */,
 				CE2D93A824AD46670059923A /* qemu-hppa-softmmu.framework in Embed Libraries */,
 				CE2D93A924AD46670059923A /* qemu-i386-softmmu.framework in Embed Libraries */,
 				CE2D93AA24AD46670059923A /* spice-client-glib-2.0.8.framework in Embed Libraries */,
@@ -2165,7 +2161,6 @@
 		CE2D63ED22653C7400FC7E63 /* qemu-xtensa-softmmu.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = "qemu-xtensa-softmmu.framework"; path = "$(SYSROOT_DIR)/Frameworks/qemu-xtensa-softmmu.framework"; sourceTree = "<group>"; };
 		CE2D63EE22653C7400FC7E63 /* gstcontroller-1.0.0.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = "gstcontroller-1.0.0.framework"; path = "$(SYSROOT_DIR)/Frameworks/gstcontroller-1.0.0.framework"; sourceTree = "<group>"; };
 		CE2D63EF22653C7400FC7E63 /* gstaudio-1.0.0.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = "gstaudio-1.0.0.framework"; path = "$(SYSROOT_DIR)/Frameworks/gstaudio-1.0.0.framework"; sourceTree = "<group>"; };
-		CE2D63F022653C7400FC7E63 /* qemu-microblazeel-softmmu.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = "qemu-microblazeel-softmmu.framework"; path = "$(SYSROOT_DIR)/Frameworks/qemu-microblazeel-softmmu.framework"; sourceTree = "<group>"; };
 		CE2D63F122653C7400FC7E63 /* gpg-error.0.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = "gpg-error.0.framework"; path = "$(SYSROOT_DIR)/Frameworks/gpg-error.0.framework"; sourceTree = "<group>"; };
 		CE2D63F222653C7400FC7E63 /* qemu-hppa-softmmu.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = "qemu-hppa-softmmu.framework"; path = "$(SYSROOT_DIR)/Frameworks/qemu-hppa-softmmu.framework"; sourceTree = "<group>"; };
 		CE2D63F322653C7400FC7E63 /* gcrypt.20.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = gcrypt.20.framework; path = "$(SYSROOT_DIR)/Frameworks/gcrypt.20.framework"; sourceTree = "<group>"; };
@@ -3146,7 +3141,6 @@
 				CE2D63D722653C7300FC7E63 /* qemu-i386-softmmu.framework */,
 				CE2D63EB22653C7400FC7E63 /* qemu-m68k-softmmu.framework */,
 				CE2D63E422653C7400FC7E63 /* qemu-microblaze-softmmu.framework */,
-				CE2D63F022653C7400FC7E63 /* qemu-microblazeel-softmmu.framework */,
 				CE2D63FF22653C7500FC7E63 /* qemu-mips-softmmu.framework */,
 				CE2D63F422653C7400FC7E63 /* qemu-mips64-softmmu.framework */,
 				CE2D640822653C7500FC7E63 /* qemu-mips64el-softmmu.framework */,

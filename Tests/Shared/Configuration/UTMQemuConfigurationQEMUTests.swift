@@ -82,7 +82,9 @@ final class UTMQemuConfigurationQEMUTests: XCTestCase {
     func testPS2ControllerIsOnlyForPcAndQ35Machines() {
         XCTAssertTrue(QEMUTarget_x86_64.pc.hasPS2ControllerSupport)
         XCTAssertTrue(QEMUTarget_x86_64.q35.hasPS2ControllerSupport)
-        XCTAssertTrue(QEMUTarget_x86_64.pc_q35_2_10.hasPS2ControllerSupport)
+        let versioned = QEMUTarget_x86_64.allCases.filter { $0.rawValue.hasPrefix("pc-q35-") }
+        XCTAssertFalse(versioned.isEmpty)
+        XCTAssertTrue(versioned.allSatisfy { $0.hasPS2ControllerSupport })
         XCTAssertFalse(QEMUTarget_x86_64.isapc.hasPS2ControllerSupport)
         XCTAssertFalse(QEMUTarget_x86_64.microvm.hasPS2ControllerSupport)
         XCTAssertFalse(QEMUTarget_aarch64.virt.hasPS2ControllerSupport)
