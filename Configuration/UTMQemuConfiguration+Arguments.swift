@@ -1012,7 +1012,8 @@ import Virtualization // for getting network interfaces
             f("-device")
             "nvme"
             "drive=drive\(drive.id)"
-            "serial=\(drive.id)"
+            // NVMe holds 20 characters: QEMU used to cut a longer serial there and now refuses it
+            "serial=\(drive.id.prefix(20))"
             if !disableBootIndex {
                 "bootindex=\(bootindex)"
             }

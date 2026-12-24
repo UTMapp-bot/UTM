@@ -193,6 +193,16 @@ import XCTest
         XCTAssertTrue(QEMUArgumentList.options(device).contains("serial=\(config.drives[0].serial)"), device)
     }
 
+    /// QEMU refuses an NVMe serial longer than 20 characters, where it used to cut it off. A guest
+    /// must keep seeing the serial it was installed with.
+    func testNvmeSerialIsTheStartOfTheDriveIdThatFits() throws {
+        let config = configuration(architecture: .aarch64, target: QEMUTarget_aarch64.virt)
+        config.drives = [drive(config, interface: .nvme)]
+        let device = try XCTUnwrap(arguments(config).devices(ofType: "nvme").first)
+        XCTAssertGreaterThan(config.drives[0].id.count, 20)
+        XCTAssertTrue(QEMUArgumentList.options(device).contains("serial=\(config.drives[0].id.prefix(20))"), device)
+    }
+
     /// `-prom-env boot-device=` chooses the boot device on PowerPC, and QEMU
     /// rejects it together with `bootindex` (#5717).
     func testBootIndexOmittedWhenPromEnvSelectsBootDevice() throws {
