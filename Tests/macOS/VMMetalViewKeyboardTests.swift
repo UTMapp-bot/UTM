@@ -70,4 +70,17 @@ final class VMMetalViewKeyboardTests: XCTestCase {
                        "the first press and each of the 3 repeats should be sent as a press")
         XCTAssertEqual(delegate.keyUps, [scanCodeA])
     }
+
+    /// QEMU drops a scan code that its key map does not have. These are the ones it has for F13 to F20.
+    func testHighFunctionKeysAreSentWithTheCodesOfQemu() {
+        let view = VMMetalView(frame: .zero, device: nil)
+        let delegate = RecordingInputDelegate()
+        view.inputDelegate = delegate
+        for keyCode in [kVK_F13, kVK_F14, kVK_F15, kVK_F16, kVK_F17, kVK_F18, kVK_F19, kVK_F20] {
+            view.keyDown(with: keyEvent(.keyDown, keyCode: keyCode))
+            view.keyUp(with: keyEvent(.keyUp, keyCode: keyCode))
+        }
+        XCTAssertEqual(delegate.keyDowns, [0x5d, 0x5e, 0x5f, 0x55, 0xe003, 0xe077, 0xe004, 0x5a])
+        XCTAssertEqual(delegate.keyUps, delegate.keyDowns)
+    }
 }
