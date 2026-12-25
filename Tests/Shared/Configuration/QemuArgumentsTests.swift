@@ -352,6 +352,18 @@ import XCTest
         XCTAssertTrue(QEMUArgumentList.options(device).contains("fsdev=virtfs0"), device)
     }
 
+    func testVirtiofsShareEmitsOneDevice() throws {
+        let config = configuration(architecture: .aarch64, target: QEMUTarget_aarch64.virt)
+        config.sharing.directoryShareMode = .virtiofs
+        config.sharing.directoryShareUrl = URL(fileURLWithPath: "/tmp/shared")
+        config.sharing.isDirectoryShareReadOnly = true
+        let args = arguments(config)
+        let device = try XCTUnwrap(args.devices(ofType: "virtio-fs-pci").first)
+        let options = QEMUArgumentList.options(device)
+        XCTAssertTrue(options.contains("tag=share") && options.contains("path=/tmp/shared") && options.contains("readonly=on"), device)
+        XCTAssertTrue(args.values(of: "-fsdev").isEmpty)
+    }
+
     func testNoFsdevWithoutVirtfs() {
         let config = configuration(architecture: .aarch64, target: QEMUTarget_aarch64.virt)
         config.sharing.directoryShareMode = .webdav

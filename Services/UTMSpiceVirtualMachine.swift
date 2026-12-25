@@ -48,7 +48,7 @@ protocol UTMSpiceVirtualMachine: UTMVirtualMachine where Configuration == UTMQem
     /// - Parameter path: Path to stop accessing
     func stopAccessingPath(_ path: String) async
 
-    /// Setup access to a VirtFS shared directory
+    /// Setup access to the directory shared by a VirtFS or VirtioFS device
     ///
     /// Throw an exception if this is not supported.
     /// - Parameters:
@@ -117,7 +117,7 @@ extension UTMSpiceVirtualMachine {
             if let ioService = ioService {
                 ioService.changeSharedDirectory(url)
             }
-        } else if await config.sharing.directoryShareMode == .virtfs {
+        } else if await config.sharing.directoryShareMode.isDevice {
             let tempBookmark = try url.bookmarkData()
             try await changeVirtfsSharedDirectory(with: tempBookmark, isSecurityScoped: false)
         }
@@ -127,7 +127,7 @@ extension UTMSpiceVirtualMachine {
         guard let share = await registryEntry.sharedDirectories.first else {
             return
         }
-        if await config.sharing.directoryShareMode == .virtfs {
+        if await config.sharing.directoryShareMode.isDevice {
             if let bookmark = share.remoteBookmark {
                 // a share bookmark was saved while QEMU was running
                 try await changeVirtfsSharedDirectory(with: bookmark, isSecurityScoped: true)

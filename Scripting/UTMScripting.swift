@@ -109,6 +109,7 @@ import ScriptingBridge
     case none = 0x536d4f66 /* 'SmOf' */
     case webDAV = 0x536d5776 /* 'SmWv' */
     case virtFS = 0x536d5673 /* 'SmVs' */
+    case virtioFS = 0x536d5666 /* 'SmVf' */
 }
 
 // MARK: UTMScriptingQemuDriveInterface

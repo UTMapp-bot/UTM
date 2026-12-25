@@ -127,6 +127,7 @@ extension UTMScriptingConfigImpl {
         case .none: return .none
         case .webdav: return .webDAV
         case .virtfs: return .virtFS
+        case .virtiofs: return .virtioFS
         }
     }
     
@@ -383,6 +384,7 @@ extension UTMScriptingConfigImpl {
         case .none: return QEMUFileShareMode.none
         case .webDAV: return .webdav
         case .virtFS: return .virtfs
+        case .virtioFS: return .virtiofs
         default: return Optional.none
         }
     }
