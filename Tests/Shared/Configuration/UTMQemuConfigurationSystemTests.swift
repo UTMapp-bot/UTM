@@ -133,4 +133,40 @@ final class UTMQemuConfigurationSystemTests: XCTestCase {
         XCTAssertThrowsError(try decodedTarget("pc-q35-99.0", architecture: "x86_64"), "newer than this QEMU")
         XCTAssertThrowsError(try decodedTarget("not-a-machine", architecture: "x86_64"))
     }
+
+    // MARK: Machine of a saved state
+
+    private func system(_ architecture: QEMUArchitecture, _ target: any QEMUTarget) -> UTMQemuConfigurationSystem {
+        var system = UTMQemuConfigurationSystem()
+        system.architecture = architecture
+        system.target = target
+        return system
+    }
+
+    func testATargetIsResolvedToTheVersionItStandsFor() throws {
+        XCTAssertEqual(system(.aarch64, QEMUTarget_aarch64.virt).resolvedTarget, try newestVersion(of: "virt", in: QEMUTarget_aarch64.self))
+        XCTAssertEqual(system(.x86_64, QEMUTarget_x86_64.q35).resolvedTarget, try newestVersion(of: "pc-q35", in: QEMUTarget_x86_64.self))
+        XCTAssertEqual(system(.x86_64, QEMUTarget_x86_64.pc).resolvedTarget, try newestVersion(of: "pc-i440fx", in: QEMUTarget_x86_64.self))
+        XCTAssertEqual(system(.x86_64, QEMUTarget_x86_64.pc_q35_10_0).resolvedTarget, "pc-q35-10.0")
+        XCTAssertEqual(system(.ppc, QEMUTarget_ppc.mac99).resolvedTarget, "mac99", "not versioned")
+    }
+
+    private func newestVersion(of board: String, in type: any QEMUTarget.Type) throws -> String {
+        let versions = type.allRawValues.filter { $0.hasPrefix(board + "-") && $0.dropFirst(board.count + 1).first?.isNumber == true }
+        return try XCTUnwrap(versions.max { $0.compare($1, options: .numeric) == .orderedAscending })
+    }
+
+    /// States saved before the machine was recorded are from QEMU 10.0.
+    func testAStateWithoutARecordedMachineIsFromQemu10() {
+        var kernelIrqchip: Bool?
+        if #available(macOS 15, *) {
+            kernelIrqchip = true
+        }
+        XCTAssertEqual(system(.aarch64, QEMUTarget_aarch64.virt).unrecordedMachine(isHypervisorUsed: true), .init(type: "virt-10.0", hasKernelIrqchip: kernelIrqchip))
+        XCTAssertEqual(system(.aarch64, QEMUTarget_aarch64.virt).unrecordedMachine(isHypervisorUsed: false), .init(type: "virt-10.0"))
+        XCTAssertEqual(system(.x86_64, QEMUTarget_x86_64.q35).unrecordedMachine(isHypervisorUsed: true), .init(type: "pc-q35-10.0"))
+        XCTAssertEqual(system(.x86_64, QEMUTarget_x86_64.pc_q35_9_0).unrecordedMachine(isHypervisorUsed: false), .init(type: "pc-q35-9.0"), "a version the user chose")
+        XCTAssertNil(system(.ppc, QEMUTarget_ppc.mac99).unrecordedMachine(isHypervisorUsed: false))
+        XCTAssertNil(system(.riscv64, QEMUTarget_riscv64.virt).unrecordedMachine(isHypervisorUsed: false))
+    }
 }

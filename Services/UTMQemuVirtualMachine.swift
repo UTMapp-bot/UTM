@@ -385,6 +385,13 @@ extension UTMQemuVirtualMachine {
             self.swtpm = swtpm
         }
 
+        // a state only loads into the machine it was saved on
+        let isSuspended = await registryEntry.isSuspended
+        let savedMachine = !isRunningAsDisposible && isSuspended ? await savedMachine(of: suspendSnapshotName) : nil
+        await MainActor.run {
+            config.qemu.savedMachine = savedMachine
+        }
+
         let allArguments = await config.allArguments
         let arguments = allArguments.map({ $0.string })
         let resources = allArguments.compactMap({ $0.fileUrls }).flatMap({ $0 })
@@ -479,7 +486,6 @@ extension UTMQemuVirtualMachine {
         try Task.checkCancellation()
         
         // load saved state if requested
-        let isSuspended = await registryEntry.isSuspended
         var isStateMissing = false
         if !isRunningAsDisposible && isSuspended {
             let suspendSnapshotName = suspendSnapshotName
@@ -664,7 +670,19 @@ extension UTMQemuVirtualMachine {
         if result.localizedCaseInsensitiveContains("Error") {
             throw UTMQemuVirtualMachineError.qemuError(result)
         }
+        // before anything refers to the state, which cannot be resumed after an update without it
+        try UTMSnapshotManifest.setSavedMachine(await runningMachine, of: name, in: pathUrl)
         try? updateLastModified()
+    }
+
+    /// The machine that QEMU was started with
+    @MainActor private var runningMachine: UTMQemuSavedMachine {
+        config.qemu.savedMachine ?? UTMQemuSavedMachine(type: config.system.resolvedTarget)
+    }
+
+    /// The machine to load a state into, `nil` for the configured one
+    @MainActor private func savedMachine(of name: String) -> UTMQemuSavedMachine? {
+        UTMSnapshotManifest.savedMachine(of: name, in: pathUrl) ?? config.system.unrecordedMachine(isHypervisorUsed: config.isHypervisorUsed)
     }
     
     func saveSnapshot(name: String? = nil) async throws {
@@ -812,10 +830,15 @@ extension UTMQemuVirtualMachine {
         guard state == .paused || state == .started else {
             throw UTMQemuVirtualMachineError.invalidVmState
         }
+        let name = name ?? suspendSnapshotName
+        // QEMU reverts the disks before it finds out that the state is not for this machine
+        if let savedMachine = await savedMachine(of: name), await savedMachine != runningMachine {
+            throw UTMQemuVirtualMachineError.savedMachineMismatch
+        }
         let prev = state
         state = .restoring
         do {
-            try await _restoreSnapshot(name: name ?? suspendSnapshotName)
+            try await _restoreSnapshot(name: name)
             state = prev
         } catch {
             if prev == .started, let monitor = await monitor {
@@ -1175,6 +1198,7 @@ enum UTMQemuVirtualMachineError: Error {
     case vulkanNotCompatible
     case vulkanVersionNotSupported
     case vmnetNotEntitled
+    case savedMachineMismatch
 }
 
 extension UTMQemuVirtualMachineError: LocalizedError {
@@ -1199,6 +1223,8 @@ extension UTMQemuVirtualMachineError: LocalizedError {
             return NSLocalizedString("Host OS version is too old to support the selected Vulkan driver.", comment: "UTMQemuVirtualMachine")
         case .vmnetNotEntitled:
             return NSLocalizedString("This build of UTM does not have the entitlement for Shared Network, Host Only or Bridged networking. Change the network mode to Emulated VLAN.", comment: "UTMQemuVirtualMachine")
+        case .savedMachineMismatch:
+            return NSLocalizedString("This snapshot was saved on another version of the machine, so it cannot be loaded while the VM is running. Stop the VM and restore the snapshot again.", comment: "UTMQemuVirtualMachine")
         }
     }
 }

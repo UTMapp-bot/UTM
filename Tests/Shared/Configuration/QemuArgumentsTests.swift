@@ -193,6 +193,17 @@ import XCTest
         XCTAssertTrue(QEMUArgumentList.options(device).contains("serial=\(config.drives[0].serial)"), device)
     }
 
+    /// A saved state is resumed on the machine it was saved on, not on what the target stands for now.
+    func testSavedMachineReplacesTheTarget() throws {
+        let config = configuration(architecture: .aarch64, target: QEMUTarget_aarch64.virt)
+        config.qemu.hasHypervisor = false
+        config.qemu.savedMachine = UTMQemuSavedMachine(type: "virt-10.0", hasKernelIrqchip: true)
+        let machine = try XCTUnwrap(arguments(config).values(of: "-machine").first)
+        XCTAssertTrue(machine.hasPrefix("virt-10.0,"), machine)
+        XCTAssertTrue(QEMUArgumentList.options(machine).contains("gic-version=3"), machine)
+        XCTAssertFalse(try XCTUnwrap(arguments(config).values(of: "-accel").first).contains("kernel-irqchip"), "TCG has none")
+    }
+
     /// QEMU refuses an NVMe serial longer than 20 characters, where it used to cut it off. A guest
     /// must keep seeing the serial it was installed with.
     func testNvmeSerialIsTheStartOfTheDriveIdThatFits() throws {

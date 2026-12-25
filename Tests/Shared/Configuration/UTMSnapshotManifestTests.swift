@@ -136,4 +136,29 @@ final class UTMSnapshotManifestTests: XCTestCase {
         XCTAssertTrue(stale.isEmpty)
         XCTAssertEqual(UTMSnapshotManifest.suspendState(in: bundle), "s1")
     }
+
+    /// The machine of a state is kept as long as the state, whether it is suspended to or a snapshot.
+    func testSavedMachineLivesAsLongAsItsState() throws {
+        let bundle = FileManager.default.temporaryDirectory.appendingPathComponent("Manifest-\(UUID().uuidString).utm", isDirectory: true)
+        try FileManager.default.createDirectory(at: bundle, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: bundle) }
+        let machine = UTMQemuSavedMachine(type: "virt-11.2", hasKernelIrqchip: true)
+        try UTMSnapshotManifest.setSavedMachine(machine, of: "s1", in: bundle)
+        XCTAssertEqual(UTMSnapshotManifest.savedMachine(of: "s1", in: bundle), machine)
+        XCTAssertNil(UTMSnapshotManifest.savedMachine(of: "s2", in: bundle), "a state of an older version")
+
+        let kept = snapshot("Kept", backend: "s1")
+        try UTMSnapshotManifest.update(in: bundle) { manifest in
+            manifest.insert(kept)
+            manifest.setSuspendState("s1")
+            manifest.setSuspendState(nil)
+        }
+        XCTAssertEqual(UTMSnapshotManifest.savedMachine(of: "s1", in: bundle), machine, "still the state of a snapshot")
+        try UTMSnapshotManifest.update(in: bundle) { $0.remove(kept.id) }
+        XCTAssertNil(UTMSnapshotManifest.savedMachine(of: "s1", in: bundle))
+
+        try UTMSnapshotManifest.setSavedMachine(machine, of: "s3", in: bundle)
+        try UTMSnapshotManifest.forgetState("s3", in: bundle)
+        XCTAssertNil(UTMSnapshotManifest.savedMachine(of: "s3", in: bundle))
+    }
 }

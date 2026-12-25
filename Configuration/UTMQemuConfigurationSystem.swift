@@ -130,6 +130,55 @@ extension UTMQemuConfigurationSystem {
     }
 }
 
+// MARK: - Machine of a saved state
+
+/// The machine a running state was saved on. QEMU only loads the state into the same one, while a
+/// target such as `virt` or `q35` stands for a newer version with every QEMU release.
+struct UTMQemuSavedMachine: Codable, Hashable {
+    /// Machine type with its version
+    var type: String
+
+    /// The interrupt controller is the one of the hypervisor, `nil` for the default of the machine
+    var hasKernelIrqchip: Bool?
+
+    private enum CodingKeys: String, CodingKey {
+        case type = "Type"
+        case hasKernelIrqchip = "KernelIrqchip"
+    }
+}
+
+extension UTMQemuConfigurationSystem {
+    /// QEMU version of the releases that did not record the machine of a state
+    private static let unrecordedVersion = "10.0"
+
+    /// The version that the target currently stands for, or the target itself
+    var resolvedTarget: String {
+        // QEMU names it in the description, as in "QEMU 11.2 ARM Virtual Machine (alias of virt-11.2) (virt)"
+        let description = target.prettyValue
+        guard let start = description.range(of: "(alias of ")?.upperBound,
+              let end = description[start...].firstIndex(of: ")") else {
+            return target.rawValue
+        }
+        return String(description[start..<end])
+    }
+
+    /// The machine of a state for which none was recorded, `nil` if it is the same in every version
+    func unrecordedMachine(isHypervisorUsed: Bool) -> UTMQemuSavedMachine? {
+        guard let resolved = Self.versionedTarget(resolvedTarget) else {
+            return nil
+        }
+        let type = resolvedTarget == target.rawValue ? target.rawValue : "\(resolved.board)-\(Self.unrecordedVersion)"
+        var machine = UTMQemuSavedMachine(type: type)
+        if architecture == .aarch64 && resolved.board == "virt" && isHypervisorUsed {
+            // that QEMU used the interrupt controller of the hypervisor wherever there was one
+            if #available(macOS 15, *) {
+                machine.hasKernelIrqchip = true
+            }
+        }
+        return machine
+    }
+}
+
 // MARK: - Conversion of old config format
 
 extension UTMQemuConfigurationSystem {

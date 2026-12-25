@@ -137,6 +137,10 @@ struct UTMSnapshotManifest: Codable, Equatable {
     /// States in the backend that nothing needs anymore but that could not be deleted yet
     var staleIdentifiers: [String] = []
 
+    /// The machine that each running state in the backend was saved on. A state of an older version
+    /// of UTM has none.
+    var savedMachines: [String: UTMQemuSavedMachine] = [:]
+
     private enum CodingKeys: String, CodingKey {
         case version = "Version"
         case snapshots = "Snapshots"
@@ -144,6 +148,7 @@ struct UTMSnapshotManifest: Codable, Equatable {
         case suspendIdentifier = "SuspendIdentifier"
         case isBackendImported = "BackendImported"
         case staleIdentifiers = "Stale"
+        case savedMachines = "SavedMachines"
     }
 
     init() {
@@ -157,6 +162,7 @@ struct UTMSnapshotManifest: Codable, Equatable {
         suspendIdentifier = try values.decodeIfPresent(String.self, forKey: .suspendIdentifier)
         isBackendImported = try values.decodeIfPresent(Bool.self, forKey: .isBackendImported) ?? false
         staleIdentifiers = try values.decodeIfPresent([String].self, forKey: .staleIdentifiers) ?? []
+        savedMachines = try values.decodeIfPresent([String: UTMQemuSavedMachine].self, forKey: .savedMachines) ?? [:]
     }
 
     func encode(to encoder: Encoder) throws {
@@ -168,6 +174,9 @@ struct UTMSnapshotManifest: Codable, Equatable {
         try values.encode(isBackendImported, forKey: .isBackendImported)
         if !staleIdentifiers.isEmpty {
             try values.encode(staleIdentifiers, forKey: .staleIdentifiers)
+        }
+        if !savedMachines.isEmpty {
+            try values.encode(savedMachines, forKey: .savedMachines)
         }
     }
 }
@@ -210,6 +219,9 @@ extension UTMSnapshotManifest {
             currentParentID = snapshot.parentID
         }
         self[id] = nil
+        if !isReferenced(backendIdentifier: snapshot.backendIdentifier) && !staleIdentifiers.contains(snapshot.backendIdentifier) {
+            savedMachines[snapshot.backendIdentifier] = nil
+        }
     }
 
     /// The state in the backend is still needed by an entry or for resuming
@@ -273,6 +285,18 @@ extension UTMSnapshotManifest {
     static func forgetState(_ backendIdentifier: String, in bundleURL: URL) throws {
         try update(in: bundleURL) { manifest in
             manifest.staleIdentifiers.removeAll { $0 == backendIdentifier }
+            manifest.savedMachines[backendIdentifier] = nil
+        }
+    }
+
+    /// The machine that a state was saved on, if it was recorded
+    static func savedMachine(of backendIdentifier: String, in bundleURL: URL) -> UTMQemuSavedMachine? {
+        ((try? load(from: bundleURL)) ?? nil)?.savedMachines[backendIdentifier]
+    }
+
+    static func setSavedMachine(_ machine: UTMQemuSavedMachine, of backendIdentifier: String, in bundleURL: URL) throws {
+        try update(in: bundleURL) { manifest in
+            manifest.savedMachines[backendIdentifier] = machine
         }
     }
 }

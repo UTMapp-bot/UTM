@@ -81,6 +81,9 @@ struct UTMQemuConfigurationQEMU: Codable {
     /// Set to a password shared with the client. Not saved.
     var spiceServerPassword: String?
 
+    /// The machine to start instead of the configured one, to resume a state that was saved on it. Not saved.
+    var savedMachine: UTMQemuSavedMachine?
+
     /// Refresh rate (Hz) of the host display the VM is shown on, advertised in the guest EDID. Not saved.
     var hostRefreshRate: Int?
 

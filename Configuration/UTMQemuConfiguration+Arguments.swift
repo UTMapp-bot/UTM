@@ -590,7 +590,7 @@ import Virtualization // for getting network interfaces
         #endif
     }
     
-    private var isHypervisorUsed: Bool {
+    var isHypervisorUsed: Bool {
         system.architecture.hasHypervisorSupport && qemu.hasHypervisor
     }
     
@@ -635,11 +635,18 @@ import Virtualization // for getting network interfaces
     
     @QEMUArgumentBuilder private var machineArguments: [QEMUArgument] {
         f("-machine")
-        system.target
+        if let type = qemu.savedMachine?.type {
+            type
+        } else {
+            system.target
+        }
         f(machineProperties)
         if isHypervisorUsed {
             f("-accel")
             "hvf"
+            if let hasKernelIrqchip = qemu.savedMachine?.hasKernelIrqchip {
+                "kernel-irqchip=\(hasKernelIrqchip ? "on" : "off")"
+            }
             if isTSOUsed {
                 "tso=on"
             }

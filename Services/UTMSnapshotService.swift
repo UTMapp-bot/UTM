@@ -517,7 +517,9 @@ private extension UTMSnapshotManifest {
 
     /// States that were to be deleted and are gone from an exact inventory need no deleting
     mutating func forgetStaleStates(notIn entries: [UTMSnapshotBackendEntry]) {
-        staleIdentifiers.removeAll { identifier in !entries.contains { $0.identifier == identifier } }
+        let gone = staleIdentifiers.filter { identifier in !entries.contains { $0.identifier == identifier } }
+        staleIdentifiers.removeAll { gone.contains($0) }
+        gone.forEach { savedMachines[$0] = nil }
     }
 
     var defaultTitle: String {
