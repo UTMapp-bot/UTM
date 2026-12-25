@@ -1379,6 +1379,22 @@ import Virtualization // for getting network interfaces
                 "mount_tag=share"
             }
         }
+        // a guest without a PCI bus has the device on VirtIO MMIO; there is none for s390x
+        if system.architecture.hasSharingSupport && system.architecture != .s390x && sharing.directoryShareMode == .virtiofs, let url = sharing.directoryShareUrl {
+            f("-device")
+            if system.architecture == .m68k {
+                "virtio-fs-device"
+            } else {
+                "virtio-fs-pci"
+            }
+            "tag=share"
+            if sharing.isDirectoryShareReadOnly {
+                "readonly=on"
+            }
+            "path="
+            url
+            f()
+        }
     }
     
     private func cleanupName(_ name: String) -> String {

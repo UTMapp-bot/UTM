@@ -78,7 +78,7 @@ struct VMRemovableDrivesView: View {
                         Button("Browse…", action: { shareDirectoryFileImportPresented.toggle() })
                     }
                 }.fileImporter(isPresented: $shareDirectoryFileImportPresented, allowedContentTypes: [Self.shareDirectoryUTType], onCompletion: selectShareDirectory)
-                    .disabled(mode == .virtfs && vm.state != .stopped)
+                    .disabled(mode.isDevice && vm.state != .stopped)
                     .onDrop(of: [Self.shareDirectoryUTType], isTargeted: nil) { providers in
                         guard let item = providers.first, item.hasItemConformingToTypeIdentifier(Self.shareDirectoryUTType.identifier) else { return false }
 

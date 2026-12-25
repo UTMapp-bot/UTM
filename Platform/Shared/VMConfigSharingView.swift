@@ -30,7 +30,7 @@ struct VMConfigSharingView: View {
                     })
                 }
                 
-                DetailedSection("Shared Directory", description: "WebDAV requires installing SPICE daemon. VirtFS requires installing device drivers.") {
+                DetailedSection("Shared Directory", description: "WebDAV requires installing SPICE daemon. VirtFS requires installing device drivers. VirtioFS is the fastest and requires Linux 5.4 or later, or installing device drivers.") {
                     VMConfigConstantPicker("Directory Share Mode", selection: $config.directoryShareMode)
                         .accessibilityIdentifier(UTMAccessibilityID.Settings.shareMode)
                     if config.directoryShareMode != .none {

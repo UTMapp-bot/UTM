@@ -653,6 +653,7 @@
             <enumerator name="none" code="SmOf" description="Do not enable directory sharing."/>
             <enumerator name="WebDAV" code="SmWv" description="Use SPICE WebDav (SPICE guest tools required)."/>
             <enumerator name="VirtFS" code="SmVs" description="Use VirtFS mount tagged 'share' (VirtFS guest drivers required)."/>
+            <enumerator name="VirtioFS" code="SmVf" description="Use VirtioFS mount tagged 'share' (VirtioFS guest drivers required)."/>
         </enumeration>
         
         <record-type name="qemu drive configuration" code="QdEc" description="QEMU virtual existing drive configuration.">

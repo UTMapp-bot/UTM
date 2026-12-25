@@ -383,13 +383,20 @@ enum QEMUFileShareMode: String, CaseIterable, QEMUConstant {
     case none = "None"
     case webdav = "WebDAV"
     case virtfs = "VirtFS"
+    case virtiofs = "VirtioFS"
     
     var prettyValue: String {
         switch self {
         case .none: return NSLocalizedString("None", comment: "UTMQemuConstants")
         case .webdav: return NSLocalizedString("SPICE WebDAV", comment: "UTMQemuConstants")
         case .virtfs: return NSLocalizedString("VirtFS", comment: "UTMQemuConstants")
+        case .virtiofs: return NSLocalizedString("VirtioFS", comment: "UTMQemuConstants")
         }
+    }
+
+    /// The directory belongs to a device of the VM, so it can only change while the VM is stopped
+    var isDevice: Bool {
+        self == .virtfs || self == .virtiofs
     }
 }
 
