@@ -147,7 +147,12 @@ extension UTMQemuConfigurationDisplay {
     var isGLSupported: Bool {
         hardware.rawValue.contains("-gl-") || hardware.rawValue.hasSuffix("-gl")
     }
-    
+
+    /// The card for which Mac OS 9 has drivers. QEMU has it as a model of `ati-vga`.
+    var isRadeon7000: Bool {
+        hardware.rawValue == QEMUDisplayDevice_ppc.ati_radeon_7000.rawValue
+    }
+
     /// The card for which Mac OS X 10.4 and 10.5 have drivers.
     var isRadeon9700: Bool {
         hardware.rawValue == QEMUDisplayDevice_ppc.ati_radeon_9700.rawValue
@@ -155,7 +160,12 @@ extension UTMQemuConfigurationDisplay {
 
     /// The guest's 3D graphics are drawn by the host GPU.
     var isGPUAccelerated: Bool {
-        isGLSupported || isRadeon9700
+        isGLSupported || isRadeon7000 || isRadeon9700
+    }
+
+    /// QEMU cannot save the state of a card that keeps some of it in the host's OpenGL.
+    var isSuspendSupported: Bool {
+        !isGLSupported && !isRadeon7000
     }
 
     /// The card only draws 3D and shows its picture in place of the one of a VGA card.

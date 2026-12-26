@@ -323,7 +323,7 @@ extension UTMQemuVirtualMachine {
         }
         #endif
         for display in await config.displays {
-            if display.isGLSupported {
+            if !display.isSuspendSupported {
                 return UTMQemuVirtualMachineError.qemuError(NSLocalizedString("Suspend is not supported when GPU acceleration is enabled.", comment: "UTMQemuVirtualMachine"))
             }
         }

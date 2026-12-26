@@ -310,7 +310,14 @@ import Virtualization // for getting network interfaces
             for display in displays {
                 if !shouldSkipDisplay(display) {
                     f("-device")
-                    filterDisplayIfRemote(display.hardware)
+                    if display.isRadeon7000 {
+                        "ati-vga"
+                        "model=r100"
+                        "vgamem_mb=32"
+                        "romfile=" // the firmware sets up the card
+                    } else {
+                        filterDisplayIfRemote(display.hardware)
+                    }
                     if let vgaRamSize = vgaRamSize(for: display) {
                         "vgamem_mb=\(vgaRamSize)"
                     }
@@ -405,6 +412,11 @@ import Virtualization // for getting network interfaces
 
     private var isClassicMacNewWorld: Bool {
         [.ppc, .ppc64].contains(system.architecture) && system.target.rawValue == QEMUTarget_ppc.mac99.rawValue
+    }
+
+    /// A Power Mac with the Radeon that has drivers in Mac OS 9
+    private var isPowerMacRadeon7000: Bool {
+        isClassicMacNewWorld && displays.contains { $0.isRadeon7000 }
     }
 
     /// A Power Mac with the Radeon that has drivers in Mac OS X
@@ -791,6 +803,9 @@ import Virtualization // for getting network interfaces
             if isPowerMacRadeon9700 {
                 f("-bios")
                 f("openbios-ppc-r300")
+            } else if isPowerMacRadeon7000 {
+                f("-bios")
+                f("openbios-ppc-r100")
             }
         }
         f("-m")

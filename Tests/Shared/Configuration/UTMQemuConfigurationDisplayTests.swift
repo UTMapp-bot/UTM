@@ -43,12 +43,19 @@ final class UTMQemuConfigurationDisplayTests: XCTestCase {
         }
     }
 
-    /// The Radeon draws with the host GPU without being a GL variant.
-    func testRadeon9700() {
+    /// The Radeon cards draw with the host GPU without being GL variants. Only the state of the
+    /// Radeon 7000 cannot be saved.
+    func testRadeonCards() {
         var display = UTMQemuConfigurationDisplay()
+        display.hardware = QEMUDisplayDevice_ppc.ati_radeon_7000
+        XCTAssertTrue(display.isGPUAccelerated)
+        XCTAssertFalse(display.isGLSupported)
+        XCTAssertFalse(display.isSuspendSupported)
+        XCTAssertFalse(display.hasVgaRamSetting)
         display.hardware = QEMUDisplayDevice_ppc.ati_radeon_9700
         XCTAssertTrue(display.isGPUAccelerated)
         XCTAssertFalse(display.isGLSupported)
+        XCTAssertTrue(display.isSuspendSupported)
         XCTAssertFalse(display.hasVgaRamSetting)
     }
 
@@ -59,5 +66,6 @@ final class UTMQemuConfigurationDisplayTests: XCTestCase {
             XCTAssertFalse(display(hardware).hasVgaRamSetting, "\(hardware)")
         }
         XCTAssertFalse(display(.VGA).needsVgaCard)
+        XCTAssertFalse(display(.ati_vga).isGPUAccelerated)
     }
 }

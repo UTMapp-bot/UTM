@@ -280,9 +280,19 @@ import XCTest
         XCTAssertTrue(list.devices(ofType: "virtio-tablet-pci").isEmpty)
     }
 
+    func testPowerMacWithRadeon7000() throws {
+        let config = configuration(architecture: .ppc, target: QEMUTarget_ppc.mac99)
+        config.displays = [display(QEMUDisplayDevice_ppc.ati_radeon_7000, vgaRamMib: 16)]
+        let list = arguments(config)
+        XCTAssertEqual(list.devices(ofType: "ati-vga"), ["ati-vga,model=r100,vgamem_mb=32,romfile="])
+        XCTAssertEqual(list.values(of: "-bios"), ["openbios-ppc-r100"])
+        XCTAssertFalse(try XCTUnwrap(list.values(of: "-machine").first).contains("agp"))
+        XCTAssertEqual(list.devices(ofType: "virtio-tablet-pci").count, 1)
+    }
+
     func testRadeonKeepsTheFirmwareOfTheUser() {
         let config = configuration(architecture: .ppc, target: QEMUTarget_ppc.mac99)
-        for card in [QEMUDisplayDevice_ppc.ati_radeon_9700] {
+        for card in [QEMUDisplayDevice_ppc.ati_radeon_7000, .ati_radeon_9700] {
             config.displays = [display(card)]
             config.drives = [drive(config, interface: .none, type: .bios, imageURL: URL(fileURLWithPath: "/tmp/bios.bin"))]
             XCTAssertEqual(arguments(config).values(of: "-bios"), ["/tmp/bios.bin"], "\(card)")

@@ -6983,6 +6983,7 @@ enum QEMUDisplayDevice_or1k: String, CaseIterable, QEMUDisplayDevice {
 enum QEMUDisplayDevice_ppc: String, CaseIterable, QEMUDisplayDevice {
     case voodoo
     case voodoo2
+    case ati_radeon_7000 = "ati-radeon-7000"
     case ati_radeon_9700 = "ati-radeon-9700"
     case cirrus_vga = "cirrus-vga"
     case sm501
@@ -6999,6 +7000,7 @@ enum QEMUDisplayDevice_ppc: String, CaseIterable, QEMUDisplayDevice {
         switch self {
         case .voodoo: return "3dfx Voodoo Graphics (voodoo)"
         case .voodoo2: return "3dfx Voodoo2 (voodoo2)"
+        case .ati_radeon_7000: return "ATI Radeon 7000 for Mac OS 9 (ati-radeon-7000)"
         case .ati_radeon_9700: return "ATI Radeon 9700 PRO (ati-radeon-9700)"
         case .cirrus_vga: return "Cirrus CLGD 54xx VGA (cirrus-vga)"
         case .sm501: return "SM501 Display Controller (sm501)"
@@ -7017,6 +7019,7 @@ enum QEMUDisplayDevice_ppc: String, CaseIterable, QEMUDisplayDevice {
 enum QEMUDisplayDevice_ppc64: String, CaseIterable, QEMUDisplayDevice {
     case voodoo
     case voodoo2
+    case ati_radeon_7000 = "ati-radeon-7000"
     case ati_radeon_9700 = "ati-radeon-9700"
     case cirrus_vga = "cirrus-vga"
     case sm501
@@ -7035,6 +7038,7 @@ enum QEMUDisplayDevice_ppc64: String, CaseIterable, QEMUDisplayDevice {
         switch self {
         case .voodoo: return "3dfx Voodoo Graphics (voodoo)"
         case .voodoo2: return "3dfx Voodoo2 (voodoo2)"
+        case .ati_radeon_7000: return "ATI Radeon 7000 for Mac OS 9 (ati-radeon-7000)"
         case .ati_radeon_9700: return "ATI Radeon 9700 PRO (ati-radeon-9700)"
         case .cirrus_vga: return "Cirrus CLGD 54xx VGA (cirrus-vga)"
         case .sm501: return "SM501 Display Controller (sm501)"

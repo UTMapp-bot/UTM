@@ -59,16 +59,23 @@ AUDIO_PCSPK = Device('pcspk', 'none', '', 'PC Speaker')
 AUDIO_ASC = Device('asc', 'none', '', 'Apple Sound Chip (Q800 only)')
 DISPLAY_TCX = Device('tcx', 'none', '', 'Sun TCX')
 DISPLAY_CG3 = Device('cg3', 'none', '', 'Sun cgthree')
+DISPLAY_RADEON_7000 = Device('ati-radeon-7000', 'none', '', 'ATI Radeon 7000 for Mac OS 9 (ati-radeon-7000)')
 NETWORK_LANCE = Device('lance', 'none', '', 'Lance (Am7990)')
 NETWORK_DP8393X = Device('dp8393x', 'none', '', 'SONIC DP8393x (Q800 only)')
 
 ADD_DEVICES = {
     "ppc": {
+        "Display devices": set([
+            DISPLAY_RADEON_7000
+        ]),
         "Sound devices": set([
             AUDIO_SCREAMER
         ])
     },
     "ppc64": {
+        "Display devices": set([
+            DISPLAY_RADEON_7000
+        ]),
         "Sound devices": set([
             AUDIO_SCREAMER
         ])
