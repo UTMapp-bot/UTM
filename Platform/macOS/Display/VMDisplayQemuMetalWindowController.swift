@@ -45,6 +45,8 @@ class VMDisplayQemuMetalWindowController: VMDisplayQemuWindowController {
     private var globalEventMonitor: Any? = nil
     private var ctrlKeyDown: Bool = false
     private var mouseMotion = VMMouseMotionConverter()
+    /// Set while the guest's display is drawn smaller than it would be, because the screen has no room for it
+    private var scaleBeforeFit: (original: CGFloat, fitted: CGFloat)?
     private var screenChangedToken: Any?
 
     private var displayConfig: UTMQemuConfigurationDisplay? {
@@ -345,18 +347,39 @@ extension VMDisplayQemuMetalWindowController {
         guard let vmDisplay = vmDisplay else { return }
         let currentScreenScale = window.screen?.backingScaleFactor ?? 1.0
         let nativeScale = displayConfig!.isNativeResolution ? 1.0 : currentScreenScale
+        // unless the user has resized the window since (full screen and back changes the scale a little)
+        if let scale = scaleBeforeFit, abs(renderer.viewportScale / scale.fitted - 1) < 0.01 {
+            renderer.viewportScale = scale.original
+        }
+        scaleBeforeFit = nil
         // change optional scale if needed
         if isDisplaySizeDynamic || (!displayConfig!.isNativeResolution && renderer.viewportScale < currentScreenScale) {
             renderer.viewportScale = nativeScale
         }
-        let fullContentWidth = size.width * renderer.viewportScale / currentScreenScale
-        let fullContentHeight = size.height * renderer.viewportScale / currentScreenScale
+        var contentSize = CGSize(width: size.width * renderer.viewportScale / currentScreenScale,
+                                 height: size.height * renderer.viewportScale / currentScreenScale)
+        // the bottom of a window that is taller than the screen cannot be moved into view
+        let visibleFrame = window.screen?.visibleFrame
+        var fit: CGFloat = 1
+        if !isDisplaySizeDynamic, let visibleFrame = visibleFrame {
+            let excessSize = window.frameRect(forContentRect: .zero).size
+            fit = min((visibleFrame.width - excessSize.width) / contentSize.width, (visibleFrame.height - excessSize.height) / contentSize.height, 1)
+            if fit < 1 {
+                scaleBeforeFit = (renderer.viewportScale, renderer.viewportScale * fit)
+                renderer.viewportScale *= fit
+                contentSize = contentSize.applying(CGAffineTransform(scaleX: fit, y: fit))
+            }
+        }
         let contentRect = CGRect(x: window.frame.origin.x,
                                  y: 0,
-                                 width: ceil(fullContentWidth),
-                                 height: ceil(fullContentHeight))
+                                 width: ceil(contentSize.width),
+                                 height: ceil(contentSize.height))
         var windowRect = window.frameRect(forContentRect: contentRect)
         windowRect.origin.y = window.frame.origin.y + window.frame.height - windowRect.height
+        if fit < 1, let visibleFrame = visibleFrame {
+            windowRect.origin.x = max(visibleFrame.minX, min(windowRect.origin.x, visibleFrame.maxX - windowRect.width))
+            windowRect.origin.y = max(visibleFrame.minY, min(windowRect.origin.y, visibleFrame.maxY - windowRect.height))
+        }
         if isDisplaySizeDynamic {
             window.contentMinSize = minDynamicSize
             window.contentResizeIncrements = NSSize(width: 1, height: 1)
