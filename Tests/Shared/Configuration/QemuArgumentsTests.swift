@@ -227,6 +227,38 @@ import XCTest
         XCTAssertTrue(QEMUArgumentList.options(withIndex).contains("bootindex=0"), withIndex)
     }
 
+    // MARK: Display
+
+    private func display(_ hardware: any QEMUDisplayDevice, vgaRamMib: Int? = nil) -> UTMQemuConfigurationDisplay {
+        var display = UTMQemuConfigurationDisplay()
+        display.hardware = hardware
+        display.vgaRamMib = vgaRamMib
+        return display
+    }
+
+    /// The memory size stays in the configuration when another card is selected, and QEMU
+    /// does not start a card that has no such property.
+    func testVideoMemoryIsOnlyPassedToCardsThatHaveIt() throws {
+        let config = configuration(architecture: .x86_64, target: QEMUTarget_x86_64.q35)
+        for card in [QEMUDisplayDevice_x86_64.virtio_vga, .virtio_ramfb] {
+            config.displays = [display(card, vgaRamMib: 32)]
+            XCTAssertEqual(arguments(config).devices(ofType: card.rawValue).count, 1)
+            XCTAssertFalse(arguments(config).strings.contains { $0.contains("vgamem_mb") }, "\(card)")
+        }
+
+        config.displays = [display(QEMUDisplayDevice_x86_64.qxl_vga, vgaRamMib: 64), display(QEMUDisplayDevice_x86_64.qxl)]
+        XCTAssertEqual(arguments(config).devices(ofType: "qxl-vga"), ["qxl-vga,vgamem_mb=64"])
+        XCTAssertEqual(arguments(config).devices(ofType: "qxl"), ["qxl,vgamem_mb=64"])
+    }
+
+    /// Of the cards that a Power Mac can have, only `VGA` has an `edid` switch.
+    func testPowerMacPassesEdidOnlyToTheVgaCard() {
+        let config = configuration(architecture: .ppc, target: QEMUTarget_ppc.mac99)
+        XCTAssertEqual(arguments(config).devices(ofType: "VGA"), ["VGA,edid=on"])
+        config.displays = [display(QEMUDisplayDevice_ppc.cirrus_vga)]
+        XCTAssertEqual(arguments(config).devices(ofType: "cirrus-vga"), ["cirrus-vga"])
+    }
+
     // MARK: Input
 
     /// With a PS/2 controller the USB keyboard and mouse would show up as

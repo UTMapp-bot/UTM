@@ -288,6 +288,14 @@ import Virtualization // for getting network interfaces
         return display.hardware.rawValue == QEMUDisplayDevice_m68k.nubus_macfb.rawValue
     }
 
+    /// Video memory for the cards that have a property for it. Any other card would refuse to start with it.
+    private func vgaRamSize(for display: UTMQemuConfigurationDisplay) -> Int? {
+        guard display.hasVgaRamSetting || display.hardware.rawValue == QEMUDisplayDevice_x86_64.qxl.rawValue else {
+            return nil
+        }
+        return displays[0].vgaRamMib
+    }
+
     @QEMUArgumentBuilder private var displayArguments: [QEMUArgument] {
         if displays.isEmpty {
             f("-nographic")
@@ -303,10 +311,10 @@ import Virtualization // for getting network interfaces
                 if !shouldSkipDisplay(display) {
                     f("-device")
                     filterDisplayIfRemote(display.hardware)
-                    if let vgaRamSize = displays[0].vgaRamMib {
+                    if let vgaRamSize = vgaRamSize(for: display) {
                         "vgamem_mb=\(vgaRamSize)"
                     }
-                    if display.hardware.rawValue.lowercased().contains("vga") && isClassicMacNewWorld {
+                    if display.hardware.rawValue == QEMUDisplayDevice_ppc.VGA.rawValue && isClassicMacNewWorld {
                         "edid=on"
                     }
                     if display.isGLSupported && isVulkanSupported {

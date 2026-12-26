@@ -35,10 +35,10 @@ final class UTMQemuConfigurationDisplayTests: XCTestCase {
     }
 
     func testOnlyVgaCompatibleCardsHaveAVideoMemorySetting() {
-        for hardware in [QEMUDisplayDevice_x86_64.VGA, .cirrus_vga, .isa_vga, .qxl_vga, .ati_vga, .secondary_vga, .virtio_vga, .virtio_vga_gl, .vmware_svga] {
+        for hardware in [QEMUDisplayDevice_x86_64.VGA, .cirrus_vga, .isa_vga, .qxl_vga, .ati_vga, .secondary_vga, .vmware_svga] {
             XCTAssertTrue(display(hardware).hasVgaRamSetting, "\(hardware)")
         }
-        for hardware in [QEMUDisplayDevice_x86_64.qxl, .ramfb, .bochs_display, .virtio_gpu_pci, .virtio_gpu_gl_pci, .virtio_ramfb] {
+        for hardware in [QEMUDisplayDevice_x86_64.virtio_vga, .virtio_vga_gl, .qxl, .ramfb, .bochs_display, .virtio_gpu_pci, .virtio_gpu_gl_pci, .virtio_ramfb] {
             XCTAssertFalse(display(hardware).hasVgaRamSetting, "\(hardware)")
         }
     }

@@ -148,8 +148,9 @@ extension UTMQemuConfigurationDisplay {
         hardware.rawValue.contains("-gl-") || hardware.rawValue.hasSuffix("-gl")
     }
     
-    /// VGA-compatible cards take a video memory size.
+    /// VGA-compatible cards take a video memory size, except for the VirtIO ones.
     var hasVgaRamSetting: Bool {
-        hardware.rawValue.contains("-vga") || hardware.rawValue == "VGA" || hardware.rawValue == "vmware-svga"
+        !hardware.rawValue.hasPrefix("virtio-") &&
+            (hardware.rawValue.contains("-vga") || hardware.rawValue == "VGA" || hardware.rawValue == "vmware-svga")
     }
 }
