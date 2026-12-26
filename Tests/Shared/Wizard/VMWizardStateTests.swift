@@ -210,7 +210,7 @@ import XCTest
         let windows = VMWizardState.SupportedMachine.allCases.filter { $0.isSupported(running: .Windows) }
         XCTAssertEqual(windows, [.i440FX, .q35, .arm64Virt])
         let classic = VMWizardState.SupportedMachine.allCases.filter { $0.isSupported(running: .ClassicMacOS) }
-        XCTAssertEqual(classic, [.quadra800, .powerMacG4])
+        XCTAssertEqual(classic, [.quadra800, .powerMacG4, .powerMacG5])
         XCTAssertEqual(VMWizardState.SupportedMachine.allCases.filter { $0.isSupported(running: .macOS) }, [.arm64Virt])
     }
 
@@ -241,6 +241,31 @@ import XCTest
         state.systemMemoryMib = 32
         state.clampSystemMemory(for: .powerMacG4, hostMaximumMib: 65536)
         XCTAssertEqual(state.systemMemoryMib, 64)
+    }
+
+    func testPowerMacG5() throws {
+        let state = VMWizardState()
+        state.operatingSystem = .ClassicMacOS
+        state.name = "G5"
+        state.applyMachine(.powerMacG5)
+        // left over from the page of a Power Mac G4
+        state.machineProperties = "via=pmu"
+        let config = try XCTUnwrap(try state.generateConfig() as? UTMQemuConfiguration)
+        XCTAssertEqual(config.system.architecture, .ppc64)
+        XCTAssertEqual(config.system.target.rawValue, "powermac7_3")
+        XCTAssertEqual(config.system.cpuCount, 2)
+        #if os(macOS)
+        XCTAssertEqual(config.system.memorySize, 2048)
+        #else
+        XCTAssertEqual(config.system.memorySize, 512)
+        #endif
+        XCTAssertNil(config.qemu.machinePropertyOverride)
+        XCTAssertEqual(config.networks.map(\.hardware.rawValue), ["sungem"])
+        state.systemMemoryMib = 16384
+        state.clampSystemMemory(for: .powerMacG5, hostMaximumMib: 65536)
+        XCTAssertEqual(state.systemMemoryMib, 8192)
+        state.setSystemArchitecture(.sparc)
+        XCTAssertEqual(state.systemCpuCount, 0, "two CPUs do not suit every machine")
     }
 
     func testMemoryFallsBackToTheHostLimitForMachinesWithoutOne() {

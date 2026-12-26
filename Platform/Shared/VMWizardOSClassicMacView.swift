@@ -67,7 +67,7 @@ struct VMWizardOSClassicMacView: View {
                 }
             }
             
-            if wizardState.systemArchitecture == .ppc || wizardState.systemArchitecture == .ppc64 {
+            if (wizardState.systemArchitecture == .ppc || wizardState.systemArchitecture == .ppc64) && !wizardState.systemTarget.isPowerMacG5Machine {
                 DetailedSection("Advanced Options") {
                     Picker("PMU", selection: $ppcVia) {
                         ForEach(PpcVia.allCases) { item in
