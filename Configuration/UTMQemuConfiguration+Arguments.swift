@@ -407,6 +407,11 @@ import Virtualization // for getting network interfaces
         [.ppc, .ppc64].contains(system.architecture) && system.target.rawValue == QEMUTarget_ppc.mac99.rawValue
     }
 
+    /// A Power Mac with the Radeon that has drivers in Mac OS X
+    private var isPowerMacRadeon9700: Bool {
+        isClassicMacNewWorld && displays.contains { $0.isRadeon9700 }
+    }
+
     /// The aCube Sam460ex board has one CPU, and with -nodefaults it has neither its SATA
     /// controller nor its UART, which its firmware needs to start.
     private var isSam460ex: Bool {
@@ -722,6 +727,11 @@ import Virtualization // for getting network interfaces
         if isClassicMacNewWorld {
             properties = properties.appendingDefaultPropertyName("via", value: "pmu")
         }
+        if isPowerMacRadeon9700 {
+            properties = properties.appendingDefaultPropertyName("agp", value: "on")
+            // Mac OS X cannot be installed without an NVRAM that it can write
+            properties = properties.appendingDefaultPropertyName("core99-nvram", value: "on")
+        }
         return properties
     }
     
@@ -775,6 +785,13 @@ import Virtualization // for getting network interfaces
             f()
             f("-prom-env")
             f("boot-command=init-program go")
+        }
+        if !drives.contains(where: { $0.imageType == .bios }) {
+            // the default firmware does not know these cards
+            if isPowerMacRadeon9700 {
+                f("-bios")
+                f("openbios-ppc-r300")
+            }
         }
         f("-m")
         system.memorySize
@@ -1126,7 +1143,8 @@ import Virtualization // for getting network interfaces
         } else {
             f("-usb")
         }
-        if !isClassicMacNewWorld {
+        // Mac OS 9 only knows the VirtIO tablet and Mac OS X only the USB one
+        if !isClassicMacNewWorld || isPowerMacRadeon9700 {
             f("-device")
             f("usb-tablet,bus=usb-bus.0")
         }
@@ -1171,7 +1189,7 @@ import Virtualization // for getting network interfaces
     }
 
     @QEMUArgumentBuilder private var otherInputsArguments: [QEMUArgument] {
-        if isClassicMacNewWorld {
+        if isClassicMacNewWorld && !(isPowerMacRadeon9700 && isUsbUsed) {
             f("-device")
             f("virtio-tablet-pci")
         }

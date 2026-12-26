@@ -43,9 +43,19 @@ final class UTMQemuConfigurationDisplayTests: XCTestCase {
         }
     }
 
+    /// The Radeon draws with the host GPU without being a GL variant.
+    func testRadeon9700() {
+        var display = UTMQemuConfigurationDisplay()
+        display.hardware = QEMUDisplayDevice_ppc.ati_radeon_9700
+        XCTAssertTrue(display.isGPUAccelerated)
+        XCTAssertFalse(display.isGLSupported)
+        XCTAssertFalse(display.hasVgaRamSetting)
+    }
+
     func testVoodooCardsNeedAVgaCard() {
         for hardware in [QEMUDisplayDevice_x86_64.voodoo, .voodoo2] {
             XCTAssertTrue(display(hardware).needsVgaCard, "\(hardware)")
+            XCTAssertFalse(display(hardware).isGPUAccelerated, "\(hardware)")
             XCTAssertFalse(display(hardware).hasVgaRamSetting, "\(hardware)")
         }
         XCTAssertFalse(display(.VGA).needsVgaCard)

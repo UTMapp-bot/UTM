@@ -26,8 +26,8 @@ struct VMConfigDisplayView: View {
                 Section(header: Text("Hardware")) {
                     VMConfigConstantPicker("Emulated Display Card", selection: $config.hardware, type: system.architecture.displayDeviceType)
                     
-                    Toggle("GPU Acceleration Supported", isOn: .constant(config.isGLSupported)).disabled(true)
-                    if config.isGLSupported {
+                    Toggle("GPU Acceleration Supported", isOn: .constant(config.isGPUAccelerated)).disabled(true)
+                    if config.isGPUAccelerated {
                         Text("Guest drivers are required for 3D acceleration.")
                             .font(.footnote)
                     }

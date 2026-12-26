@@ -266,6 +266,47 @@ import XCTest
         XCTAssertEqual(arguments(config).devices(ofType: "cirrus-vga"), ["cirrus-vga"])
     }
 
+    func testPowerMacWithRadeon9700() throws {
+        let config = configuration(architecture: .ppc, target: QEMUTarget_ppc.mac99)
+        config.displays = [display(QEMUDisplayDevice_ppc.ati_radeon_9700, vgaRamMib: 16)]
+        let list = arguments(config)
+        XCTAssertEqual(list.devices(ofType: "ati-radeon-9700"), ["ati-radeon-9700"])
+        XCTAssertEqual(list.values(of: "-bios"), ["openbios-ppc-r300"])
+        let machine = QEMUArgumentList.options(try XCTUnwrap(list.values(of: "-machine").first))
+        XCTAssertTrue(machine.contains("agp=on"), "\(machine)")
+        XCTAssertTrue(machine.contains("core99-nvram=on"), "\(machine)")
+        // Mac OS X has no driver for the VirtIO tablet
+        XCTAssertEqual(list.devices(ofType: "usb-tablet").count, 1)
+        XCTAssertTrue(list.devices(ofType: "virtio-tablet-pci").isEmpty)
+    }
+
+    func testRadeonKeepsTheFirmwareOfTheUser() {
+        let config = configuration(architecture: .ppc, target: QEMUTarget_ppc.mac99)
+        for card in [QEMUDisplayDevice_ppc.ati_radeon_9700] {
+            config.displays = [display(card)]
+            config.drives = [drive(config, interface: .none, type: .bios, imageURL: URL(fileURLWithPath: "/tmp/bios.bin"))]
+            XCTAssertEqual(arguments(config).values(of: "-bios"), ["/tmp/bios.bin"], "\(card)")
+            config.drives = [drive(config, interface: .none, type: .linuxKernel, imageURL: URL(fileURLWithPath: "/tmp/vmlinux"))]
+            XCTAssertEqual(arguments(config).values(of: "-bios").count, 1, "a kernel is started by the firmware")
+        }
+    }
+
+    func testRadeon9700KeepsAPointerWithoutUsb() {
+        let config = configuration(architecture: .ppc, target: QEMUTarget_ppc.mac99)
+        config.displays = [display(QEMUDisplayDevice_ppc.ati_radeon_9700)]
+        config.input.usbBusSupport = .disabled
+        XCTAssertEqual(arguments(config).devices(ofType: "virtio-tablet-pci").count, 1)
+    }
+
+    /// Existing Power Macs do not change, or their saved states could not be loaded.
+    func testPowerMacWithVgaCardStaysAsItWas() throws {
+        let list = arguments(configuration(architecture: .ppc, target: QEMUTarget_ppc.mac99))
+        XCTAssertEqual(list.values(of: "-machine"), ["mac99,via=pmu"])
+        XCTAssertTrue(list.values(of: "-bios").isEmpty)
+        XCTAssertEqual(list.devices(ofType: "virtio-tablet-pci").count, 1)
+        XCTAssertTrue(list.devices(ofType: "usb-tablet").isEmpty)
+    }
+
     // MARK: Input
 
     /// With a PS/2 controller the USB keyboard and mouse would show up as
