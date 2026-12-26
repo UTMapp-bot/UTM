@@ -439,6 +439,10 @@ import Virtualization // for getting network interfaces
         isClassicMacNewWorld && displays.contains { $0.isRadeon9700 }
     }
 
+    private var isPowerMacG5: Bool {
+        system.architecture == .ppc64 && system.target.isPowerMacG5Machine
+    }
+
     /// The aCube Sam460ex board has one CPU, and with -nodefaults it has neither its SATA
     /// controller nor its UART, which its firmware needs to start.
     private var isSam460ex: Bool {
@@ -455,6 +459,7 @@ import Virtualization // for getting network interfaces
         "mac99": 1,
         "none": 1,
         "pegasos2": 1,
+        "powermac7_3": 4,
         "sam460ex": 1,
         "virtex-ml507": 1,
         "mpc8544ds": 15,
@@ -608,6 +613,10 @@ import Virtualization // for getting network interfaces
         if isSparc {
             return singleCpu
         }
+        // most of the real machines had two, and Mac OS X has little use for more
+        if isPowerMacG5 {
+            return (2, 2)
+        }
         #if arch(arm64)
         let hostPcorePhysicalCpu = Int(Self.sysctlIntRead("hw.perflevel0.physicalcpu"))
         let hostPcoreLogicalCpu = Int(Self.sysctlIntRead("hw.perflevel0.logicalcpu"))
@@ -759,6 +768,9 @@ import Virtualization // for getting network interfaces
             // Mac OS X cannot be installed without an NVRAM that it can write
             properties = properties.appendingDefaultPropertyName("core99-nvram", value: "on")
         }
+        if isPowerMacG5 && !sound.isEmpty {
+            properties = properties.appendingDefaultPropertyName("audiodev", value: useCoreAudioBackend ? "audio1" : "audio0")
+        }
         return properties
     }
     
@@ -880,6 +892,10 @@ import Virtualization // for getting network interfaces
         if sound.contains(where: { $0.hardware.rawValue == "pcspk" }) {
             return true
         }
+        // the sound of the Power Mac G5 uses the same backend as that of the older ones
+        if isPowerMacG5 && !sound.isEmpty {
+            return true
+        }
         if soundBackend == .qemuSoundBackendCoreAudio {
             return true
         }
@@ -888,7 +904,7 @@ import Virtualization // for getting network interfaces
     }
 
     private func isInternalAudioDevice(_ device: any QEMUSoundDevice) -> Bool {
-        [QEMUSoundDevice_i386.pcspk.rawValue, QEMUSoundDevice_ppc.screamer.rawValue, QEMUSoundDevice_m68k.asc.rawValue].contains(device.rawValue)
+        [QEMUSoundDevice_i386.pcspk.rawValue, QEMUSoundDevice_ppc.screamer.rawValue, QEMUSoundDevice_ppc64.powermac_g5_sound.rawValue, QEMUSoundDevice_m68k.asc.rawValue].contains(device.rawValue)
     }
 
     @QEMUArgumentBuilder private var soundArguments: [QEMUArgument] {
@@ -915,7 +931,7 @@ import Virtualization // for getting network interfaces
         f("-audiodev")
         "spice"
         f("id=audio0")
-        // screamer has no extra device, pcspk is handled in machineProperties
+        // screamer has no extra device, pcspk and the Power Mac G5 are handled in machineProperties
         for _sound in sound.filter({ !isInternalAudioDevice($0.hardware) }) {
             f("-device")
             _sound.hardware
@@ -1016,13 +1032,25 @@ import Virtualization // for getting network interfaces
             } else {
                 "ide-hd"
             }
-            if drive.interfaceVersion >= 1 && !isIdeInterfaceSingleUnit {
+            if isPowerMacG5 {
+                // two SATA ports for hard disks, and one bus for optical drives and what is left
+                let sataIndex = busInterfaceMap["sata", default: 0]
+                if !isCd && sataIndex < 2 {
+                    "bus=sata.\(sataIndex)"
+                    busInterfaceMap["sata"] = sataIndex + 1
+                } else {
+                    "bus=ide.0"
+                    "unit=\(busindex)"
+                    busindex += 1
+                }
+            } else if drive.interfaceVersion >= 1 && !isIdeInterfaceSingleUnit {
                 "bus=ide.\(busindex / 2)"
                 "unit=\(busindex % 2)"
+                busindex += 1
             } else {
                 "bus=ide.\(busindex)"
+                busindex += 1
             }
-            busindex += 1
             "drive=drive\(drive.id)"
             if !disableBootIndex {
                 "bootindex=\(bootindex)"
@@ -1178,7 +1206,8 @@ import Virtualization // for getting network interfaces
             f("-device")
             f("usb-tablet,bus=usb-bus.0")
         }
-        if !qemu.hasPS2Controller {
+        // the Power Mac G5 brings its own
+        if !qemu.hasPS2Controller && !isPowerMacG5 {
             f("-device")
             f("usb-mouse,bus=usb-bus.0")
             f("-device")
@@ -1219,6 +1248,12 @@ import Virtualization // for getting network interfaces
     }
 
     @QEMUArgumentBuilder private var otherInputsArguments: [QEMUArgument] {
+        if isPowerMacG5 && !isUsbUsed {
+            // without USB it has neither a keyboard nor a mouse
+            f("-usb")
+            f("-device")
+            f("usb-tablet,bus=usb-bus.0")
+        }
         if isClassicMacNewWorld && !(isPowerMacRadeon9700 && isUsbUsed) {
             f("-device")
             f("virtio-tablet-pci")
@@ -1276,11 +1311,14 @@ import Virtualization // for getting network interfaces
     @QEMUArgumentBuilder private var networkArguments: [QEMUArgument] {
         for i in networks.indices {
             if (isSparc && networks[i].hardware.rawValue == QEMUNetworkDevice_sparc.lance.rawValue) ||
-                (isClassicMacM68K && networks[i].hardware.rawValue == QEMUNetworkDevice_m68k.dp8393x.rawValue) {
+                (isClassicMacM68K && networks[i].hardware.rawValue == QEMUNetworkDevice_m68k.dp8393x.rawValue) ||
+                (isPowerMacG5 && i == 0 && networks[i].hardware.rawValue == QEMUNetworkDevice_ppc64.sungem.rawValue) {
                 f("-net")
                 "nic"
                 if networks[i].hardware.rawValue == QEMUNetworkDevice_sparc.lance.rawValue {
                     "model=lance"
+                } else if isPowerMacG5 {
+                    "model=sungem"
                 }
                 "macaddr=\(networks[i].macAddress)"
                 "netdev=net\(i)"

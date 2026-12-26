@@ -79,6 +79,12 @@ final class UTMQemuConfigurationSystemTests: XCTestCase {
         system.jitCacheSize = 64
         XCTAssertEqual(system.effectiveJitCacheSizeMib, 64)
         system.jitCacheSize = 0
+        #if os(macOS)
+        system.architecture = .ppc64
+        system.target = QEMUTarget_ppc64.powermac7_3
+        XCTAssertEqual(system.effectiveJitCacheSizeMib, 1024)
+        #endif
+        system.architecture = .ppc
         system.target = QEMUTarget_ppc.g3beige
         XCTAssertEqual(system.effectiveJitCacheSizeMib, 128)
     }

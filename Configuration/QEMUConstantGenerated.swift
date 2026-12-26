@@ -6045,6 +6045,7 @@ enum QEMUTarget_ppc: String, CaseIterable, QEMUTarget {
 }
 
 enum QEMUTarget_ppc64: String, CaseIterable, QEMUTarget {
+    case powermac7_3
     case amigaone
     case pegasos1
     case pegasos2
@@ -6090,6 +6091,7 @@ enum QEMUTarget_ppc64: String, CaseIterable, QEMUTarget {
 
     var prettyValue: String {
         switch self {
+        case .powermac7_3: return "Apple Power Mac G5 (PowerMac7,3) (powermac7_3)"
         case .amigaone: return "Eyetech AmigaOne/Mai Logic Teron (amigaone)"
         case .pegasos1: return "Genesi/bPlan Pegasos I (pegasos1)"
         case .pegasos2: return "Genesi/bPlan Pegasos II (pegasos2)"
@@ -9153,6 +9155,7 @@ enum QEMUSoundDevice_ppc: String, CaseIterable, QEMUSoundDevice {
 }
 
 enum QEMUSoundDevice_ppc64: String, CaseIterable, QEMUSoundDevice {
+    case powermac_g5_sound = "powermac-g5-sound"
     case sb16
     case cs4231a
     case ES1370
@@ -9168,6 +9171,7 @@ enum QEMUSoundDevice_ppc64: String, CaseIterable, QEMUSoundDevice {
 
     var prettyValue: String {
         switch self {
+        case .powermac_g5_sound: return "Built-in Sound (Power Mac G5 only)"
         case .sb16: return "Creative Sound Blaster 16 (sb16)"
         case .cs4231a: return "Crystal Semiconductor CS4231A (cs4231a)"
         case .ES1370: return "ENSONIQ AudioPCI ES1370 (ES1370)"

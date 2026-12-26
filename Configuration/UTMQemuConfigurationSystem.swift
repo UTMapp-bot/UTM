@@ -272,7 +272,7 @@ extension UTMQemuConfigurationSystem {
             return jitCacheSize
         }
         #if os(macOS)
-        if [.ppc, .ppc64].contains(architecture) && target.rawValue == QEMUTarget_ppc.mac99.rawValue {
+        if [.ppc, .ppc64].contains(architecture) && (target.rawValue == QEMUTarget_ppc.mac99.rawValue || target.isPowerMacG5Machine) {
             return max(memorySize / 4, Self.powerMacJitCacheSizeMib)
         }
         #endif

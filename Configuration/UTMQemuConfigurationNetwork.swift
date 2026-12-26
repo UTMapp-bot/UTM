@@ -189,7 +189,7 @@ extension UTMQemuConfigurationNetwork {
             hardware = QEMUNetworkDevice_x86_64.ne2k_isa
         } else if rawTarget.hasPrefix("virt-") || rawTarget == "virt" || rawTarget.hasPrefix("pseries") {
             hardware = QEMUNetworkDevice_aarch64.virtio_net_pci
-        } else if target.isPowerMacMachine {
+        } else if target.isPowerMacMachine || target.isPowerMacG5Machine {
             hardware = QEMUNetworkDevice_ppc.sungem
         } else if [.ppc, .ppc64].contains(architecture) && rawTarget == QEMUTarget_ppc.sam460ex.rawValue {
             hardware = QEMUNetworkDevice_ppc.rtl8139

@@ -55,6 +55,7 @@ DEFAULTS = {
 }
 
 AUDIO_SCREAMER = Device('screamer', 'macio', '', 'Screamer (Mac99 only)')
+AUDIO_POWERMAC_G5 = Device('powermac-g5-sound', 'none', '', 'Built-in Sound (Power Mac G5 only)')
 AUDIO_PCSPK = Device('pcspk', 'none', '', 'PC Speaker')
 AUDIO_ASC = Device('asc', 'none', '', 'Apple Sound Chip (Q800 only)')
 DISPLAY_TCX = Device('tcx', 'none', '', 'Sun TCX')
@@ -77,6 +78,7 @@ ADD_DEVICES = {
             DISPLAY_RADEON_7000
         ]),
         "Sound devices": set([
+            AUDIO_POWERMAC_G5,
             AUDIO_SCREAMER
         ])
     },

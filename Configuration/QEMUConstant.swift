@@ -518,6 +518,11 @@ extension QEMUTarget {
     var isPowerMacMachine: Bool {
         rawValue == "mac99" || rawValue == "g3beige"
     }
+
+    /// The Power Mac G5, whose devices have nothing in common with those of the older Power Macs.
+    var isPowerMacG5Machine: Bool {
+        rawValue == QEMUTarget_ppc64.powermac7_3.rawValue
+    }
 }
 
 #if WITH_QEMU_TCI

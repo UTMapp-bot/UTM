@@ -567,6 +567,91 @@ import XCTest
         XCTAssertTrue(pflashDrives(config).isEmpty)
     }
 
+    // MARK: Power Mac G5
+
+    private func powerMacG5() -> UTMQemuConfiguration {
+        configuration(architecture: .ppc64, target: QEMUTarget_ppc64.powermac7_3)
+    }
+
+    func testPowerMacG5HasNothingOfTheOlderPowerMacs() throws {
+        let list = arguments(powerMacG5())
+        let machine = QEMUArgumentList.options(try XCTUnwrap(list.values(of: "-machine").first))
+        XCTAssertEqual(machine.first, "powermac7_3")
+        XCTAssertFalse(machine.contains { $0.hasPrefix("via=") || $0.hasPrefix("agp=") }, "\(machine)")
+        XCTAssertTrue(list.values(of: "-bios").isEmpty, "the machine finds its firmware itself")
+        XCTAssertTrue(list.values(of: "-prom-env").isEmpty)
+        XCTAssertTrue(list.values(of: "-cpu").isEmpty, "the default is right")
+        XCTAssertTrue(list.devices(ofType: "loader").isEmpty)
+        XCTAssertFalse(list.values(of: "-device").contains { $0.contains("virt") }, "\(list.values(of: "-device"))")
+        XCTAssertEqual(list.devices(ofType: "VGA"), ["VGA"])
+    }
+
+    func testPowerMacG5WithRadeon9700() throws {
+        let config = powerMacG5()
+        config.displays = [display(QEMUDisplayDevice_ppc64.ati_radeon_9700)]
+        let list = arguments(config)
+        XCTAssertEqual(list.devices(ofType: "ati-radeon-9700"), ["ati-radeon-9700"])
+        XCTAssertFalse(try XCTUnwrap(list.values(of: "-machine").first).contains("agp"))
+        XCTAssertTrue(list.values(of: "-bios").isEmpty)
+    }
+
+    /// Two hard disks go to the SATA ports, all else to the one other bus.
+    func testPowerMacG5Drives() {
+        let config = powerMacG5()
+        config.drives = [drive(config, interface: .ide, type: .cd), drive(config, interface: .ide), drive(config, interface: .ide), drive(config, interface: .ide)]
+        let list = arguments(config)
+        let disks = list.devices(ofType: "ide-hd").map(QEMUArgumentList.options)
+        XCTAssertEqual(disks.map { $0[1] }, ["bus=sata.0", "bus=sata.1", "bus=ide.0"])
+        XCTAssertTrue(disks[2].contains("unit=1"), "\(disks[2])")
+        XCTAssertFalse(disks[0].contains { $0.hasPrefix("unit=") }, "\(disks[0])")
+        let cds = list.devices(ofType: "ide-cd").map(QEMUArgumentList.options)
+        XCTAssertEqual(cds.first.map { Array($0[1...2]) }, ["bus=ide.0", "unit=0"])
+    }
+
+    /// The machine has a keyboard and a mouse; the first network card is the one on the board.
+    func testPowerMacG5BuiltInDevices() throws {
+        let config = powerMacG5()
+        config.networks.append(try XCTUnwrap(UTMQemuConfigurationNetwork(forArchitecture: .ppc64, target: QEMUTarget_ppc64.powermac7_3)))
+        let list = arguments(config)
+        XCTAssertTrue(list.strings.contains("-usb"))
+        XCTAssertEqual(list.devices(ofType: "usb-tablet").count, 1)
+        XCTAssertTrue(list.devices(ofType: "usb-mouse").isEmpty)
+        XCTAssertTrue(list.devices(ofType: "usb-kbd").isEmpty)
+        let nic = QEMUArgumentList.options(try XCTUnwrap(list.values(of: "-net").first))
+        XCTAssertEqual(list.values(of: "-net").count, 1)
+        XCTAssertTrue(nic.contains("model=sungem") && nic.contains("netdev=net0"), "\(nic)")
+        XCTAssertEqual(list.devices(ofType: "sungem").count, 1)
+
+        config.input.usbBusSupport = .disabled
+        XCTAssertEqual(arguments(config).strings.filter { $0 == "-usb" }.count, 1, "there is no other keyboard")
+        XCTAssertEqual(arguments(config).devices(ofType: "usb-tablet").count, 1)
+    }
+
+    func testPowerMacG5Sound() throws {
+        let config = powerMacG5()
+        XCTAssertEqual(config.sound.map(\.hardware.rawValue), [QEMUSoundDevice_ppc64.powermac_g5_sound.rawValue])
+        var list = arguments(config)
+        #if os(macOS)
+        XCTAssertTrue(try XCTUnwrap(list.values(of: "-machine").first).contains("audiodev=audio1"))
+        XCTAssertTrue(list.values(of: "-audiodev").contains("coreaudio,id=audio1"))
+        #else
+        XCTAssertTrue(try XCTUnwrap(list.values(of: "-machine").first).contains("audiodev=audio0"))
+        #endif
+        XCTAssertFalse(list.values(of: "-device").contains { $0.hasPrefix("powermac") })
+        config.sound = []
+        list = arguments(config)
+        XCTAssertFalse(try XCTUnwrap(list.values(of: "-machine").first).contains("audiodev"))
+        XCTAssertEqual(list.values(of: "-audio"), ["none"])
+    }
+
+    func testPowerMacG5CpuCount() throws {
+        let config = powerMacG5()
+        for (count, expected) in [(0, 2), (1, 1), (4, 4), (8, 4)] {
+            config.system.cpuCount = count
+            XCTAssertTrue(try smpOptions(config).contains("cpus=\(expected)"), "\(count)")
+        }
+    }
+
     // MARK: PowerPC CPU count
 
     /// The PowerPC boards that QEMU limits to one CPU, under both PowerPC architectures.
