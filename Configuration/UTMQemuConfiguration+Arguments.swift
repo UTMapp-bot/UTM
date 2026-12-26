@@ -323,6 +323,9 @@ import Virtualization // for getting network interfaces
                     }
                     if display.hardware.rawValue == QEMUDisplayDevice_ppc.VGA.rawValue && isClassicMacNewWorld {
                         "edid=on"
+                        if currentMachine.hasMacPointer == true {
+                            "mac-accel=on" // Mac OS 9 leaves the pointer to the display
+                        }
                     }
                     if display.isGLSupported && isVulkanSupported {
                         "hostmem=8G"
@@ -412,6 +415,18 @@ import Virtualization // for getting network interfaces
 
     private var isClassicMacNewWorld: Bool {
         [.ppc, .ppc64].contains(system.architecture) && system.target.rawValue == QEMUTarget_ppc.mac99.rawValue
+    }
+
+    /// The machine that QEMU is started with, which a state saved on it needs again
+    var currentMachine: UTMQemuSavedMachine {
+        if let savedMachine = qemu.savedMachine {
+            return savedMachine
+        }
+        var machine = UTMQemuSavedMachine(type: system.resolvedTarget)
+        if isClassicMacNewWorld && displays.contains(where: { $0.hardware.rawValue == QEMUDisplayDevice_ppc.VGA.rawValue }) {
+            machine.hasMacPointer = true
+        }
+        return machine
     }
 
     /// A Power Mac with the Radeon that has drivers in Mac OS 9

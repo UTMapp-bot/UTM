@@ -141,9 +141,13 @@ struct UTMQemuSavedMachine: Codable, Hashable {
     /// The interrupt controller is the one of the hypervisor, `nil` for the default of the machine
     var hasKernelIrqchip: Bool?
 
+    /// The VGA card of a Power Mac has the pointer of Mac OS 9, `nil` if it does not
+    var hasMacPointer: Bool?
+
     private enum CodingKeys: String, CodingKey {
         case type = "Type"
         case hasKernelIrqchip = "KernelIrqchip"
+        case hasMacPointer = "MacPointer"
     }
 }
 
@@ -164,6 +168,9 @@ extension UTMQemuConfigurationSystem {
 
     /// The machine of a state for which none was recorded, `nil` if it is the same in every version
     func unrecordedMachine(isHypervisorUsed: Bool) -> UTMQemuSavedMachine? {
+        if [.ppc, .ppc64].contains(architecture) && target.rawValue == QEMUTarget_ppc.mac99.rawValue {
+            return UTMQemuSavedMachine(type: target.rawValue) // its VGA card had no pointer
+        }
         guard let resolved = Self.versionedTarget(resolvedTarget) else {
             return nil
         }

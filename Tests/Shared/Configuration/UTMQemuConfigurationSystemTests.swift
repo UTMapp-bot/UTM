@@ -183,7 +183,8 @@ final class UTMQemuConfigurationSystemTests: XCTestCase {
         XCTAssertEqual(system(.aarch64, QEMUTarget_aarch64.virt).unrecordedMachine(isHypervisorUsed: false), .init(type: "virt-10.0"))
         XCTAssertEqual(system(.x86_64, QEMUTarget_x86_64.q35).unrecordedMachine(isHypervisorUsed: true), .init(type: "pc-q35-10.0"))
         XCTAssertEqual(system(.x86_64, QEMUTarget_x86_64.pc_q35_9_0).unrecordedMachine(isHypervisorUsed: false), .init(type: "pc-q35-9.0"), "a version the user chose")
-        XCTAssertNil(system(.ppc, QEMUTarget_ppc.mac99).unrecordedMachine(isHypervisorUsed: false))
+        XCTAssertEqual(system(.ppc, QEMUTarget_ppc.mac99).unrecordedMachine(isHypervisorUsed: false), .init(type: "mac99"), "without the pointer of Mac OS 9")
+        XCTAssertNil(system(.ppc, QEMUTarget_ppc.g3beige).unrecordedMachine(isHypervisorUsed: false))
         XCTAssertNil(system(.riscv64, QEMUTarget_riscv64.virt).unrecordedMachine(isHypervisorUsed: false))
     }
 }

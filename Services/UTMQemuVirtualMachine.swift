@@ -677,7 +677,7 @@ extension UTMQemuVirtualMachine {
 
     /// The machine that QEMU was started with
     @MainActor private var runningMachine: UTMQemuSavedMachine {
-        config.qemu.savedMachine ?? UTMQemuSavedMachine(type: config.system.resolvedTarget)
+        config.currentMachine
     }
 
     /// The machine to load a state into, `nil` for the configured one

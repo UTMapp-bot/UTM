@@ -258,12 +258,26 @@ import XCTest
         XCTAssertEqual(arguments(config).devices(ofType: "voodoo2"), ["voodoo2"])
     }
 
-    /// Of the cards that a Power Mac can have, only `VGA` has an `edid` switch.
-    func testPowerMacPassesEdidOnlyToTheVgaCard() {
+    /// Of the cards that a Power Mac can have, only `VGA` has these switches.
+    func testPowerMacPassesItsOptionsOnlyToTheVgaCard() {
         let config = configuration(architecture: .ppc, target: QEMUTarget_ppc.mac99)
-        XCTAssertEqual(arguments(config).devices(ofType: "VGA"), ["VGA,edid=on"])
+        XCTAssertEqual(arguments(config).devices(ofType: "VGA"), ["VGA,edid=on,mac-accel=on"])
         config.displays = [display(QEMUDisplayDevice_ppc.cirrus_vga)]
         XCTAssertEqual(arguments(config).devices(ofType: "cirrus-vga"), ["cirrus-vga"])
+    }
+
+    /// QEMU does not load a state into a card that has the pointer when it was saved without.
+    func testPowerMacResumesAnOldStateWithoutThePointer() {
+        let config = configuration(architecture: .ppc, target: QEMUTarget_ppc.mac99)
+        XCTAssertEqual(config.currentMachine, .init(type: "mac99", hasMacPointer: true))
+        config.qemu.savedMachine = config.system.unrecordedMachine(isHypervisorUsed: false)
+        XCTAssertEqual(arguments(config).devices(ofType: "VGA"), ["VGA,edid=on"])
+        XCTAssertEqual(config.currentMachine, .init(type: "mac99"), "a new state is like the old one")
+        config.qemu.savedMachine = .init(type: "mac99", hasMacPointer: true)
+        XCTAssertEqual(arguments(config).devices(ofType: "VGA"), ["VGA,edid=on,mac-accel=on"])
+        config.qemu.savedMachine = nil
+        config.displays = [display(QEMUDisplayDevice_ppc.ati_radeon_9700)]
+        XCTAssertEqual(config.currentMachine, .init(type: "mac99"))
     }
 
     func testPowerMacWithRadeon9700() throws {
