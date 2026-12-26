@@ -44,6 +44,7 @@ class VMDisplayQemuMetalWindowController: VMDisplayQemuWindowController {
     private var localEventMonitor: Any? = nil
     private var globalEventMonitor: Any? = nil
     private var ctrlKeyDown: Bool = false
+    private var mouseMotion = VMMouseMotionConverter()
     private var screenChangedToken: Any?
 
     private var displayConfig: UTMQemuConfigurationDisplay? {
@@ -508,6 +509,23 @@ extension VMDisplayQemuMetalWindowController {
 }
 
 // MARK: - Input events
+
+/// Converts the motion of a captured mouse from points to the whole guest pixels that SPICE takes.
+struct VMMouseMotionConverter {
+    /// The part of a pixel that is still to be sent
+    private var remainder = CGPoint.zero
+
+    /// Motion is not slowed down when a guest pixel is larger than a point. A game at a low resolution in full
+    /// screen would otherwise turn slower the larger the screen is.
+    mutating func guestMotion(for motion: CGPoint, pixelsPerPoint: CGFloat) -> CGPoint {
+        let scale = max(1, pixelsPerPoint)
+        let exact = CGPoint(x: motion.x * scale + remainder.x, y: motion.y * scale + remainder.y)
+        let whole = CGPoint(x: exact.x.rounded(.towardZero), y: exact.y.rounded(.towardZero))
+        remainder = CGPoint(x: exact.x - whole.x, y: exact.y - whole.y)
+        return whole
+    }
+}
+
 extension VMDisplayQemuMetalWindowController: VMMetalViewInputDelegate {
     var shouldUseCmdOptForCapture: Bool {
         isAlternativeCaptureKey || NSWorkspace.shared.isVoiceOverEnabled
@@ -585,7 +603,10 @@ extension VMDisplayQemuMetalWindowController: VMMetalViewInputDelegate {
             qemuVM.requestInputTablet(false)
             return
         }
-        let translated = CGPoint(x: relativePoint.x, y: -relativePoint.y)
+        let currentScreenScale = window?.screen?.backingScaleFactor ?? 1.0
+        let viewportScale = renderer?.viewportScale ?? 1.0
+        let translated = mouseMotion.guestMotion(for: CGPoint(x: relativePoint.x, y: -relativePoint.y),
+                                                 pixelsPerPoint: currentScreenScale / viewportScale)
         vmInput.sendMouseMotion(buttonMask, relativePoint: translated, forMonitorID: vmDisplay?.monitorID ?? 0)
     }
     

@@ -97,4 +97,23 @@ final class VMMetalViewMouseTests: XCTestCase {
         _ = view.resignFirstResponder()
         assertEvents([("move", []), ("down", .left), ("up", [])])
     }
+
+    // MARK: Captured mouse
+
+    func testMotionIsScaledToGuestPixels() {
+        var converter = VMMouseMotionConverter()
+        XCTAssertEqual(converter.guestMotion(for: CGPoint(x: 3, y: -2), pixelsPerPoint: 2), CGPoint(x: 6, y: -4))
+    }
+
+    func testSlowMotionAddsUp() {
+        var converter = VMMouseMotionConverter()
+        let motion = (0..<10).map { _ in converter.guestMotion(for: CGPoint(x: 0.25, y: -0.25), pixelsPerPoint: 1) }
+        XCTAssertEqual(motion.map(\.x).reduce(0, +), 2)
+        XCTAssertEqual(motion.map(\.y).reduce(0, +), -2)
+    }
+
+    func testMotionIsNotSlowedDownOnAnEnlargedDisplay() {
+        var converter = VMMouseMotionConverter()
+        XCTAssertEqual(converter.guestMotion(for: CGPoint(x: 5, y: 5), pixelsPerPoint: 0.25), CGPoint(x: 5, y: 5))
+    }
 }
