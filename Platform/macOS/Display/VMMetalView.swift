@@ -24,6 +24,11 @@ class VMMetalView: MTKView {
     private(set) var isMouseCaptured = false
     private(set) var isFirstResponder = false
     private(set) var isMouseInWindow = false
+    /// Buttons whose press was sent to the guest and whose release was not.
+    ///
+    /// `NSEvent.pressedMouseButtons` is the state of the hardware now, which can be ahead of the event being
+    /// handled: a move queued just before a click would already report the button as pressed.
+    private var heldButtons: CSInputButton = []
     @Setting("HandleInitialClick") private var isHandleInitialClick: Bool = false
     @Setting("IsCtrlCmdSwapped") private var isCtrlCmdSwapped = false
     @Setting("IsCmdOptSwapped") private var isCmdOptSwapped = false
@@ -96,6 +101,9 @@ class VMMetalView: MTKView {
             sendModifiers(lastModifiers, press: false)
             lastModifiers = []
         }
+        for button in [CSInputButton.left, .right, .middle, .side, .extra] where heldButtons.contains(button) {
+            releaseButton(button)
+        }
         return super.resignFirstResponder()
     }
     
@@ -129,42 +137,42 @@ class VMMetalView: MTKView {
     override func mouseDown(with event: NSEvent) {
         logger.trace("mouse down: \(event.buttonNumber)")
         sendAbsolutePosition(for: event)
-        inputDelegate?.mouseDown(button: .left, mask: NSEvent.pressedMouseButtons.inputButtons())
+        pressButton(.left)
     }
     
     override func rightMouseDown(with event: NSEvent) {
         logger.trace("right mouse down: \(event.buttonNumber)")
         sendAbsolutePosition(for: event)
-        inputDelegate?.mouseDown(button: .right, mask: NSEvent.pressedMouseButtons.inputButtons())
+        pressButton(.right)
     }
     
     override func otherMouseDown(with event: NSEvent) {
         logger.trace("other mouse down: \(event.buttonNumber)")
         sendAbsolutePosition(for: event)
         switch event.buttonNumber {
-        case 2: inputDelegate?.mouseDown(button: .middle, mask: NSEvent.pressedMouseButtons.inputButtons())
-        case 3: inputDelegate?.mouseDown(button: .side, mask: NSEvent.pressedMouseButtons.inputButtons())
-        case 4: inputDelegate?.mouseDown(button: .extra, mask: NSEvent.pressedMouseButtons.inputButtons())
+        case 2: pressButton(.middle)
+        case 3: pressButton(.side)
+        case 4: pressButton(.extra)
         default: break
         }
     }
     
     override func mouseUp(with event: NSEvent) {
         logger.trace("mouse up: \(event.buttonNumber)")
-        inputDelegate?.mouseUp(button: .left, mask: NSEvent.pressedMouseButtons.inputButtons())
+        releaseButton(.left)
     }
     
     override func rightMouseUp(with event: NSEvent) {
         logger.trace("right mouse up: \(event.buttonNumber)")
-        inputDelegate?.mouseUp(button: .right, mask: NSEvent.pressedMouseButtons.inputButtons())
+        releaseButton(.right)
     }
     
     override func otherMouseUp(with event: NSEvent) {
         logger.trace("other mouse up: \(event.buttonNumber)")
         switch event.buttonNumber {
-        case 2: inputDelegate?.mouseUp(button: .middle, mask: NSEvent.pressedMouseButtons.inputButtons())
-        case 3: inputDelegate?.mouseUp(button: .side, mask: NSEvent.pressedMouseButtons.inputButtons())
-        case 4: inputDelegate?.mouseUp(button: .extra, mask: NSEvent.pressedMouseButtons.inputButtons())
+        case 2: releaseButton(.middle)
+        case 3: releaseButton(.side)
+        case 4: releaseButton(.extra)
         default: break
         }
     }
@@ -299,14 +307,18 @@ class VMMetalView: MTKView {
     
     override func mouseMoved(with event: NSEvent) {
         logger.trace("mouse moved: \(event.deltaX), \(event.deltaY)")
+        if event.type == .mouseMoved {
+            // it would be a drag while a button is held, so any that is left here lost its release
+            heldButtons.formIntersection(NSEvent.pressedMouseButtons.inputButtons())
+        }
         if isMouseCaptured {
             inputDelegate?.mouseMove(relativePoint: CGPoint(x: event.deltaX, y: -event.deltaY),
-                                     buttonMask: NSEvent.pressedMouseButtons.inputButtons())
+                                     buttonMask: heldButtons)
         } else {
             let location = event.locationInWindow
             let converted = convert(location, from: nil)
             inputDelegate?.mouseMove(absolutePoint: converted,
-                                     buttonMask: NSEvent.pressedMouseButtons.inputButtons())
+                                     buttonMask: heldButtons)
         }
     }
     
@@ -314,7 +326,7 @@ class VMMetalView: MTKView {
         guard event.deltaY != 0 else { return }
         logger.trace("scroll: \(event.deltaY)")
         inputDelegate?.mouseScroll(dy: event.deltaY,
-                                   buttonMask: NSEvent.pressedMouseButtons.inputButtons())
+                                   buttonMask: heldButtons)
     }
 
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool {
@@ -331,22 +343,23 @@ class VMMetalView: MTKView {
     ///
     /// A button press is not always preceded by a move to its location (a click posted by another process, a
     /// tap on a touch display), so the guest would otherwise click wherever its cursor was left.
-    /// The button that a mouse down event is about to press is not reported as held yet. The guest would
-    /// otherwise see it pressed before the move, and released again by the next move without it.
     /// - Parameter event: Mouse event to take the location from
     private func sendAbsolutePosition(for event: NSEvent) {
         guard !isMouseCaptured else {
             return
         }
-        var buttons = NSEvent.pressedMouseButtons.inputButtons()
-        switch event.type {
-        case .leftMouseDown, .rightMouseDown, .otherMouseDown:
-            buttons.subtract((1 << event.buttonNumber).inputButtons())
-        default:
-            break
-        }
         let converted = convert(event.locationInWindow, from: nil)
-        inputDelegate?.mouseMove(absolutePoint: converted, buttonMask: buttons)
+        inputDelegate?.mouseMove(absolutePoint: converted, buttonMask: heldButtons)
+    }
+
+    private func pressButton(_ button: CSInputButton) {
+        heldButtons.formUnion(button)
+        inputDelegate?.mouseDown(button: button, mask: heldButtons)
+    }
+
+    private func releaseButton(_ button: CSInputButton) {
+        heldButtons.subtract(button)
+        inputDelegate?.mouseUp(button: button, mask: heldButtons)
     }
 }
 
