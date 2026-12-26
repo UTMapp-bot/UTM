@@ -251,6 +251,13 @@ import XCTest
         XCTAssertEqual(arguments(config).devices(ofType: "qxl"), ["qxl,vgamem_mb=64"])
     }
 
+    func testVoodooIsAddedNextToTheVgaCard() {
+        let config = configuration(architecture: .i386, target: QEMUTarget_i386.pc)
+        config.displays = [display(QEMUDisplayDevice_i386.cirrus_vga, vgaRamMib: 4), display(QEMUDisplayDevice_i386.voodoo2)]
+        XCTAssertEqual(arguments(config).devices(ofType: "cirrus-vga"), ["cirrus-vga,vgamem_mb=4"])
+        XCTAssertEqual(arguments(config).devices(ofType: "voodoo2"), ["voodoo2"])
+    }
+
     /// Of the cards that a Power Mac can have, only `VGA` has an `edid` switch.
     func testPowerMacPassesEdidOnlyToTheVgaCard() {
         let config = configuration(architecture: .ppc, target: QEMUTarget_ppc.mac99)

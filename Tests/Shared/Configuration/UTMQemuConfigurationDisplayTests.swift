@@ -42,4 +42,12 @@ final class UTMQemuConfigurationDisplayTests: XCTestCase {
             XCTAssertFalse(display(hardware).hasVgaRamSetting, "\(hardware)")
         }
     }
+
+    func testVoodooCardsNeedAVgaCard() {
+        for hardware in [QEMUDisplayDevice_x86_64.voodoo, .voodoo2] {
+            XCTAssertTrue(display(hardware).needsVgaCard, "\(hardware)")
+            XCTAssertFalse(display(hardware).hasVgaRamSetting, "\(hardware)")
+        }
+        XCTAssertFalse(display(.VGA).needsVgaCard)
+    }
 }

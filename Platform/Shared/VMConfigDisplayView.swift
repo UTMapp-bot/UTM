@@ -31,6 +31,10 @@ struct VMConfigDisplayView: View {
                         Text("Guest drivers are required for 3D acceleration.")
                             .font(.footnote)
                     }
+                    if config.needsVgaCard {
+                        Text("This card only draws 3D graphics. Add it after a VGA compatible display card.")
+                            .font(.footnote)
+                    }
                     
                     if config.hasVgaRamSetting {
                         NumberTextField("VGA Device RAM (MB)", number: $config.vgaRamMib.bound, prompt: "16")

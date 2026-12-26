@@ -148,6 +148,11 @@ extension UTMQemuConfigurationDisplay {
         hardware.rawValue.contains("-gl-") || hardware.rawValue.hasSuffix("-gl")
     }
     
+    /// The card only draws 3D and shows its picture in place of the one of a VGA card.
+    var needsVgaCard: Bool {
+        hardware.rawValue == QEMUDisplayDevice_i386.voodoo.rawValue || hardware.rawValue == QEMUDisplayDevice_i386.voodoo2.rawValue
+    }
+    
     /// VGA-compatible cards take a video memory size, except for the VirtIO ones.
     var hasVgaRamSetting: Bool {
         !hardware.rawValue.hasPrefix("virtio-") &&

@@ -6535,6 +6535,9 @@ enum QEMUTarget_xtensaeb: String, CaseIterable, QEMUTarget {
 }
 
 enum QEMUDisplayDevice_alpha: String, CaseIterable, QEMUDisplayDevice {
+    case voodoo
+    case voodoo2
+    case ati_radeon_9700 = "ati-radeon-9700"
     case cirrus_vga = "cirrus-vga"
     case VGA
     case ati_vga = "ati-vga"
@@ -6547,6 +6550,9 @@ enum QEMUDisplayDevice_alpha: String, CaseIterable, QEMUDisplayDevice {
 
     var prettyValue: String {
         switch self {
+        case .voodoo: return "3dfx Voodoo Graphics (voodoo)"
+        case .voodoo2: return "3dfx Voodoo2 (voodoo2)"
+        case .ati_radeon_9700: return "ATI Radeon 9700 PRO (ati-radeon-9700)"
         case .cirrus_vga: return "Cirrus CLGD 54xx VGA (cirrus-vga)"
         case .VGA: return "VGA"
         case .ati_vga: return "ati-vga"
@@ -6561,6 +6567,9 @@ enum QEMUDisplayDevice_alpha: String, CaseIterable, QEMUDisplayDevice {
 }
 
 enum QEMUDisplayDevice_arm: String, CaseIterable, QEMUDisplayDevice {
+    case voodoo
+    case voodoo2
+    case ati_radeon_9700 = "ati-radeon-9700"
     case cirrus_vga = "cirrus-vga"
     case dm163
     case led
@@ -6579,6 +6588,9 @@ enum QEMUDisplayDevice_arm: String, CaseIterable, QEMUDisplayDevice {
 
     var prettyValue: String {
         switch self {
+        case .voodoo: return "3dfx Voodoo Graphics (voodoo)"
+        case .voodoo2: return "3dfx Voodoo2 (voodoo2)"
+        case .ati_radeon_9700: return "ATI Radeon 9700 PRO (ati-radeon-9700)"
         case .cirrus_vga: return "Cirrus CLGD 54xx VGA (cirrus-vga)"
         case .dm163: return "DM163 8x3-channel constant current LED driver (dm163)"
         case .led: return "LED (led)"
@@ -6599,6 +6611,9 @@ enum QEMUDisplayDevice_arm: String, CaseIterable, QEMUDisplayDevice {
 }
 
 enum QEMUDisplayDevice_aarch64: String, CaseIterable, QEMUDisplayDevice {
+    case voodoo
+    case voodoo2
+    case ati_radeon_9700 = "ati-radeon-9700"
     case cirrus_vga = "cirrus-vga"
     case dm163
     case led
@@ -6618,6 +6633,9 @@ enum QEMUDisplayDevice_aarch64: String, CaseIterable, QEMUDisplayDevice {
 
     var prettyValue: String {
         switch self {
+        case .voodoo: return "3dfx Voodoo Graphics (voodoo)"
+        case .voodoo2: return "3dfx Voodoo2 (voodoo2)"
+        case .ati_radeon_9700: return "ATI Radeon 9700 PRO (ati-radeon-9700)"
         case .cirrus_vga: return "Cirrus CLGD 54xx VGA (cirrus-vga)"
         case .dm163: return "DM163 8x3-channel constant current LED driver (dm163)"
         case .led: return "LED (led)"
@@ -6641,6 +6659,9 @@ enum QEMUDisplayDevice_aarch64: String, CaseIterable, QEMUDisplayDevice {
 typealias QEMUDisplayDevice_avr = AnyQEMUConstant
 
 enum QEMUDisplayDevice_hppa: String, CaseIterable, QEMUDisplayDevice {
+    case voodoo
+    case voodoo2
+    case ati_radeon_9700 = "ati-radeon-9700"
     case cirrus_vga = "cirrus-vga"
     case VGA
     case ati_vga = "ati-vga"
@@ -6655,6 +6676,9 @@ enum QEMUDisplayDevice_hppa: String, CaseIterable, QEMUDisplayDevice {
 
     var prettyValue: String {
         switch self {
+        case .voodoo: return "3dfx Voodoo Graphics (voodoo)"
+        case .voodoo2: return "3dfx Voodoo2 (voodoo2)"
+        case .ati_radeon_9700: return "ATI Radeon 9700 PRO (ati-radeon-9700)"
         case .cirrus_vga: return "Cirrus CLGD 54xx VGA (cirrus-vga)"
         case .VGA: return "VGA"
         case .ati_vga: return "ati-vga"
@@ -6671,6 +6695,9 @@ enum QEMUDisplayDevice_hppa: String, CaseIterable, QEMUDisplayDevice {
 }
 
 enum QEMUDisplayDevice_i386: String, CaseIterable, QEMUDisplayDevice {
+    case voodoo
+    case voodoo2
+    case ati_radeon_9700 = "ati-radeon-9700"
     case cirrus_vga = "cirrus-vga"
     case qxl_vga = "qxl-vga"
     case qxl
@@ -6693,6 +6720,9 @@ enum QEMUDisplayDevice_i386: String, CaseIterable, QEMUDisplayDevice {
 
     var prettyValue: String {
         switch self {
+        case .voodoo: return "3dfx Voodoo Graphics (voodoo)"
+        case .voodoo2: return "3dfx Voodoo2 (voodoo2)"
+        case .ati_radeon_9700: return "ATI Radeon 9700 PRO (ati-radeon-9700)"
         case .cirrus_vga: return "Cirrus CLGD 54xx VGA (cirrus-vga)"
         case .qxl_vga: return "Spice QXL GPU (primary, vga compatible) (qxl-vga)"
         case .qxl: return "Spice QXL GPU (secondary) (qxl)"
@@ -6717,6 +6747,9 @@ enum QEMUDisplayDevice_i386: String, CaseIterable, QEMUDisplayDevice {
 }
 
 enum QEMUDisplayDevice_loongarch64: String, CaseIterable, QEMUDisplayDevice {
+    case voodoo
+    case voodoo2
+    case ati_radeon_9700 = "ati-radeon-9700"
     case cirrus_vga = "cirrus-vga"
     case VGA
     case ati_vga = "ati-vga"
@@ -6732,6 +6765,9 @@ enum QEMUDisplayDevice_loongarch64: String, CaseIterable, QEMUDisplayDevice {
 
     var prettyValue: String {
         switch self {
+        case .voodoo: return "3dfx Voodoo Graphics (voodoo)"
+        case .voodoo2: return "3dfx Voodoo2 (voodoo2)"
+        case .ati_radeon_9700: return "ATI Radeon 9700 PRO (ati-radeon-9700)"
         case .cirrus_vga: return "Cirrus CLGD 54xx VGA (cirrus-vga)"
         case .VGA: return "VGA"
         case .ati_vga: return "ati-vga"
@@ -6765,6 +6801,9 @@ enum QEMUDisplayDevice_m68k: String, CaseIterable, QEMUDisplayDevice {
 typealias QEMUDisplayDevice_microblaze = AnyQEMUConstant
 
 enum QEMUDisplayDevice_mips: String, CaseIterable, QEMUDisplayDevice {
+    case voodoo
+    case voodoo2
+    case ati_radeon_9700 = "ati-radeon-9700"
     case cirrus_vga = "cirrus-vga"
     case VGA
     case ati_vga = "ati-vga"
@@ -6778,6 +6817,9 @@ enum QEMUDisplayDevice_mips: String, CaseIterable, QEMUDisplayDevice {
 
     var prettyValue: String {
         switch self {
+        case .voodoo: return "3dfx Voodoo Graphics (voodoo)"
+        case .voodoo2: return "3dfx Voodoo2 (voodoo2)"
+        case .ati_radeon_9700: return "ATI Radeon 9700 PRO (ati-radeon-9700)"
         case .cirrus_vga: return "Cirrus CLGD 54xx VGA (cirrus-vga)"
         case .VGA: return "VGA"
         case .ati_vga: return "ati-vga"
@@ -6793,6 +6835,9 @@ enum QEMUDisplayDevice_mips: String, CaseIterable, QEMUDisplayDevice {
 }
 
 enum QEMUDisplayDevice_mipsel: String, CaseIterable, QEMUDisplayDevice {
+    case voodoo
+    case voodoo2
+    case ati_radeon_9700 = "ati-radeon-9700"
     case cirrus_vga = "cirrus-vga"
     case VGA
     case ati_vga = "ati-vga"
@@ -6806,6 +6851,9 @@ enum QEMUDisplayDevice_mipsel: String, CaseIterable, QEMUDisplayDevice {
 
     var prettyValue: String {
         switch self {
+        case .voodoo: return "3dfx Voodoo Graphics (voodoo)"
+        case .voodoo2: return "3dfx Voodoo2 (voodoo2)"
+        case .ati_radeon_9700: return "ATI Radeon 9700 PRO (ati-radeon-9700)"
         case .cirrus_vga: return "Cirrus CLGD 54xx VGA (cirrus-vga)"
         case .VGA: return "VGA"
         case .ati_vga: return "ati-vga"
@@ -6821,6 +6869,9 @@ enum QEMUDisplayDevice_mipsel: String, CaseIterable, QEMUDisplayDevice {
 }
 
 enum QEMUDisplayDevice_mips64: String, CaseIterable, QEMUDisplayDevice {
+    case voodoo
+    case voodoo2
+    case ati_radeon_9700 = "ati-radeon-9700"
     case cirrus_vga = "cirrus-vga"
     case VGA
     case ati_vga = "ati-vga"
@@ -6834,6 +6885,9 @@ enum QEMUDisplayDevice_mips64: String, CaseIterable, QEMUDisplayDevice {
 
     var prettyValue: String {
         switch self {
+        case .voodoo: return "3dfx Voodoo Graphics (voodoo)"
+        case .voodoo2: return "3dfx Voodoo2 (voodoo2)"
+        case .ati_radeon_9700: return "ATI Radeon 9700 PRO (ati-radeon-9700)"
         case .cirrus_vga: return "Cirrus CLGD 54xx VGA (cirrus-vga)"
         case .VGA: return "VGA"
         case .ati_vga: return "ati-vga"
@@ -6849,6 +6903,9 @@ enum QEMUDisplayDevice_mips64: String, CaseIterable, QEMUDisplayDevice {
 }
 
 enum QEMUDisplayDevice_mips64el: String, CaseIterable, QEMUDisplayDevice {
+    case voodoo
+    case voodoo2
+    case ati_radeon_9700 = "ati-radeon-9700"
     case cirrus_vga = "cirrus-vga"
     case qxl_vga = "qxl-vga"
     case qxl
@@ -6866,6 +6923,9 @@ enum QEMUDisplayDevice_mips64el: String, CaseIterable, QEMUDisplayDevice {
 
     var prettyValue: String {
         switch self {
+        case .voodoo: return "3dfx Voodoo Graphics (voodoo)"
+        case .voodoo2: return "3dfx Voodoo2 (voodoo2)"
+        case .ati_radeon_9700: return "ATI Radeon 9700 PRO (ati-radeon-9700)"
         case .cirrus_vga: return "Cirrus CLGD 54xx VGA (cirrus-vga)"
         case .qxl_vga: return "Spice QXL GPU (primary, vga compatible) (qxl-vga)"
         case .qxl: return "Spice QXL GPU (secondary) (qxl)"
@@ -6885,6 +6945,9 @@ enum QEMUDisplayDevice_mips64el: String, CaseIterable, QEMUDisplayDevice {
 }
 
 enum QEMUDisplayDevice_or1k: String, CaseIterable, QEMUDisplayDevice {
+    case voodoo
+    case voodoo2
+    case ati_radeon_9700 = "ati-radeon-9700"
     case cirrus_vga = "cirrus-vga"
     case VGA
     case ati_vga = "ati-vga"
@@ -6899,6 +6962,9 @@ enum QEMUDisplayDevice_or1k: String, CaseIterable, QEMUDisplayDevice {
 
     var prettyValue: String {
         switch self {
+        case .voodoo: return "3dfx Voodoo Graphics (voodoo)"
+        case .voodoo2: return "3dfx Voodoo2 (voodoo2)"
+        case .ati_radeon_9700: return "ATI Radeon 9700 PRO (ati-radeon-9700)"
         case .cirrus_vga: return "Cirrus CLGD 54xx VGA (cirrus-vga)"
         case .VGA: return "VGA"
         case .ati_vga: return "ati-vga"
@@ -6915,6 +6981,9 @@ enum QEMUDisplayDevice_or1k: String, CaseIterable, QEMUDisplayDevice {
 }
 
 enum QEMUDisplayDevice_ppc: String, CaseIterable, QEMUDisplayDevice {
+    case voodoo
+    case voodoo2
+    case ati_radeon_9700 = "ati-radeon-9700"
     case cirrus_vga = "cirrus-vga"
     case sm501
     case VGA
@@ -6928,6 +6997,9 @@ enum QEMUDisplayDevice_ppc: String, CaseIterable, QEMUDisplayDevice {
 
     var prettyValue: String {
         switch self {
+        case .voodoo: return "3dfx Voodoo Graphics (voodoo)"
+        case .voodoo2: return "3dfx Voodoo2 (voodoo2)"
+        case .ati_radeon_9700: return "ATI Radeon 9700 PRO (ati-radeon-9700)"
         case .cirrus_vga: return "Cirrus CLGD 54xx VGA (cirrus-vga)"
         case .sm501: return "SM501 Display Controller (sm501)"
         case .VGA: return "VGA"
@@ -6943,6 +7015,9 @@ enum QEMUDisplayDevice_ppc: String, CaseIterable, QEMUDisplayDevice {
 }
 
 enum QEMUDisplayDevice_ppc64: String, CaseIterable, QEMUDisplayDevice {
+    case voodoo
+    case voodoo2
+    case ati_radeon_9700 = "ati-radeon-9700"
     case cirrus_vga = "cirrus-vga"
     case sm501
     case VGA
@@ -6958,6 +7033,9 @@ enum QEMUDisplayDevice_ppc64: String, CaseIterable, QEMUDisplayDevice {
 
     var prettyValue: String {
         switch self {
+        case .voodoo: return "3dfx Voodoo Graphics (voodoo)"
+        case .voodoo2: return "3dfx Voodoo2 (voodoo2)"
+        case .ati_radeon_9700: return "ATI Radeon 9700 PRO (ati-radeon-9700)"
         case .cirrus_vga: return "Cirrus CLGD 54xx VGA (cirrus-vga)"
         case .sm501: return "SM501 Display Controller (sm501)"
         case .VGA: return "VGA"
@@ -6975,6 +7053,9 @@ enum QEMUDisplayDevice_ppc64: String, CaseIterable, QEMUDisplayDevice {
 }
 
 enum QEMUDisplayDevice_riscv32: String, CaseIterable, QEMUDisplayDevice {
+    case voodoo
+    case voodoo2
+    case ati_radeon_9700 = "ati-radeon-9700"
     case cirrus_vga = "cirrus-vga"
     case VGA
     case ati_vga = "ati-vga"
@@ -6992,6 +7073,9 @@ enum QEMUDisplayDevice_riscv32: String, CaseIterable, QEMUDisplayDevice {
 
     var prettyValue: String {
         switch self {
+        case .voodoo: return "3dfx Voodoo Graphics (voodoo)"
+        case .voodoo2: return "3dfx Voodoo2 (voodoo2)"
+        case .ati_radeon_9700: return "ATI Radeon 9700 PRO (ati-radeon-9700)"
         case .cirrus_vga: return "Cirrus CLGD 54xx VGA (cirrus-vga)"
         case .VGA: return "VGA"
         case .ati_vga: return "ati-vga"
@@ -7011,6 +7095,9 @@ enum QEMUDisplayDevice_riscv32: String, CaseIterable, QEMUDisplayDevice {
 }
 
 enum QEMUDisplayDevice_riscv64: String, CaseIterable, QEMUDisplayDevice {
+    case voodoo
+    case voodoo2
+    case ati_radeon_9700 = "ati-radeon-9700"
     case cirrus_vga = "cirrus-vga"
     case VGA
     case ati_vga = "ati-vga"
@@ -7028,6 +7115,9 @@ enum QEMUDisplayDevice_riscv64: String, CaseIterable, QEMUDisplayDevice {
 
     var prettyValue: String {
         switch self {
+        case .voodoo: return "3dfx Voodoo Graphics (voodoo)"
+        case .voodoo2: return "3dfx Voodoo2 (voodoo2)"
+        case .ati_radeon_9700: return "ATI Radeon 9700 PRO (ati-radeon-9700)"
         case .cirrus_vga: return "Cirrus CLGD 54xx VGA (cirrus-vga)"
         case .VGA: return "VGA"
         case .ati_vga: return "ati-vga"
@@ -7069,6 +7159,9 @@ enum QEMUDisplayDevice_s390x: String, CaseIterable, QEMUDisplayDevice {
 }
 
 enum QEMUDisplayDevice_sh4: String, CaseIterable, QEMUDisplayDevice {
+    case voodoo
+    case voodoo2
+    case ati_radeon_9700 = "ati-radeon-9700"
     case cirrus_vga = "cirrus-vga"
     case sm501
     case VGA
@@ -7082,6 +7175,9 @@ enum QEMUDisplayDevice_sh4: String, CaseIterable, QEMUDisplayDevice {
 
     var prettyValue: String {
         switch self {
+        case .voodoo: return "3dfx Voodoo Graphics (voodoo)"
+        case .voodoo2: return "3dfx Voodoo2 (voodoo2)"
+        case .ati_radeon_9700: return "ATI Radeon 9700 PRO (ati-radeon-9700)"
         case .cirrus_vga: return "Cirrus CLGD 54xx VGA (cirrus-vga)"
         case .sm501: return "SM501 Display Controller (sm501)"
         case .VGA: return "VGA"
@@ -7097,6 +7193,9 @@ enum QEMUDisplayDevice_sh4: String, CaseIterable, QEMUDisplayDevice {
 }
 
 enum QEMUDisplayDevice_sh4eb: String, CaseIterable, QEMUDisplayDevice {
+    case voodoo
+    case voodoo2
+    case ati_radeon_9700 = "ati-radeon-9700"
     case cirrus_vga = "cirrus-vga"
     case sm501
     case VGA
@@ -7110,6 +7209,9 @@ enum QEMUDisplayDevice_sh4eb: String, CaseIterable, QEMUDisplayDevice {
 
     var prettyValue: String {
         switch self {
+        case .voodoo: return "3dfx Voodoo Graphics (voodoo)"
+        case .voodoo2: return "3dfx Voodoo2 (voodoo2)"
+        case .ati_radeon_9700: return "ATI Radeon 9700 PRO (ati-radeon-9700)"
         case .cirrus_vga: return "Cirrus CLGD 54xx VGA (cirrus-vga)"
         case .sm501: return "SM501 Display Controller (sm501)"
         case .VGA: return "VGA"
@@ -7137,6 +7239,9 @@ enum QEMUDisplayDevice_sparc: String, CaseIterable, QEMUDisplayDevice {
 }
 
 enum QEMUDisplayDevice_sparc64: String, CaseIterable, QEMUDisplayDevice {
+    case voodoo
+    case voodoo2
+    case ati_radeon_9700 = "ati-radeon-9700"
     case cirrus_vga = "cirrus-vga"
     case VGA
     case ati_vga = "ati-vga"
@@ -7149,6 +7254,9 @@ enum QEMUDisplayDevice_sparc64: String, CaseIterable, QEMUDisplayDevice {
 
     var prettyValue: String {
         switch self {
+        case .voodoo: return "3dfx Voodoo Graphics (voodoo)"
+        case .voodoo2: return "3dfx Voodoo2 (voodoo2)"
+        case .ati_radeon_9700: return "ATI Radeon 9700 PRO (ati-radeon-9700)"
         case .cirrus_vga: return "Cirrus CLGD 54xx VGA (cirrus-vga)"
         case .VGA: return "VGA"
         case .ati_vga: return "ati-vga"
@@ -7165,6 +7273,9 @@ enum QEMUDisplayDevice_sparc64: String, CaseIterable, QEMUDisplayDevice {
 typealias QEMUDisplayDevice_tricore = AnyQEMUConstant
 
 enum QEMUDisplayDevice_x86_64: String, CaseIterable, QEMUDisplayDevice {
+    case voodoo
+    case voodoo2
+    case ati_radeon_9700 = "ati-radeon-9700"
     case cirrus_vga = "cirrus-vga"
     case qxl_vga = "qxl-vga"
     case qxl
@@ -7187,6 +7298,9 @@ enum QEMUDisplayDevice_x86_64: String, CaseIterable, QEMUDisplayDevice {
 
     var prettyValue: String {
         switch self {
+        case .voodoo: return "3dfx Voodoo Graphics (voodoo)"
+        case .voodoo2: return "3dfx Voodoo2 (voodoo2)"
+        case .ati_radeon_9700: return "ATI Radeon 9700 PRO (ati-radeon-9700)"
         case .cirrus_vga: return "Cirrus CLGD 54xx VGA (cirrus-vga)"
         case .qxl_vga: return "Spice QXL GPU (primary, vga compatible) (qxl-vga)"
         case .qxl: return "Spice QXL GPU (secondary) (qxl)"
@@ -7211,6 +7325,9 @@ enum QEMUDisplayDevice_x86_64: String, CaseIterable, QEMUDisplayDevice {
 }
 
 enum QEMUDisplayDevice_xtensa: String, CaseIterable, QEMUDisplayDevice {
+    case voodoo
+    case voodoo2
+    case ati_radeon_9700 = "ati-radeon-9700"
     case cirrus_vga = "cirrus-vga"
     case VGA
     case ati_vga = "ati-vga"
@@ -7223,6 +7340,9 @@ enum QEMUDisplayDevice_xtensa: String, CaseIterable, QEMUDisplayDevice {
 
     var prettyValue: String {
         switch self {
+        case .voodoo: return "3dfx Voodoo Graphics (voodoo)"
+        case .voodoo2: return "3dfx Voodoo2 (voodoo2)"
+        case .ati_radeon_9700: return "ATI Radeon 9700 PRO (ati-radeon-9700)"
         case .cirrus_vga: return "Cirrus CLGD 54xx VGA (cirrus-vga)"
         case .VGA: return "VGA"
         case .ati_vga: return "ati-vga"
@@ -7237,6 +7357,9 @@ enum QEMUDisplayDevice_xtensa: String, CaseIterable, QEMUDisplayDevice {
 }
 
 enum QEMUDisplayDevice_xtensaeb: String, CaseIterable, QEMUDisplayDevice {
+    case voodoo
+    case voodoo2
+    case ati_radeon_9700 = "ati-radeon-9700"
     case cirrus_vga = "cirrus-vga"
     case VGA
     case ati_vga = "ati-vga"
@@ -7249,6 +7372,9 @@ enum QEMUDisplayDevice_xtensaeb: String, CaseIterable, QEMUDisplayDevice {
 
     var prettyValue: String {
         switch self {
+        case .voodoo: return "3dfx Voodoo Graphics (voodoo)"
+        case .voodoo2: return "3dfx Voodoo2 (voodoo2)"
+        case .ati_radeon_9700: return "ATI Radeon 9700 PRO (ati-radeon-9700)"
         case .cirrus_vga: return "Cirrus CLGD 54xx VGA (cirrus-vga)"
         case .VGA: return "VGA"
         case .ati_vga: return "ati-vga"
