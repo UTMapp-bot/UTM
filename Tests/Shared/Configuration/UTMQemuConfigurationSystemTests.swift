@@ -66,6 +66,23 @@ final class UTMQemuConfigurationSystemTests: XCTestCase {
         XCTAssertEqual(system.estimatedMemoryUsageMib(hasJitEntitlements: false), 1024 + 512 + 128)
     }
 
+    /// Mac OS X translates more code than a quarter of the memory of a Power Mac holds.
+    func testPowerMacHasALargeJitCacheByDefault() {
+        var system = system(memory: 512)
+        system.architecture = .ppc
+        system.target = QEMUTarget_ppc.mac99
+        #if os(macOS)
+        XCTAssertEqual(system.effectiveJitCacheSizeMib, 1024)
+        #else
+        XCTAssertEqual(system.effectiveJitCacheSizeMib, 128, "the memory of an app is limited")
+        #endif
+        system.jitCacheSize = 64
+        XCTAssertEqual(system.effectiveJitCacheSizeMib, 64)
+        system.jitCacheSize = 0
+        system.target = QEMUTarget_ppc.g3beige
+        XCTAssertEqual(system.effectiveJitCacheSizeMib, 128)
+    }
+
     func testAnExplicitJitCacheSizeIsUsedAsIs() {
         let system = system(memory: 1024, jit: 100)
         XCTAssertEqual(system.effectiveJitCacheSizeMib, 100)

@@ -254,9 +254,22 @@ extension UTMQemuConfigurationSystem {
         return isValid
     }
     
-    /// The JIT cache size QEMU is given: the entry, or a quarter of the memory by default.
+    /// Mac OS X has several hundred MiB of translated code when its desktop appears. QEMU
+    /// empties a full cache and translates everything again.
+    private static let powerMacJitCacheSizeMib = 1024
+
+    /// The JIT cache size QEMU is given: the entry, or by default a quarter of the memory and
+    /// more for a Power Mac, which has little memory. iOS limits the memory of an app too much for that.
     var effectiveJitCacheSizeMib: Int {
-        jitCacheSize > 0 ? jitCacheSize : memorySize / 4
+        guard jitCacheSize <= 0 else {
+            return jitCacheSize
+        }
+        #if os(macOS)
+        if [.ppc, .ppc64].contains(architecture) && target.rawValue == QEMUTarget_ppc.mac99.rawValue {
+            return max(memorySize / 4, Self.powerMacJitCacheSizeMib)
+        }
+        #endif
+        return memorySize / 4
     }
     
     /// Host memory the VM is expected to use, in MiB: the guest memory, the JIT cache
