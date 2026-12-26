@@ -25,6 +25,9 @@ struct UTMQemuConfigurationQEMU: Codable {
     /// EFI variables if EFI boot is enabled. This property is not saved to file.
     var efiVarsURL: URL?
     
+    /// Startup disk and other settings of a Power Mac G5. This property is not saved to file.
+    var macNvramURL: URL?
+    
     /// TPM data file if TPM is enabled. This property is not saved to file.
     var tpmDataURL: URL?
     
@@ -127,6 +130,7 @@ struct UTMQemuConfigurationQEMU: Codable {
         if let dataURL = decoder.userInfo[.dataURL] as? URL {
             debugLogURL = dataURL.appendingPathComponent(QEMUPackageFileName.debugLog.rawValue)
             efiVarsURL = dataURL.appendingPathComponent(QEMUPackageFileName.efiVariables.rawValue)
+            macNvramURL = dataURL.appendingPathComponent(QEMUPackageFileName.macNvram.rawValue)
             tpmDataURL = dataURL.appendingPathComponent(QEMUPackageFileName.tpmData.rawValue)
         }
     }
@@ -263,6 +267,14 @@ extension UTMQemuConfigurationQEMU {
             efiVarsURL = varsURL
             existing.append(varsURL)
         }
+        if system.target.isPowerMacG5Machine {
+            let nvramURL = dataURL.appendingPathComponent(QEMUPackageFileName.macNvram.rawValue)
+            if !FileManager.default.fileExists(atPath: nvramURL.path) {
+                try await Self.createMacNvram(at: nvramURL)
+            }
+            macNvramURL = nvramURL
+            existing.append(nvramURL)
+        }
         let possibleTpmDataURL = dataURL.appendingPathComponent(QEMUPackageFileName.tpmData.rawValue)
         if hasTPMDevice {
             tpmDataURL = possibleTpmDataURL
@@ -277,4 +289,29 @@ extension UTMQemuConfigurationQEMU {
         }
         return existing
     }
+
+    /// Creates an empty NVRAM, which the machine formats on its first start. It is a QCOW2 image
+    /// because a snapshot of the VM includes every image that can be written.
+    private static func createMacNvram(at url: URL) async throws {
+        #if WITH_REMOTE
+        fatalError("Not implemented")
+        #else
+        try await Task.detached {
+            let temporaryURL = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+            defer {
+                try? FileManager.default.removeItem(at: temporaryURL)
+            }
+            guard QEMUGenerateDefaultQcow2File(temporaryURL as CFURL, 1) else {
+                throw UTMConfigurationError.cannotCreateDiskImage
+            }
+            // sizes are in MiB there, and the machine only takes 16 KiB: change it in the header
+            var image = try Data(contentsOf: temporaryURL)
+            let size = UInt64(macNvramSize).bigEndian
+            image.replaceSubrange(24..<32, with: withUnsafeBytes(of: size) { Data($0) })
+            try image.write(to: url, options: .atomic)
+        }.value
+        #endif
+    }
+
+    private static let macNvramSize = 16 * 1024
 }

@@ -177,6 +177,7 @@ import Virtualization // for getting network interfaces
         }
         otherInputsArguments
         drivesArguments
+        macNvramArguments // after the disks, as a saved state goes into the first image
         sharingArguments
         miscArguments
     }
@@ -1192,6 +1193,25 @@ import Virtualization // for getting network interfaces
             "file.locking=off"
         }
         f()
+    }
+
+    /// The Power Mac G5 takes the first MTD drive for its NVRAM, which can be one of the user's.
+    var isMacNvramUsed: Bool {
+        isPowerMacG5 && !drives.contains { $0.interface == .mtd }
+    }
+
+    @QEMUArgumentBuilder private var macNvramArguments: [QEMUArgument] {
+        if isMacNvramUsed {
+            f("-drive")
+            "if=mtd"
+            "format=qcow2"
+            "file.filename="
+            qemu.macNvramURL ?? URL(fileURLWithPath: "/\(QEMUPackageFileName.macNvram.rawValue)")
+            if !isUseFileLock {
+                "file.locking=off"
+            }
+            f()
+        }
     }
 
     @QEMUArgumentBuilder private var usbArguments: [QEMUArgument] {

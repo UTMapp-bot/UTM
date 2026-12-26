@@ -652,6 +652,25 @@ import XCTest
         }
     }
 
+    func testPowerMacG5Nvram() throws {
+        let config = powerMacG5()
+        config.drives = [drive(config, interface: .ide)]
+        config.qemu.macNvramURL = URL(fileURLWithPath: "/tmp/mac_nvram.qcow2")
+        for isUseFileLock in [true, false] {
+            setDefaults(["UseFileLock": isUseFileLock])
+            let drives = arguments(config).values(of: "-drive").map(QEMUArgumentList.options)
+            let nvram = try XCTUnwrap(drives.last, "after the disk, which is to hold a saved state")
+            XCTAssertEqual(Array(nvram.prefix(3)), ["if=mtd", "format=qcow2", "file.filename=/tmp/mac_nvram.qcow2"])
+            XCTAssertEqual(nvram.contains("file.locking=off"), !isUseFileLock)
+        }
+        config.drives.append(drive(config, interface: .mtd))
+        XCTAssertEqual(arguments(config).values(of: "-drive").filter { $0.contains("mac_nvram") }, [], "the user has another one")
+        config.qemu.isDisposable = true
+        XCTAssertTrue(arguments(config).strings.contains("-snapshot"), "nothing is written in a disposable run")
+        let other = configuration(architecture: .ppc64, target: QEMUTarget_ppc64.mac99)
+        XCTAssertFalse(arguments(other).values(of: "-drive").contains { $0.contains("if=mtd") })
+    }
+
     // MARK: PowerPC CPU count
 
     /// The PowerPC boards that QEMU limits to one CPU, under both PowerPC architectures.

@@ -131,4 +131,55 @@ extension UTMQemuConfigurationQEMUTests {
         _ = try await qemu.saveData(to: dataURL, for: system)
         XCTAssertTrue(FileManager.default.fileExists(atPath: dataURL.appendingPathComponent(QEMUPackageFileName.efiVariables.rawValue).path))
     }
+
+    // MARK: NVRAM of the Power Mac G5
+
+    private func makeDataDirectory() throws -> URL {
+        let dataURL = FileManager.default.temporaryDirectory.appendingPathComponent("QEMUTests-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: dataURL, withIntermediateDirectories: true)
+        addTeardownBlock {
+            try? FileManager.default.removeItem(at: dataURL)
+        }
+        return dataURL
+    }
+
+    @MainActor func testPowerMacG5GetsAnEmptyNvram() async throws {
+        var system = UTMQemuConfigurationSystem()
+        system.architecture = .ppc64
+        system.target = QEMUTarget_ppc64.powermac7_3
+        var qemu = UTMQemuConfigurationQEMU(forArchitecture: system.architecture, target: system.target)
+        let dataURL = try makeDataDirectory()
+        let nvramURL = dataURL.appendingPathComponent(QEMUPackageFileName.macNvram.rawValue)
+        let saved = try await qemu.saveData(to: dataURL, for: system)
+        XCTAssertTrue(saved.contains(nvramURL), "a file that is not listed is deleted from the VM")
+        XCTAssertEqual(qemu.macNvramURL, nvramURL)
+        let image = try Data(contentsOf: nvramURL)
+        XCTAssertEqual(Array(image[0..<4]), [0x51, 0x46, 0x49, 0xfb], "a QCOW2 image, or no state could be saved")
+        XCTAssertEqual(image[24..<32].reduce(0) { $0 << 8 | UInt64($1) }, 16 * 1024, "the only size that the machine takes")
+    }
+
+    /// Saving the settings again must not reset the startup disk.
+    @MainActor func testPowerMacG5KeepsItsNvram() async throws {
+        var system = UTMQemuConfigurationSystem()
+        system.architecture = .ppc64
+        system.target = QEMUTarget_ppc64.powermac7_3
+        var qemu = UTMQemuConfigurationQEMU(forArchitecture: system.architecture, target: system.target)
+        let dataURL = try makeDataDirectory()
+        let nvramURL = dataURL.appendingPathComponent(QEMUPackageFileName.macNvram.rawValue)
+        try Data("written by the guest".utf8).write(to: nvramURL)
+        let saved = try await qemu.saveData(to: dataURL, for: system)
+        XCTAssertTrue(saved.contains(nvramURL))
+        XCTAssertEqual(try Data(contentsOf: nvramURL), Data("written by the guest".utf8))
+    }
+
+    @MainActor func testOtherMachinesGetNoMacNvram() async throws {
+        var system = UTMQemuConfigurationSystem()
+        system.architecture = .ppc64
+        system.target = QEMUTarget_ppc64.mac99
+        var qemu = UTMQemuConfigurationQEMU(forArchitecture: system.architecture, target: system.target)
+        let dataURL = try makeDataDirectory()
+        let saved = try await qemu.saveData(to: dataURL, for: system)
+        XCTAssertTrue(saved.isEmpty, "\(saved)")
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: dataURL.path), [])
+    }
 }

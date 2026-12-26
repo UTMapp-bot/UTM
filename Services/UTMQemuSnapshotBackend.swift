@@ -33,6 +33,9 @@ extension UTMQemuVirtualMachine {
         if config.qemu.hasUefiBoot, !config.hasCustomBios, let efiVarsURL = config.qemu.efiVarsURL, FileManager.default.fileExists(atPath: efiVarsURL.path) {
             imageURLs.insert(efiVarsURL, at: 0)
         }
+        if config.isMacNvramUsed, let macNvramURL = config.qemu.macNvramURL, FileManager.default.fileExists(atPath: macNvramURL.path) {
+            imageURLs.append(macNvramURL)
+        }
         return imageURLs
     }
 }

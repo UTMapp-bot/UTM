@@ -406,6 +406,7 @@ enum QEMUPackageFileName: String {
     case images = "Images"
     case debugLog = "debug.log"
     case efiVariables = "efi_vars.fd"
+    case macNvram = "mac_nvram.qcow2"
     case tpmData = "tpmdata"
     case vmState = "vmstate"
 }

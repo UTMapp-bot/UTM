@@ -335,6 +335,43 @@ final class VMLifecycleTests: XCTestCase {
         XCTAssertTrue(stopped, "the VM is \(vm.state) after a forced stop")
     }
 
+    /// The firmware of a Power Mac G5 formats the NVRAM in the file that UTM made, but not in a
+    /// disposable run, and the file does not keep QEMU from saving the state of the VM.
+    func testPowerMacG5WritesItsNvram() async throws {
+        let vm = try await makeShellVM { config in
+            config.system.architecture = .ppc64
+            config.system.target = QEMUTarget_ppc64.powermac7_3
+            config.reset(forArchitecture: .ppc64, target: QEMUTarget_ppc64.powermac7_3)
+            config.qemu.hasDebugLog = true
+            config.networks = []
+            config.sound = []
+        }
+        let nvramURL = try XCTUnwrap(vm.config.qemu.macNvramURL)
+        let empty = try Data(contentsOf: nvramURL)
+
+        try await vm.start(options: .bootDisposibleMode)
+        var drawn = try await waitForDrawnDisplay(vm, timeout: Self.drawTimeout)
+        XCTAssertTrue(drawn, "the firmware drew nothing")
+        try await vm.stop(usingMethod: .force)
+        var stopped = await waitForState(vm, .stopped, timeout: Self.stopTimeout)
+        XCTAssertTrue(stopped, "the VM is \(vm.state) after a forced stop")
+        XCTAssertEqual(try Data(contentsOf: nvramURL), empty, "a disposable run changed the NVRAM")
+
+        try await vm.start()
+        drawn = try await waitForDrawnDisplay(vm, timeout: Self.drawTimeout)
+        XCTAssertTrue(drawn, "the firmware drew nothing")
+        XCTAssertNotEqual(try Data(contentsOf: nvramURL), empty, "the NVRAM was not formatted")
+        try await vm.saveSnapshot()
+        try await vm.stop(usingMethod: .force)
+        stopped = await waitForState(vm, .stopped, timeout: Self.stopTimeout)
+        XCTAssertTrue(stopped, "the VM is \(vm.state) after a forced stop")
+        try await vm.start()
+        XCTAssertFalse(vm.registryEntry.isSuspended, "the saved state was not consumed by the start")
+        try await vm.stop(usingMethod: .force)
+        stopped = await waitForState(vm, .stopped, timeout: Self.stopTimeout)
+        XCTAssertTrue(stopped, "the VM is \(vm.state) after a forced stop")
+    }
+
     /// Runs the Shortcuts "Pause Virtual Machine" action on the VM.
     @available(macOS 13, *)
     private func runPauseAction(on vm: UTMQemuVirtualMachine, saveState: Bool) async throws {

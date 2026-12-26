@@ -310,6 +310,16 @@ extension UTMQemuVirtualMachine {
         }
     }
     
+    /// The NVRAM is missing when the VM comes from somewhere else or somebody deleted it.
+    @MainActor private func qemuEnsureMacNvramAvailable() async throws {
+        guard config.isMacNvramUsed, let macNvramURL = config.qemu.macNvramURL else {
+            return
+        }
+        if !FileManager.default.fileExists(atPath: macNvramURL.path) {
+            _ = try await config.qemu.saveData(to: macNvramURL.deletingLastPathComponent(), for: config.system)
+        }
+    }
+
     private func determineSnapshotSupport() async -> Error? {
         // predetermined reasons
         if isRunningAsDisposible {
@@ -477,6 +487,7 @@ extension UTMQemuVirtualMachine {
         
         // create EFI variables for legacy config as well as handle UEFI resets
         try await qemuEnsureEfiVarsAvailable()
+        try await qemuEnsureMacNvramAvailable()
         try Task.checkCancellation()
         
         // start QEMU
