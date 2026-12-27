@@ -151,6 +151,13 @@ extension UTMQemuConfigurationQEMUTests {
         XCTAssertFalse(try decoded(qemu, without: ["FastEmulation"]).hasFastEmulation)
     }
 
+    func testNestedVirtualizationIsOffInOlderConfigurations() throws {
+        var qemu = UTMQemuConfigurationQEMU()
+        qemu.hasNestedVirtualization = true
+        XCTAssertTrue(try decoded(qemu, without: []).hasNestedVirtualization)
+        XCTAssertFalse(try decoded(qemu, without: ["NestedVirtualization"]).hasNestedVirtualization)
+    }
+
     // MARK: NVRAM of the Power Mac G5
 
     private func makeDataDirectory() throws -> URL {

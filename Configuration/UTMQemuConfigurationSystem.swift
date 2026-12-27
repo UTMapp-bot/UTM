@@ -147,11 +147,15 @@ struct UTMQemuSavedMachine: Codable, Hashable {
     /// The guest was given the CPU features of the fast emulation, `nil` if it was not
     var hasFastEmulation: Bool?
 
+    /// The guest had nested virtualization, `nil` if it did not
+    var hasNestedVirtualization: Bool?
+
     private enum CodingKeys: String, CodingKey {
         case type = "Type"
         case hasKernelIrqchip = "KernelIrqchip"
         case hasMacPointer = "MacPointer"
         case hasFastEmulation = "FastEmulation"
+        case hasNestedVirtualization = "NestedVirtualization"
     }
 }
 

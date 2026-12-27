@@ -55,6 +55,9 @@ struct UTMQemuConfigurationQEMU: Codable {
     /// If true, 64-bit code of an x86_64 guest runs in a virtual machine of the host, where that is supported.
     var hasFastEmulation: Bool = false
     
+    /// If true, a guest that uses the hypervisor can run virtual machines of its own, where that is supported.
+    var hasNestedVirtualization: Bool = false
+    
     /// If true, attempt to sync RTC with the local time.
     var hasRTCLocalTime: Bool = false
     
@@ -105,6 +108,7 @@ struct UTMQemuConfigurationQEMU: Codable {
         case hasHypervisor = "Hypervisor"
         case hasTSO = "TSO"
         case hasFastEmulation = "FastEmulation"
+        case hasNestedVirtualization = "NestedVirtualization"
         case hasRTCLocalTime = "RTCLocalTime"
         case hasPS2Controller = "PS2Controller"
         case hasInterruptRemapping = "InterruptRemapping"
@@ -126,6 +130,7 @@ struct UTMQemuConfigurationQEMU: Codable {
         hasHypervisor = try values.decode(Bool.self, forKey: .hasHypervisor)
         hasTSO = try values.decodeIfPresent(Bool.self, forKey: .hasTSO) ?? false
         hasFastEmulation = try values.decodeIfPresent(Bool.self, forKey: .hasFastEmulation) ?? false
+        hasNestedVirtualization = try values.decodeIfPresent(Bool.self, forKey: .hasNestedVirtualization) ?? false
         hasRTCLocalTime = try values.decode(Bool.self, forKey: .hasRTCLocalTime)
         hasPS2Controller = try values.decode(Bool.self, forKey: .hasPS2Controller)
         hasInterruptRemapping = try values.decodeIfPresent(Bool.self, forKey: .hasInterruptRemapping) ?? true
@@ -150,6 +155,7 @@ struct UTMQemuConfigurationQEMU: Codable {
         try container.encode(hasHypervisor, forKey: .hasHypervisor)
         try container.encode(hasTSO, forKey: .hasTSO)
         try container.encode(hasFastEmulation, forKey: .hasFastEmulation)
+        try container.encode(hasNestedVirtualization, forKey: .hasNestedVirtualization)
         try container.encode(hasRTCLocalTime, forKey: .hasRTCLocalTime)
         try container.encode(hasPS2Controller, forKey: .hasPS2Controller)
         try container.encode(hasInterruptRemapping, forKey: .hasInterruptRemapping)

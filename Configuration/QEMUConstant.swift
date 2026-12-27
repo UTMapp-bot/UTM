@@ -469,6 +469,10 @@ extension QEMUArchitecture {
         #endif
     }
     
+    var hasNestedVirtualizationSupport: Bool {
+        self == .aarch64 && hasHypervisorSupport && UTMCapabilities.current.contains(.hasNestedVirtualization)
+    }
+
     /// Only the 64-bit code of x86 gains from it, so it is not offered for i386.
     var hasFastEmulationSupport: Bool {
         self == .x86_64 && UTMCapabilities.current.contains(.hasFastEmulation)
@@ -510,6 +514,11 @@ extension QEMUTarget {
         }
     }
     
+    /// The `virt` machine and its versions, which virtual machines of ARM processors use.
+    var isVirtMachine: Bool {
+        rawValue == "virt" || rawValue.hasPrefix("virt-")
+    }
+
     /// The i440FX ("pc") and Q35 machines, which share most of their defaults.
     var isPcOrQ35Machine: Bool {
         rawValue.hasPrefix("pc") || rawValue.hasPrefix("q35")

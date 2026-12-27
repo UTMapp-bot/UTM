@@ -61,7 +61,13 @@ struct VMConfigQEMUView: View {
                     if config.qemu.hasHypervisor {
                         Toggle("Use TSO", isOn: $config.qemu.hasTSO)
                             .help("Only available when Hypervisor is used on supported hardware. TSO speeds up Intel emulation in the guest at the cost of decreased performance in general.")
-                            .disabled(!config.system.architecture.hasTSOSupport)
+                            .disabled(!config.system.architecture.hasTSOSupport || (config.isNestedVirtualizationSupported && config.qemu.hasNestedVirtualization))
+                        #if os(macOS)
+                        if config.isNestedVirtualizationSupported {
+                            Toggle("Nested Virtualization", isOn: $config.qemu.hasNestedVirtualization)
+                                .help("Lets the guest run virtual machines of its own, such as those of Linux with KVM. Windows features that need Hyper-V are not supported. GPU acceleration is limited to OpenGL, and TSO and Secure Boot are not used at the same time. A snapshot of a running virtual machine keeps the setting that it was taken with.")
+                        }
+                        #endif
                     }
                     #if os(macOS)
                     if config.system.architecture.hasFastEmulationSupport {

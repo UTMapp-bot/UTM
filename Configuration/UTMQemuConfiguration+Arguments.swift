@@ -386,15 +386,21 @@ import Virtualization // for getting network interfaces
         return UTMQEMUDirectXDriver(rawValue: rawValue) ?? .qemuDirectXDriverDefault
     }
 
+    /// Vulkan and DirectX change the memory map of the guest while it runs. With nested virtualization
+    /// QEMU has to stop all processors of the guest each time. OpenGL does not need it.
+    private var isHostMemorySharedWithGuest: Bool {
+        !isNestedVirtualizationUsed
+    }
+
     private var isVulkanSupported: Bool {
-        isGLSupported &&
+        isGLSupported && isHostMemorySharedWithGuest &&
         (rendererBackend == .qemuRendererBackendAngleMetal || rendererBackend == .qemuRendererBackendDefault) &&
         vulkanDriver != .qemuVulkanDriverDisabled
     }
 
     private var isNeptuneSupported: Bool {
         if #available(macOS 13, iOS 16, *) {
-            return isGLSupported &&
+            return isGLSupported && isHostMemorySharedWithGuest &&
             (rendererBackend == .qemuRendererBackendAngleMetal || rendererBackend == .qemuRendererBackendDefault) &&
             directXDriver != .qemuDirectXDriverDisabled
         } else {
@@ -429,6 +435,9 @@ import Virtualization // for getting network interfaces
         }
         if isFastEmulationUsed {
             machine.hasFastEmulation = true
+        }
+        if isNestedVirtualizationUsed {
+            machine.hasNestedVirtualization = true
         }
         return machine
     }
@@ -687,8 +696,31 @@ import Virtualization // for getting network interfaces
         return qemu.hasFastEmulation && system.architecture.hasFastEmulationSupport && !isHypervisorUsed
     }
 
+    /// The host has it for this machine
+    var isNestedVirtualizationSupported: Bool {
+        system.architecture.hasNestedVirtualizationSupport && system.target.isVirtMachine
+    }
+
+    /// A saved state has the processor state of the hypervisor in the guest, or it has not.
+    private var isNestedVirtualizationUsed: Bool {
+        guard system.architecture == .aarch64 && system.target.isVirtMachine && isHypervisorUsed else {
+            return false
+        }
+        if let savedMachine = qemu.savedMachine {
+            return savedMachine.hasNestedVirtualization == true
+        }
+        // the machine properties of the user win, and need the same precautions
+        let properties = (qemu.machinePropertyOverride ?? "").split(separator: ",")
+        if properties.contains("virtualization=on") {
+            return true
+        } else if properties.contains("virtualization=off") {
+            return false
+        }
+        return qemu.hasNestedVirtualization && isNestedVirtualizationSupported
+    }
+
     private var isTSOUsed: Bool {
-        system.architecture.hasTSOSupport && qemu.hasTSO
+        system.architecture.hasTSOSupport && qemu.hasTSO && !isNestedVirtualizationUsed
     }
     
     private var isUsbUsed: Bool {
@@ -710,7 +742,9 @@ import Virtualization // for getting network interfaces
         if isHypervisorUsed {
             f("-accel")
             "hvf"
-            if let hasKernelIrqchip = qemu.savedMachine?.hasKernelIrqchip {
+            if isNestedVirtualizationUsed {
+                "kernel-irqchip=on" // the default of the machine can be another one
+            } else if let hasKernelIrqchip = qemu.savedMachine?.hasKernelIrqchip {
                 "kernel-irqchip=\(hasKernelIrqchip ? "on" : "off")"
             }
             if isTSOUsed {
@@ -769,7 +803,7 @@ import Virtualization // for getting network interfaces
                 properties = properties.appendingDefaultPropertyName("highmem", value: "off")
             }
             // required to boot Windows ARM on TCG
-            if system.architecture == .aarch64 && !isHypervisorUsed {
+            if system.architecture == .aarch64 && (!isHypervisorUsed || isNestedVirtualizationUsed) {
                 properties = properties.appendingDefaultPropertyName("virtualization", value: "on")
             }
             // required for > 8 CPUs, improves performance regardless
@@ -804,8 +838,9 @@ import Virtualization // for getting network interfaces
             f("ICH9-LPC.disable_s3=1") // applies for pc-q35-* types
         }
         if qemu.hasUefiBoot, let prefix = UTMQemuConfigurationQEMU.uefiImagePrefix(forArchitecture: system.architecture) {
-            let secure = isSecureBootUsed ? "-secure" : ""
-            let bios = resourceURL.appendingPathComponent("\(prefix)\(secure)-code.fd")
+            // the usual firmware hangs with nested virtualization, as it waits for a timer that never expires
+            let variant = isNestedVirtualizationUsed ? "-el2" : isSecureBootUsed ? "-secure" : ""
+            let bios = resourceURL.appendingPathComponent("\(prefix)\(variant)-code.fd")
             let vars = qemu.efiVarsURL ?? URL(fileURLWithPath: "/\(QEMUPackageFileName.efiVariables.rawValue)")
             if !hasCustomBios && FileManager.default.fileExists(atPath: bios.path) {
                 f("-drive")

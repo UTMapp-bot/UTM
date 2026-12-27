@@ -603,6 +603,99 @@ import XCTest
         XCTAssertFalse(try accelerator(config).contains("hybrid=on"))
     }
 
+    // MARK: Nested virtualization
+
+    private func machine(_ config: UTMQemuConfiguration) throws -> [String] {
+        QEMUArgumentList.options(try XCTUnwrap(arguments(config).values(of: "-machine").first))
+    }
+
+    private func nestedConfiguration() -> UTMQemuConfiguration {
+        UTMCapabilities.current = [.isAarch64, .hasHypervisorSupport, .hasJitEntitlements, .hasNestedVirtualization]
+        let config = configuration(architecture: .aarch64, target: QEMUTarget_aarch64.virt)
+        config.qemu.hasHypervisor = true
+        config.qemu.hasNestedVirtualization = true
+        return config
+    }
+
+    func testNestedVirtualization() throws {
+        let config = nestedConfiguration()
+        config.qemu.hasTSO = true
+        XCTAssertTrue(try machine(config).contains("virtualization=on"))
+        XCTAssertTrue(try machine(config).contains("gic-version=3"))
+        XCTAssertEqual(try accelerator(config).prefix(2), ["hvf", "kernel-irqchip=on"])
+        XCTAssertFalse(try accelerator(config).contains("tso=on"))
+        config.qemu.hasNestedVirtualization = false
+        XCTAssertFalse(try machine(config).contains { $0.hasPrefix("virtualization=") }, "off by default")
+        XCTAssertFalse(try accelerator(config).contains { $0.hasPrefix("kernel-irqchip=") })
+    }
+
+    func testNestedVirtualizationIsOnlyUsedWhereItIsSupported() throws {
+        let config = nestedConfiguration()
+        UTMCapabilities.current.remove(.hasNestedVirtualization)
+        XCTAssertFalse(try machine(config).contains("virtualization=on"), "the setting can come from another Mac")
+        UTMCapabilities.current.insert(.hasNestedVirtualization)
+        config.qemu.hasHypervisor = false
+        XCTAssertNil(config.currentMachine.hasNestedVirtualization, "emulation has it anyway")
+    }
+
+    func testMachinePropertiesOfTheUserDecideAboutNestedVirtualization() throws {
+        let config = nestedConfiguration()
+        config.qemu.machinePropertyOverride = "virtualization=off"
+        XCTAssertNil(config.currentMachine.hasNestedVirtualization)
+        XCTAssertFalse(try machine(config).contains("virtualization=on"))
+        config.qemu.hasNestedVirtualization = false
+        config.qemu.machinePropertyOverride = "virtualization=on"
+        config.displays = [display(QEMUDisplayDevice_aarch64.virtio_ramfb_gl)]
+        XCTAssertEqual(config.currentMachine.hasNestedVirtualization, true)
+        XCTAssertEqual(try machine(config).filter { $0.hasPrefix("virtualization=") }, ["virtualization=on"])
+        XCTAssertFalse(arguments(config).strings.contains { $0.contains("hostmem=") })
+    }
+
+    /// The usual firmware hangs there.
+    func testNestedVirtualizationHasItsOwnFirmware() throws {
+        stageFirmware("edk2-aarch64-code.fd")
+        stageFirmware("edk2-aarch64-el2-code.fd")
+        let config = nestedConfiguration()
+        XCTAssertTrue(try XCTUnwrap(pflashDrives(config).first).contains("/edk2-aarch64-el2-code.fd"))
+        config.qemu.hasNestedVirtualization = false
+        XCTAssertTrue(try XCTUnwrap(pflashDrives(config).first).contains("/edk2-aarch64-code.fd"))
+        config.qemu.machinePropertyOverride = "virtualization=on"
+        XCTAssertTrue(try XCTUnwrap(pflashDrives(config).first).contains("/edk2-aarch64-el2-code.fd"))
+        config.qemu.hasHypervisor = false
+        XCTAssertTrue(try XCTUnwrap(pflashDrives(config).first).contains("/edk2-aarch64-code.fd"), "emulation has the timer")
+    }
+
+    /// Mapping memory while the guest runs costs too much.
+    func testNestedVirtualizationSharesNoHostMemory() throws {
+        setDefaults(["QEMURendererBackend": 0, "QEMUVulkanDriver": 0, "QEMUDirectXDriver": 0])
+        let config = nestedConfiguration()
+        config.displays = [display(QEMUDisplayDevice_aarch64.virtio_ramfb_gl)]
+        var card = QEMUArgumentList.options(try XCTUnwrap(arguments(config).devices(ofType: "virtio-ramfb-gl").first))
+        for option in ["hostmem=8G", "blob=true", "venus=true", "neptune=true"] {
+            XCTAssertFalse(card.contains(option), option)
+        }
+        config.qemu.hasNestedVirtualization = false
+        card = QEMUArgumentList.options(try XCTUnwrap(arguments(config).devices(ofType: "virtio-ramfb-gl").first))
+        XCTAssertTrue(card.contains("hostmem=8G"))
+    }
+
+    func testSavedStateKeepsItsNestedVirtualization() throws {
+        let config = nestedConfiguration()
+        let withIt = config.currentMachine
+        XCTAssertEqual(withIt.hasNestedVirtualization, true)
+        config.qemu.hasNestedVirtualization = false
+        let withoutIt = config.currentMachine
+        XCTAssertNotEqual(withIt, withoutIt)
+        config.qemu.savedMachine = withIt
+        XCTAssertTrue(try machine(config).contains("virtualization=on"))
+        XCTAssertTrue(try accelerator(config).contains("kernel-irqchip=on"))
+        config.qemu.hasNestedVirtualization = true
+        for machine in [withoutIt, config.system.unrecordedMachine(isHypervisorUsed: true)] {
+            config.qemu.savedMachine = machine
+            XCTAssertFalse(try self.machine(config).contains("virtualization=on"), "\(machine)")
+        }
+    }
+
     // MARK: UEFI
 
     private func stageFirmware(_ name: String) {

@@ -612,6 +612,9 @@
           <property name="fast emulation" code="FaEm" type="boolean"
             description="Run 64-bit code of an x86_64 guest faster (if supported by this host)?"/>
             
+          <property name="nested virtualization" code="NeVi" type="boolean"
+            description="Let a guest that uses the hypervisor run virtual machines of its own (if supported by this host)? Total store ordering is not used then."/>
+            
           <property name="rtc local time" code="RtLt" type="boolean"
             description="Use local time instead of UTC for the real time clock (required for Windows)?"/>
             
