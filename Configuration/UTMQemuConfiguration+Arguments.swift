@@ -427,6 +427,9 @@ import Virtualization // for getting network interfaces
         if isClassicMacNewWorld && displays.contains(where: { $0.hardware.rawValue == QEMUDisplayDevice_ppc.VGA.rawValue }) {
             machine.hasMacPointer = true
         }
+        if isFastEmulationUsed {
+            machine.hasFastEmulation = true
+        }
         return machine
     }
 
@@ -629,6 +632,10 @@ import Virtualization // for getting network interfaces
             } else {
                 return (hostPhysicalCpu, hostLogicalCpu)
             }
+        } else if isFastEmulationUsed {
+            // the memory order of x86 costs nothing with it; Windows was tested with up to four
+            let count = min(hostPcorePhysicalCpu > 0 ? hostPcorePhysicalCpu : hostPhysicalCpu, 4)
+            return (count, count)
         } else {
             return singleCpu
         }
@@ -671,6 +678,15 @@ import Virtualization // for getting network interfaces
         system.architecture == .x86_64 && isHypervisorUsed && qemu.hasMemoryLock
     }
 
+    /// The CPU of the guest has fewer features with it, and QEMU refuses a state that uses one of the
+    /// others. So a state is resumed with what it was saved with, whatever the setting is now.
+    private var isFastEmulationUsed: Bool {
+        if let savedMachine = qemu.savedMachine {
+            return savedMachine.hasFastEmulation == true
+        }
+        return qemu.hasFastEmulation && system.architecture.hasFastEmulationSupport && !isHypervisorUsed
+    }
+
     private var isTSOUsed: Bool {
         system.architecture.hasTSOSupport && qemu.hasTSO
     }
@@ -707,6 +723,11 @@ import Virtualization // for getting network interfaces
         } else {
             f("-accel")
             "tcg"
+            if isFastEmulationUsed {
+                // QEMU goes on without it if it cannot be used. It needs a thread for each CPU, which
+                // is the default, and asking for that would keep a VM with -icount from starting.
+                "hybrid=on"
+            }
             if system.isForceMulticore {
                 "thread=multi"
             }

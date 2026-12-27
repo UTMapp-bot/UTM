@@ -52,6 +52,9 @@ struct UTMQemuConfigurationQEMU: Codable {
     /// If true, enable total store ordering.
     var hasTSO: Bool = false
     
+    /// If true, 64-bit code of an x86_64 guest runs in a virtual machine of the host, where that is supported.
+    var hasFastEmulation: Bool = false
+    
     /// If true, attempt to sync RTC with the local time.
     var hasRTCLocalTime: Bool = false
     
@@ -101,6 +104,7 @@ struct UTMQemuConfigurationQEMU: Codable {
         case hasTPMDevice = "TPMDevice"
         case hasHypervisor = "Hypervisor"
         case hasTSO = "TSO"
+        case hasFastEmulation = "FastEmulation"
         case hasRTCLocalTime = "RTCLocalTime"
         case hasPS2Controller = "PS2Controller"
         case hasInterruptRemapping = "InterruptRemapping"
@@ -121,6 +125,7 @@ struct UTMQemuConfigurationQEMU: Codable {
         hasTPMDevice = try values.decode(Bool.self, forKey: .hasTPMDevice)
         hasHypervisor = try values.decode(Bool.self, forKey: .hasHypervisor)
         hasTSO = try values.decodeIfPresent(Bool.self, forKey: .hasTSO) ?? false
+        hasFastEmulation = try values.decodeIfPresent(Bool.self, forKey: .hasFastEmulation) ?? false
         hasRTCLocalTime = try values.decode(Bool.self, forKey: .hasRTCLocalTime)
         hasPS2Controller = try values.decode(Bool.self, forKey: .hasPS2Controller)
         hasInterruptRemapping = try values.decodeIfPresent(Bool.self, forKey: .hasInterruptRemapping) ?? true
@@ -144,6 +149,7 @@ struct UTMQemuConfigurationQEMU: Codable {
         try container.encode(hasTPMDevice, forKey: .hasTPMDevice)
         try container.encode(hasHypervisor, forKey: .hasHypervisor)
         try container.encode(hasTSO, forKey: .hasTSO)
+        try container.encode(hasFastEmulation, forKey: .hasFastEmulation)
         try container.encode(hasRTCLocalTime, forKey: .hasRTCLocalTime)
         try container.encode(hasPS2Controller, forKey: .hasPS2Controller)
         try container.encode(hasInterruptRemapping, forKey: .hasInterruptRemapping)

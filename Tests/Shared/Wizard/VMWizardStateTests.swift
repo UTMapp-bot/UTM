@@ -50,6 +50,16 @@ import XCTest
         }
     }
 
+    func testFastEmulationIsOnWhereItIsSupported() throws {
+        let capabilities = UTMCapabilities.current
+        defer { UTMCapabilities.current = capabilities }
+        UTMCapabilities.current = [.isAarch64, .hasHypervisorSupport, .hasJitEntitlements, .hasFastEmulation]
+        XCTAssertTrue(try qemuConfig(wizard(.Linux, architecture: .x86_64, target: QEMUTarget_x86_64.q35)).qemu.hasFastEmulation)
+        XCTAssertFalse(try qemuConfig(wizard(.Linux, architecture: .aarch64, target: QEMUTarget_aarch64.virt)).qemu.hasFastEmulation)
+        UTMCapabilities.current.remove(.hasFastEmulation)
+        XCTAssertFalse(try qemuConfig(wizard(.Linux, architecture: .x86_64, target: QEMUTarget_x86_64.q35)).qemu.hasFastEmulation)
+    }
+
     func testMacOSIsRejectedForQemu() {
         let state = wizard(.macOS, architecture: .aarch64, target: QEMUTarget_aarch64.virt)
         XCTAssertThrowsError(try state.generateConfig())

@@ -142,7 +142,7 @@ final class UTMSnapshotManifestTests: XCTestCase {
         let bundle = FileManager.default.temporaryDirectory.appendingPathComponent("Manifest-\(UUID().uuidString).utm", isDirectory: true)
         try FileManager.default.createDirectory(at: bundle, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: bundle) }
-        let machine = UTMQemuSavedMachine(type: "virt-11.2", hasKernelIrqchip: true)
+        let machine = UTMQemuSavedMachine(type: "virt-11.2", hasKernelIrqchip: true, hasFastEmulation: true)
         try UTMSnapshotManifest.setSavedMachine(machine, of: "s1", in: bundle)
         XCTAssertEqual(UTMSnapshotManifest.savedMachine(of: "s1", in: bundle), machine)
         XCTAssertNil(UTMSnapshotManifest.savedMachine(of: "s2", in: bundle), "a state of an older version")

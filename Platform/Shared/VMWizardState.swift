@@ -442,6 +442,7 @@ struct AlertMessage: Identifiable {
         config.system.memorySize = systemMemoryMib
         config.system.cpuCount = systemCpuCount
         config.qemu.hasHypervisor = useVirtualization
+        config.qemu.hasFastEmulation = !useVirtualization && systemArchitecture.hasFastEmulationSupport
         config.sharing.isDirectoryShareReadOnly = sharingReadOnly
         if let sharingDirectoryURL = sharingDirectoryURL {
             config.sharing.directoryShareUrl = sharingDirectoryURL

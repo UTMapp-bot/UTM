@@ -691,8 +691,8 @@ extension UTMQemuVirtualMachine {
         config.currentMachine
     }
 
-    /// The machine to load a state into, `nil` for the configured one
-    @MainActor private func savedMachine(of name: String) -> UTMQemuSavedMachine? {
+    /// The machine to load a state into
+    @MainActor private func savedMachine(of name: String) -> UTMQemuSavedMachine {
         UTMSnapshotManifest.savedMachine(of: name, in: pathUrl) ?? config.system.unrecordedMachine(isHypervisorUsed: config.isHypervisorUsed)
     }
     
@@ -843,7 +843,7 @@ extension UTMQemuVirtualMachine {
         }
         let name = name ?? suspendSnapshotName
         // QEMU reverts the disks before it finds out that the state is not for this machine
-        if let savedMachine = await savedMachine(of: name), await savedMachine != runningMachine {
+        if await savedMachine(of: name) != runningMachine {
             throw UTMQemuVirtualMachineError.savedMachineMismatch
         }
         let prev = state

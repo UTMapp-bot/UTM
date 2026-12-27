@@ -1312,6 +1312,9 @@ struct UTMCapabilities: OptionSet, Codable {
     /// If set, QEMU can create vmnet (shared, host-only and bridged) networks.
     static let hasVmnetEntitlement = Self(rawValue: 1 << 4)
 
+    /// If set, QEMU can run the 64-bit code of x86_64 guests in a virtual machine of this host.
+    static let hasFastEmulation = Self(rawValue: 1 << 5)
+
     static internal(set) var current: Self = {
         var current = Self()
         #if WITH_JIT
@@ -1327,6 +1330,11 @@ struct UTMCapabilities: OptionSet, Codable {
             current.insert(.hasVmnetEntitlement)
         }
         #endif
+        #if os(macOS) && arch(arm64) && !WITH_QEMU_TCI
+        if #available(macOS 15, *), current.contains(.hasHypervisorSupport), canRunVirtualMachines {
+            current.insert(.hasFastEmulation)
+        }
+        #endif
         #if arch(arm64)
         current.insert(.isAarch64)
         #endif
@@ -1335,6 +1343,15 @@ struct UTMCapabilities: OptionSet, Codable {
         #endif
         return current
     }()
+
+    #if os(macOS)
+    /// macOS can itself run in a virtual machine that has no hypervisor.
+    private static var canRunVirtualMachines: Bool {
+        var isSupported: Int32 = 0
+        var size = MemoryLayout<Int32>.size
+        return sysctlbyname("kern.hv_support", &isSupported, &size, nil, 0) == 0 && isSupported != 0
+    }
+    #endif
 }
 
 #if WITH_REMOTE

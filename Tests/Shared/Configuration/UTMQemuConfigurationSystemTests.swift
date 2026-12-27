@@ -190,7 +190,10 @@ final class UTMQemuConfigurationSystemTests: XCTestCase {
         XCTAssertEqual(system(.x86_64, QEMUTarget_x86_64.q35).unrecordedMachine(isHypervisorUsed: true), .init(type: "pc-q35-10.0"))
         XCTAssertEqual(system(.x86_64, QEMUTarget_x86_64.pc_q35_9_0).unrecordedMachine(isHypervisorUsed: false), .init(type: "pc-q35-9.0"), "a version the user chose")
         XCTAssertEqual(system(.ppc, QEMUTarget_ppc.mac99).unrecordedMachine(isHypervisorUsed: false), .init(type: "mac99"), "without the pointer of Mac OS 9")
-        XCTAssertNil(system(.ppc, QEMUTarget_ppc.g3beige).unrecordedMachine(isHypervisorUsed: false))
-        XCTAssertNil(system(.riscv64, QEMUTarget_riscv64.virt).unrecordedMachine(isHypervisorUsed: false))
+        XCTAssertEqual(system(.ppc, QEMUTarget_ppc.g3beige).unrecordedMachine(isHypervisorUsed: false), .init(type: "g3beige"))
+        XCTAssertEqual(system(.riscv64, QEMUTarget_riscv64.virt).unrecordedMachine(isHypervisorUsed: false), .init(type: "virt"))
+        // an alias without a version has to compare equal to the machine that runs
+        let powernv = system(.ppc64, QEMUTarget_ppc64.powernv)
+        XCTAssertEqual(powernv.unrecordedMachine(isHypervisorUsed: false), .init(type: powernv.resolvedTarget))
     }
 }

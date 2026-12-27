@@ -147,6 +147,7 @@ extension UTMScriptingConfigImpl {
             "balloonDevice": config.qemu.hasBalloonDevice,
             "tpm": config.qemu.hasTPMDevice,
             "tso": config.qemu.hasTSO,
+            "fastEmulation": config.qemu.hasFastEmulation,
             "rtcLocalTime": config.qemu.hasRTCLocalTime,
             "ps2Controller": config.qemu.hasPS2Controller,
             "directoryShareMode": qemuDirectoryShareMode(from: config.sharing.directoryShareMode).rawValue,
@@ -443,6 +444,9 @@ extension UTMScriptingConfigImpl {
         }
         if let tso = record["tso"] as? Bool {
             config.qemu.hasTSO = tso
+        }
+        if let fastEmulation = record["fastEmulation"] as? Bool {
+            config.qemu.hasFastEmulation = fastEmulation
         }
         if let rtcLocalTime = record["rtcLocalTime"] as? Bool {
             config.qemu.hasRTCLocalTime = rtcLocalTime

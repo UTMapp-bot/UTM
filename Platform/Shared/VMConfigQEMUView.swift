@@ -63,6 +63,12 @@ struct VMConfigQEMUView: View {
                             .help("Only available when Hypervisor is used on supported hardware. TSO speeds up Intel emulation in the guest at the cost of decreased performance in general.")
                             .disabled(!config.system.architecture.hasTSOSupport)
                     }
+                    #if os(macOS)
+                    if config.system.architecture.hasFastEmulationSupport {
+                        Toggle("Fast Emulation", isOn: $config.qemu.hasFastEmulation)
+                            .help("Runs 64-bit operating systems for Intel processors several times faster. 32-bit operating systems gain nothing from it, and are best run with the architecture i386. This is a new feature: turn it off if the guest has problems. A snapshot of a running virtual machine keeps the setting that it was taken with.")
+                    }
+                    #endif
                     #if os(macOS) && arch(x86_64)
                     if config.system.architecture == .x86_64 && config.qemu.hasHypervisor {
                         Toggle("Interrupt remapping", isOn: $config.qemu.hasInterruptRemapping)

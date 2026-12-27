@@ -335,6 +335,53 @@ final class VMLifecycleTests: XCTestCase {
         XCTAssertTrue(stopped, "the VM is \(vm.state) after a forced stop")
     }
 
+    /// A state is resumed with the CPU features it was saved with, also after the setting was changed.
+    func testSuspendedStateKeepsItsFastEmulation() async throws {
+        try XCTSkipUnless(QEMUArchitecture.x86_64.hasFastEmulationSupport, "this Mac has no fast emulation")
+        for isFast in [true, false] {
+            let vm = try await makeShellVM { config in
+                config.system.architecture = .x86_64
+                config.system.target = QEMUTarget_x86_64.q35
+                config.reset(forArchitecture: .x86_64, target: QEMUTarget_x86_64.q35)
+                config.qemu.hasDebugLog = true
+                config.qemu.hasFastEmulation = isFast
+                config.information.name = "lifecycle-\(isFast)"
+                config.networks = []
+                config.sound = []
+                var drive = UTMQemuConfigurationDrive(forArchitecture: .x86_64, target: QEMUTarget_x86_64.q35)
+                drive.sizeMib = 32
+                config.drives = [drive]
+            }
+            try await vm.start()
+            let drawn = try await waitForDrawnDisplay(vm, timeout: Self.drawTimeout)
+            XCTAssertTrue(drawn, "the firmware drew nothing")
+            let machine = vm.config.currentMachine
+            XCTAssertEqual(machine.hasFastEmulation == true, isFast)
+            try await vm.saveSnapshot()
+            try await vm.stop(usingMethod: .force)
+            var stopped = await waitForState(vm, .stopped, timeout: Self.stopTimeout)
+            XCTAssertTrue(stopped, "the VM is \(vm.state) after a forced stop")
+
+            vm.config.qemu.hasFastEmulation = !isFast
+            try await vm.save()
+            try await vm.start()
+            XCTAssertFalse(vm.registryEntry.isSuspended, "the saved state was not consumed by the start")
+            XCTAssertEqual(vm.config.currentMachine, machine, "the state was resumed on another machine")
+            try await vm.stop(usingMethod: .force)
+            stopped = await waitForState(vm, .stopped, timeout: Self.stopTimeout)
+            XCTAssertTrue(stopped, "the VM is \(vm.state) after a forced stop")
+
+            try await vm.start()
+            XCTAssertEqual(vm.config.currentMachine.hasFastEmulation == true, !isFast, "the setting applies from power off")
+            let log = try String(contentsOf: XCTUnwrap(vm.config.qemu.debugLogURL), encoding: .utf8)
+            XCTAssertFalse(log.contains("hybrid=on has no effect"), "QEMU did not use it")
+            try await vm.stop(usingMethod: .force)
+            stopped = await waitForState(vm, .stopped, timeout: Self.stopTimeout)
+            XCTAssertTrue(stopped, "the VM is \(vm.state) after a forced stop")
+            UTMRegistry.shared.remove(entry: vm.registryEntry)
+        }
+    }
+
     /// The firmware of a Power Mac G5 formats the NVRAM in the file that UTM made, but not in a
     /// disposable run, and the file does not keep QEMU from saving the state of the VM.
     func testPowerMacG5WritesItsNvram() async throws {

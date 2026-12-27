@@ -132,6 +132,25 @@ extension UTMQemuConfigurationQEMUTests {
         XCTAssertTrue(FileManager.default.fileExists(atPath: dataURL.appendingPathComponent(QEMUPackageFileName.efiVariables.rawValue).path))
     }
 
+    // MARK: Settings that older versions do not have
+
+    /// Encodes the settings, removes the keys and decodes them again, as from an older version.
+    private func decoded(_ qemu: UTMQemuConfigurationQEMU, without keys: [String]) throws -> UTMQemuConfigurationQEMU {
+        let data = try PropertyListEncoder().encode(qemu)
+        var plist = try XCTUnwrap(try PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any])
+        for key in keys {
+            XCTAssertNotNil(plist.removeValue(forKey: key), key)
+        }
+        return try PropertyListDecoder().decode(UTMQemuConfigurationQEMU.self, from: PropertyListSerialization.data(fromPropertyList: plist, format: .xml, options: 0))
+    }
+
+    func testFastEmulationIsOffInOlderConfigurations() throws {
+        var qemu = UTMQemuConfigurationQEMU()
+        qemu.hasFastEmulation = true
+        XCTAssertTrue(try decoded(qemu, without: []).hasFastEmulation)
+        XCTAssertFalse(try decoded(qemu, without: ["FastEmulation"]).hasFastEmulation)
+    }
+
     // MARK: NVRAM of the Power Mac G5
 
     private func makeDataDirectory() throws -> URL {

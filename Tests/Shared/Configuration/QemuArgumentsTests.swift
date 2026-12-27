@@ -526,6 +526,83 @@ import XCTest
         XCTAssertTrue(QEMUArgumentList.options(smp).contains("cpus=3"), smp)
     }
 
+    // MARK: Fast emulation
+
+    private func accelerator(_ config: UTMQemuConfiguration) throws -> [String] {
+        QEMUArgumentList.options(try XCTUnwrap(arguments(config).values(of: "-accel").first))
+    }
+
+    func testFastEmulationIsOnlyUsedWhereItIsSupported() throws {
+        UTMCapabilities.current = [.isAarch64, .hasHypervisorSupport, .hasJitEntitlements, .hasFastEmulation]
+        let config = configuration(architecture: .x86_64, target: QEMUTarget_x86_64.q35)
+        XCTAssertFalse(try accelerator(config).contains("hybrid=on"), "off by default")
+        config.qemu.hasFastEmulation = true
+        XCTAssertEqual(try accelerator(config).prefix(2), ["tcg", "hybrid=on"])
+        config.system.isForceMulticore = true
+        XCTAssertEqual(try accelerator(config).filter { $0.hasPrefix("thread=") }, ["thread=multi"])
+
+        UTMCapabilities.current.remove(.hasFastEmulation)
+        XCTAssertFalse(try accelerator(config).contains("hybrid=on"), "the setting can come from another Mac")
+        UTMCapabilities.current.insert(.hasFastEmulation)
+        let arm = configuration(architecture: .aarch64, target: QEMUTarget_aarch64.virt)
+        arm.qemu.hasFastEmulation = true
+        arm.qemu.hasHypervisor = false
+        XCTAssertFalse(try accelerator(arm).contains("hybrid=on"))
+    }
+
+    #if arch(arm64)
+    /// Emulation alone has one CPU by default, as the memory order of x86 is expensive on ARM.
+    func testFastEmulationHasMoreCpusByDefault() throws {
+        UTMCapabilities.current = [.isAarch64, .hasHypervisorSupport, .hasJitEntitlements, .hasFastEmulation]
+        let config = configuration(architecture: .x86_64, target: QEMUTarget_x86_64.q35)
+        func cpus() throws -> Int? {
+            let options = QEMUArgumentList.options(try XCTUnwrap(arguments(config).values(of: "-smp").first))
+            return options.first { $0.hasPrefix("cpus=") }.flatMap { Int($0.dropFirst(5)) }
+        }
+        config.system.cpuCount = 0
+        XCTAssertEqual(try cpus(), 1)
+        config.qemu.hasFastEmulation = true
+        let count = try XCTUnwrap(cpus())
+        XCTAssertTrue((2...4).contains(count), "\(count)")
+        // a state is resumed with as many as it was saved with
+        let withIt = config.currentMachine
+        config.qemu.hasFastEmulation = false
+        config.qemu.savedMachine = withIt
+        XCTAssertEqual(try cpus(), count)
+        config.qemu.savedMachine = nil
+        config.qemu.hasFastEmulation = true
+        config.system.cpuCount = 7
+        XCTAssertEqual(try cpus(), 7, "the user decides")
+    }
+    #endif
+
+    /// The guest has other CPU features with it, so a state is resumed with what it was saved with.
+    func testSavedStateKeepsItsFastEmulation() throws {
+        UTMCapabilities.current = [.isAarch64, .hasHypervisorSupport, .hasJitEntitlements, .hasFastEmulation]
+        let config = configuration(architecture: .x86_64, target: QEMUTarget_x86_64.q35)
+        let withoutIt = config.currentMachine
+        XCTAssertNil(withoutIt.hasFastEmulation)
+        config.qemu.hasFastEmulation = true
+        let withIt = config.currentMachine
+        XCTAssertEqual(withIt.hasFastEmulation, true)
+        XCTAssertNotEqual(withIt, withoutIt)
+
+        // turned on while the VM was suspended
+        for machine in [withoutIt, config.system.unrecordedMachine(isHypervisorUsed: false)] {
+            config.qemu.savedMachine = machine
+            XCTAssertFalse(try accelerator(config).contains("hybrid=on"), "\(machine)")
+            XCTAssertEqual(config.currentMachine, machine, "the next state is like this one")
+        }
+        // turned off while the VM was suspended
+        config.qemu.hasFastEmulation = false
+        config.qemu.savedMachine = withIt
+        XCTAssertTrue(try accelerator(config).contains("hybrid=on"))
+        XCTAssertEqual(config.currentMachine, withIt)
+        // the next start from power off
+        config.qemu.savedMachine = nil
+        XCTAssertFalse(try accelerator(config).contains("hybrid=on"))
+    }
+
     // MARK: UEFI
 
     private func stageFirmware(_ name: String) {

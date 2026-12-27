@@ -469,6 +469,11 @@ extension QEMUArchitecture {
         #endif
     }
     
+    /// Only the 64-bit code of x86 gains from it, so it is not offered for i386.
+    var hasFastEmulationSupport: Bool {
+        self == .x86_64 && UTMCapabilities.current.contains(.hasFastEmulation)
+    }
+
     var hasSecureBootSupport: Bool {
         switch self {
         case .x86_64, .i386: return true
